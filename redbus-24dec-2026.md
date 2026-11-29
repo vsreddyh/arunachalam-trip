@@ -1,6 +1,6 @@
 # RedBus check — Hyderabad → Chennai, Thu 24 Dec 2026
 
-Captured 27 Nov 2026, ~22:00 IST (3rd nightly run). First capture 25 Nov ~23:20 IST. Source: redBus SRP (desktop web), filter
+Captured 29 Nov 2026, ~22:00 IST (5th nightly run). First capture 25 Nov ~23:20 IST. 28 Nov point backfilled from that night’s run (zingbus 29 → 28 berths, rest identical). Source: redBus SRP (desktop web), filter
 **Sleeper** + **departure 21:30–23:45**, sorted **departure time descending**.
 22 buses, latest first. Everything outside 21:30–23:45 was dropped per request.
 
@@ -12,14 +12,14 @@ Fare = average of the 10 cheapest available sleeper berths per bus (from the sea
 |---|---|---|---|---|---|
 | 23:45 | IntrCity SmartBus (Seater/Sleeper) | 3237.2 | 22 | 10:25 | Avg crashed 5250 → 3237 overnight; now joint-cheapest post-23:00. |
 | 23:30 | IntrCity SmartBus (Seater/Sleeper) | 3254.5 | 20 | 10:10 | Avg flat, 2 berths sold since 26 Nov; late Chennai arrival. |
-| 23:10 | LION Travels | 4999 | 30 | 10:45 | Premium price, latest arrival in the window — only if the 21:30 cluster sells out. |
+| 23:10 | LION Travels | 4179 | 30 | 10:45 | Avg down 4999 → 4179, berths steady — much less of a backup-only pick now. |
 | 23:00 | Sri Krishna Travels | 3000 | 30 | 09:30 | Fine 09:30 arrival; 30 sleeper berths. |
-| 22:50 | Bharathi Travels | 5000 | 30 | 09:00 | Full fare for a Scania; 09:00 arrival. |
+| 22:50 | Bharathi Travels | 4620 | 30 | 09:00 | Avg down 5000 → 4620 with a 09:00 arrival — newly competitive. |
 | 22:40 | FlixBus | 2796.19 | 36 | 10:10 | 1h50 later arrival than the 21:15 FlixBus for the same avg. |
 | 22:30 | ZENZU BUS | 2999 | 36 | 08:30 | Arrives 08:30, 10 min after the 21:15 FlixBus. Strong. |
 | 22:30 | Sri Krishna Travels | 2560 | 26 | 09:00 | Cheapest proper sleeper in the window; 26 berths left. |
 | 22:30 | MRM Travels | 5999 | 17 | 12:10 | Most expensive in the window with a 12:10 arrival — skip. |
-| 22:05 | zingbus Maxx | 5411 | 29 | 06:50 | Fastest in the window (8h45) but avg up two nights running (5075 → 5411). |
+| 22:05 | zingbus Maxx | 5555 | 27 | 06:50 | Fastest in the window (8h45) but avg up three nights running (5075 → 5555); berths 29 → 27. |
 | 22:00 | V Kaveri Travels | 3090 | 29 | 09:30 | Volvo 9600; solid mid-price pick. |
 | 22:00 | Bharathi Travels | 3843 | 32 | 09:00 | Okay, but V Kaveri is cheaper at the same time. |
 | 22:00 | IntrCity SmartBus (Seater/Sleeper) | 3237.2 | 22 | 08:50 | NEW in the window; 08:50 arrival. |

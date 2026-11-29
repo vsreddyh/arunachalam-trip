@@ -90,3 +90,7 @@ Pause/resume or delete via the task list (Settings → Scheduled tasks) once 24 
   2979; 23:30 IntrCity berths 22 → 20 (avg flat); +1 new bus (21:45 Maharaja,
   avg 8999, 30 berths, 20h15 run — disregarded). Dashboard holds 3 captures;
   fare axis rescaled 6k → 10k for the Maharaja outlier.
+- **29 Nov 2026, ~22:00 IST** — success. 22 buses, same set. Moves vs 27 Nov:
+  zingbus avg 5075 → 5555, berths 29 → 27; LION avg 4999 → 4179;
+  Bharathi 22:50 avg 5000 → 4620. Dashboard holds 5 captures (28 Nov point
+  backfilled: only zingbus berths 29 → 28 moved that night).
