@@ -94,3 +94,7 @@ Pause/resume or delete via the task list (Settings → Scheduled tasks) once 24 
   zingbus avg 5075 → 5555, berths 29 → 27; LION avg 4999 → 4179;
   Bharathi 22:50 avg 5000 → 4620. Dashboard holds 5 captures (28 Nov point
   backfilled: only zingbus berths 29 → 28 moved that night).
+- **1 Dec 2026, ~22:00 IST** — success. 21 buses (40-berth 21:30 Vikram gone
+  from inventory). Moves vs 29 Nov: Bharathi 22:00 avg 3843 → 3063; LION avg
+  4179 → 2979; Bharathi 22:50 avg 4620 → 3728; zingbus avg 5555 → 5543;
+  Sri Krishna 23:00 berths 30 → 29 (avg flat). Dashboard holds 6 captures.
