@@ -1,6 +1,6 @@
 # RedBus check — Hyderabad → Chennai, Thu 24 Dec 2026
 
-Captured 1 Dec 2026, ~22:00 IST (6th nightly run). First capture 25 Nov ~23:20 IST. 28 Nov point backfilled from that night’s run (zingbus 29 → 28 berths, rest identical). Source: redBus SRP (desktop web), filter
+Captured 2 Dec 2026, ~22:00 IST (7th nightly run). First capture 25 Nov ~23:20 IST. 28 Nov point backfilled from that night’s run (zingbus 29 → 28 berths, rest identical). Source: redBus SRP (desktop web), filter
 **Sleeper** + **departure 21:30–23:45**, sorted **departure time descending**.
 21 buses, latest first. Everything outside 21:30–23:45 was dropped per request.
 
@@ -30,7 +30,7 @@ Fare = average of the 10 cheapest available sleeper berths per bus (from the sea
 | 21:40 | AVK Travels | 2699 | 22 | 09:20 | Cheapest sleeper avg in the window but a Seater/Sleeper hybrid; only 22 sleeper berths left. |
 | 21:40 | FlixBus | 2796.19 | 35 | 08:55 | Same avg as the 21:15 FlixBus for a later departure. |
 | 21:30 | Madesh Travels | 3099 | 40 | 08:00 | Best overall: 40 berths, arrives 08:00 — 20 min before the 21:15 FlixBus. |
-| 21:30 | Vikram Travels | 2979 | 29 | 08:10 | Avg back down to 2979; strong second choice. |
+| 21:30 | Vikram Travels | 3079 | 29 | 08:10 | Avg up 2979 → 3079, berths steady — second choice getting pricier. |
 
 ## Changes since last run
 
