@@ -100,3 +100,10 @@ Pause/resume or delete via the task list (Settings → Scheduled tasks) once 24 
   Sri Krishna 23:00 berths 30 → 29 (avg flat). Dashboard holds 6 captures.
 - **2 Dec 2026, ~22:00 IST** — success. 21 buses, same set. Only move vs 1 Dec:
   Vikram 21:30 (29-berth) avg 2979 → 3079. Dashboard holds 7 captures.
+- **3 Dec 2026, ~22:00 IST** — success (second attempt; first hit the offline-extension
+  block, relay restarted mid-evening). 20 buses: V Kaveri retimed 22:00 → 23:10
+  (same coach/fare/berths); Sri Krishna 23:00 avg 3000 → 1579 (double-checked);
+  AVK avg 2699 → 3109, berths 22 → 14; Madesh avg 3099 → 3499;
+  Bharathi 22:00 avg 3063 → 3083; Vikram 21:30 avg 3079 → 2979;
+  Sri Tulasi berths 23 → 22; −1 bus (22:30 Sri Krishna gone from inventory).
+  Dashboard holds 8 captures.
