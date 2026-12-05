@@ -97,7 +97,7 @@
   <header class="top">
     <div class="eyebrow">redBus · read-only check</div>
     <h1>Hyderabad → Chennai · Thu 24 Dec 2026</h1>
-    <div class="sub">Sleeper buses departing 21:30–23:45, latest first. *Fare = average of the 10 cheapest available sleeper berths per bus. Last updated 3 Dec 2026, ~22:00 IST.</div>
+    <div class="sub">Sleeper buses departing 21:30–23:45, latest first. *Fare = average of the 10 cheapest available sleeper berths per bus. Last updated 5 Dec 2026, ~22:00 IST.</div>
     <div class="chips">
       <span class="chip"><b>20</b> buses in window</span>
       <span class="chip">Window <b>21:30 – 23:45</b></span>
@@ -315,7 +315,7 @@ const BUSES_02DEC = [
   {d:"21:30",a:"08:10",o:"Vikram Travels",t:"Volvo 9600 A/C Sleeper (2+1)",dur:"10h40",f:3079,s:29},
 ];
 
-const BUSES = [
+const BUSES_03DEC = [
   {d:"23:45",a:"10:25",o:"IntrCity SmartBus",t:"A/C Seater/Sleeper (2+1)",dur:"10h40",f:3237.2,s:22},
   {d:"23:30",a:"10:10",o:"IntrCity SmartBus",t:"A/C Seater/Sleeper (2+1)",dur:"10h40",f:3254.5,s:20},
   {d:"23:10",a:"10:45",o:"LION Travels",t:"Bharat Benz A/C Sleeper (2+1)",dur:"11h35",f:2979,s:30},
@@ -337,10 +337,33 @@ const BUSES = [
   {d:"21:30",a:"08:00",o:"Madesh Travels",t:"Volvo 9600 SLX A/C Sleeper (2+1)",dur:"10h30",f:3499,s:40},
   {d:"21:30",a:"08:10",o:"Vikram Travels",t:"Volvo 9600 A/C Sleeper (2+1)",dur:"10h40",f:2979,s:29},
 ];
+
+const BUSES = [
+  {d:"23:45",a:"10:25",o:"IntrCity SmartBus",t:"A/C Seater/Sleeper (2+1)",dur:"10h40",f:3237.2,s:22},
+  {d:"23:30",a:"10:10",o:"IntrCity SmartBus",t:"A/C Seater/Sleeper (2+1)",dur:"10h40",f:3254.5,s:20},
+  {d:"23:10",a:"10:45",o:"LION Travels",t:"Bharat Benz A/C Sleeper (2+1)",dur:"11h35",f:2979,s:30},
+  {d:"23:10",a:"09:30",o:"V Kaveri Travels",t:"Volvo 9600 A/C Sleeper (2+1)",dur:"10h20",f:3090,s:29},
+  {d:"23:00",a:"09:30",o:"Sri Krishna Travels",t:"Volvo 9600 A/C Sleeper (2+1)",dur:"10h30",f:1579,s:24},
+  {d:"22:50",a:"09:00",o:"Bharathi Travels",t:"Scania A/C Sleeper (2+1)",dur:"10h10",f:3728,s:30},
+  {d:"22:40",a:"10:10",o:"FlixBus",t:"A/C Sleeper (2+1)",dur:"11h30",f:2796.19,s:36},
+  {d:"22:30",a:"08:30",o:"ZENZU BUS",t:"Bharat Benz A/C Sleeper (2+1)",dur:"10h00",f:2999,s:36},
+  {d:"22:30",a:"12:10",o:"MRM Travels",t:"A/C Seater/Sleeper (2+1)",dur:"13h40",f:5999,s:17},
+  {d:"22:05",a:"06:50",o:"zingbus Maxx",t:"Volvo 9600 A/C Sleeper (2+1)",dur:"8h45",f:5555,s:27},
+  {d:"22:00",a:"09:00",o:"Bharathi Travels",t:"Volvo 9600 SLX A/C Sleeper (2+1)",dur:"11h00",f:3463,s:32},
+  {d:"22:00",a:"08:50",o:"IntrCity SmartBus",t:"A/C Seater/Sleeper (2+1)",dur:"10h50",f:3237.2,s:22},
+  {d:"22:00",a:"08:40",o:"SBM TRAANSPORT",t:"Bharat Benz A/C Sleeper (2+1)",dur:"10h40",f:3421.95,s:24},
+  {d:"22:00",a:"10:00",o:"Sri Tulasi Tours",t:"A/C Sleeper (2+1)",dur:"12h00",f:2199,s:22},
+  {d:"21:45",a:"10:00",o:"Vikram Travels",t:"A/C Sleeper (2+1)",dur:"12h15",f:2935,s:26},
+  {d:"21:45",a:"18:00",o:"Maharaja Tour and Travels LLP",t:"A/C Sleeper (2+1)",dur:"20h15",f:8999,s:30},
+  {d:"21:40",a:"09:20",o:"AVK Travels",t:"Bharat Benz A/C Seater/Sleeper (2+1)",dur:"11h40",f:3109,s:14},
+  {d:"21:40",a:"08:55",o:"FlixBus",t:"A/C Sleeper (2+1)",dur:"11h15",f:2796.19,s:35},
+  {d:"21:30",a:"08:00",o:"Madesh Travels",t:"Volvo 9600 SLX A/C Sleeper (2+1)",dur:"10h30",f:3999,s:40},
+  {d:"21:30",a:"08:10",o:"Vikram Travels",t:"Volvo 9600 A/C Sleeper (2+1)",dur:"10h40",f:2979,s:29},
+];
 const money = f => "₹" + f.toLocaleString("en-IN", {maximumFractionDigits: 0});
 
 /* ---------- captures & deltas (vs first capture) ---------- */
-const CAPTURES = [{ date: "2026-11-25", buses: BUSES_25NOV }, { date: "2026-11-26", buses: BUSES_26NOV }, { date: "2026-11-27", buses: BUSES_27NOV }, { date: "2026-11-28", buses: BUSES_28NOV }, { date: "2026-11-29", buses: BUSES_29NOV }, { date: "2026-12-01", buses: BUSES_01DEC }, { date: "2026-12-02", buses: BUSES_02DEC }, { date: "2026-12-03", buses: BUSES }];
+const CAPTURES = [{ date: "2026-11-25", buses: BUSES_25NOV }, { date: "2026-11-26", buses: BUSES_26NOV }, { date: "2026-11-27", buses: BUSES_27NOV }, { date: "2026-11-28", buses: BUSES_28NOV }, { date: "2026-11-29", buses: BUSES_29NOV }, { date: "2026-12-01", buses: BUSES_01DEC }, { date: "2026-12-02", buses: BUSES_02DEC }, { date: "2026-12-03", buses: BUSES_03DEC }, { date: "2026-12-05", buses: BUSES }];
 function withKeys(buses){
   const seen = new Map();
   return buses.map(b => {

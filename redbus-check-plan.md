@@ -107,3 +107,7 @@ Pause/resume or delete via the task list (Settings → Scheduled tasks) once 24 
   Bharathi 22:00 avg 3063 → 3083; Vikram 21:30 avg 3079 → 2979;
   Sri Tulasi berths 23 → 22; −1 bus (22:30 Sri Krishna gone from inventory).
   Dashboard holds 8 captures.
+- **5 Dec 2026, ~22:00 IST** — success (one reconnect wait at start). 20 buses,
+  same set. Moves vs 3 Dec: Madesh avg 3499 → 3999; Bharathi 22:00 avg
+  3083 → 3463; Sri Krishna 23:00 berths 29 → 24 (avg flat 1579);
+  zingbus avg 5543 → 5555. Dashboard holds 9 captures (no Dec 4 run).
