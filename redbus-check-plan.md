@@ -115,3 +115,8 @@ Pause/resume or delete via the task list (Settings → Scheduled tasks) once 24 
   same set. Moves vs 5 Dec: Sri Krishna 23:00 avg 1579 → 2400 (berths steady
   at 24); Vikram 21:30 avg 2979 → 3021 (berths steady at 29).
   Dashboard holds 10 captures.
+- **7 Dec 2026, ~22:00 IST** — success (one reconnect wait at start). 20 buses,
+  same set. Moves vs 6 Dec: zingbus avg 5555 → 5795 (berths steady at 27);
+  Sri Krishna 23:00 berths 24 → 23 (avg flat at 2400);
+  Vikram 21:30 avg 3021 → 2979 (berths steady at 29).
+  Dashboard holds 11 captures.
