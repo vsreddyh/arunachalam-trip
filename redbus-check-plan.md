@@ -126,3 +126,11 @@ Pause/resume or delete via the task list (Settings → Scheduled tasks) once 24 
   ZENZU berths 36 → 35 (avg flat at 2999);
   Vikram 21:30 avg 2979 → 3031 (berths steady at 29).
   Dashboard holds 12 captures.
+- **8 Dec 2026, ~22:00 IST** — success. 19 buses (Maharaja 21:45 gone from
+  inventory). Moves vs 7 Dec: Madesh avg 3999 → 3109; Bharathi 22:00 avg
+  3463 → 2995; zingbus avg 5667 → 5311 (berths steady at 28); Vikram 21:45
+  avg 2935 → 2741; LION avg 2979 → 2789; AVK avg 3109 → 3229;
+  IntrCity 23:30 avg 3254.5 → 3306.2, berths 20 → 19;
+  Vikram 21:30 avg 3031 → 2981; Tulasi berths 22 → 20, Sri Krishna 23:00
+  berths 21 → 20, IntrCity 22:00 berths 22 → 20 (avgs flat). Dashboard
+  holds 12 captures.
