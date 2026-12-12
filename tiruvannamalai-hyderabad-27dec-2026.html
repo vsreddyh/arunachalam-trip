@@ -97,7 +97,7 @@
   <header class="top">
     <div class="eyebrow">redBus · read-only check</div>
     <h1>Tiruvannamalai → Hyderabad · Sun 27 Dec 2026</h1>
-    <div class="sub">Sleeper buses departing 15:20–22:40, latest first. Goal: reach Hyderabad by ~07:00 on Mon 28 Dec. *Fare = average of the 10 cheapest available sleeper berths per bus. Last updated 8 Dec 2026, ~22:00 IST.</div>
+    <div class="sub">Sleeper buses departing 15:20–22:40, latest first. Goal: reach Hyderabad by ~07:00 on Mon 28 Dec. *Fare = average of the 10 cheapest available sleeper berths per bus. Last updated 12 Dec 2026, ~22:00 IST.</div>
     <div class="chips">
       <span class="chip"><b>22</b> buses in window</span>
       <span class="chip">Window <b>15:20 – 22:40</b></span>
@@ -140,9 +140,8 @@
 
 
 
-const BUSES = [
-
-  {d:"22:40",a:"08:40",o:"Balaji Cabs",t:"Bharat Benz A/C Sleeper (2+1)",dur:"10h00",f:2999,s:24},
+const BUSES_08DEC = [
+{d:"22:40",a:"08:40",o:"Balaji Cabs",t:"Bharat Benz A/C Sleeper (2+1)",dur:"10h00",f:2999,s:24},
   {d:"22:00",a:"10:45",o:"SREE KVR TRAVELS",t:"A/C Sleeper (2+1)",dur:"12h50",f:3520.2,s:34},
   {d:"21:30",a:"07:35",o:"YAS Tours & Travels",t:"Volvo B11R Multi-Axle A/C Sleeper (2+1)",dur:"10h05",f:3540,s:25},
   {d:"21:00",a:"08:00",o:"Sri Vaari Travels",t:"A/C Sleeper (2+1)",dur:"11h00",f:4229,s:21},
@@ -165,10 +164,35 @@ const BUSES = [
   {d:"16:01",a:"06:30",o:"V Kaveri Travels",t:"Volvo 9600 Multi-Axle A/C Sleeper (2+1)",dur:"14h30",f:4819,s:32},
   {d:"15:20",a:"05:45",o:"Jagan Travels",t:"A/C Seater / Sleeper (2+1)",dur:"14h24",f:4559,s:30},
 ];
+
+const BUSES = [
+  {d:"22:40",a:"08:40",o:"Balaji Cabs",t:"Bharat Benz A/C Sleeper (2+1)",dur:"10h00",f:2999,s:20},
+  {d:"22:00",a:"10:45",o:"SREE KVR TRAVELS",t:"A/C Sleeper (2+1)",dur:"12h50",f:3632.4,s:34},
+  {d:"21:30",a:"07:35",o:"YAS Tours & Travels",t:"Volvo B11R Multi-Axle A/C Sleeper (2+1)",dur:"10h05",f:3540,s:25},
+  {d:"21:00",a:"08:00",o:"Sri Vaari Travels",t:"A/C Sleeper (2+1)",dur:"11h00",f:4039,s:21},
+  {d:"20:55",a:"08:20",o:"Balaji Cabs",t:"Bharat Benz A/C Sleeper (2+1)",dur:"11h25",f:3999,s:24},
+  {d:"20:47",a:"09:12",o:"Rainbow Ryders",t:"Bharat Benz A/C Sleeper (2+1)",dur:"12h25",f:4709,s:25},
+  {d:"20:45",a:"08:15",o:"SBM TRAANSPORT",t:"Bharat Benz A/C Sleeper (2+1)",dur:"11h30",f:4112.85,s:18},
+  {d:"19:15",a:"07:22",o:"Rainbow Ryders",t:"Bharat Benz A/C Sleeper (2+1)",dur:"12h07",f:4639,s:24},
+  {d:"19:10",a:"07:30",o:"V Kaveri Travels",t:"Volvo 9600 SLX Multi-Axle AC Sleeper (2+1)",dur:"12h20",f:4200,s:29},
+  {d:"19:05",a:"08:00",o:"Pramukh Travels",t:"Volvo 9600 SLX Multi-Axle AC Sleeper (2+1)",dur:"12h55",f:4000,s:32},
+  {d:"19:00",a:"08:10",o:"BSR Tours And Travels",t:"Volvo 9600 SLX Multi-Axle AC Sleeper (2+1)",dur:"13h10",f:4500,s:24},
+  {d:"18:50",a:"07:15",o:"Ziel Mobility",t:"A/C Seater / Sleeper (2+1)",dur:"12h25",f:4428.9,s:17},
+  {d:"18:50",a:"07:00",o:"Sri Krishna Travels",t:"A/C Sleeper (2+1)",dur:"12h10",f:7000,s:24},
+  {d:"18:46",a:"07:00",o:"Mythri Tours And Travels",t:"A/C Sleeper (2+1)",dur:"12h14",f:3453,s:32},
+  {d:"18:35",a:"07:45",o:"Jagan Travels",t:"Volvo 9600 Multi-Axle A/C Sleeper (2+1)",dur:"13h10",f:4699,s:40},
+  {d:"18:30",a:"07:15",o:"VSR Tours and Travels",t:"A/C Sleeper (2+1)",dur:"12h45",f:3664,s:23},
+  {d:"18:15",a:"07:50",o:"FlixBus",t:"Volvo 9600 Multi-Axle A/C Sleeper (2+1)",dur:"13h35",f:3260.96,s:40},
+  {d:"17:30",a:"06:30",o:"Rainbow Ryders",t:"Bharat Benz Seater /Sleeper (2+1)",dur:"13h00",f:4679,s:20},
+  {d:"17:30",a:"06:30",o:"Mythri Tours And Travels",t:"Bharat Benz A/C Sleeper (2+1)",dur:"13h00",f:3661,s:30},
+  {d:"17:21",a:"06:30",o:"LG BUS",t:"Bharat Benz A/C Sleeper (2+1)",dur:"13h12",f:3792,s:24},
+  {d:"16:02",a:"06:30",o:"V Kaveri Travels",t:"Volvo 9600 Multi-Axle A/C Sleeper (2+1)",dur:"14h28",f:4163.5,s:32},
+  {d:"15:20",a:"05:45",o:"Jagan Travels",t:"A/C Seater / Sleeper (2+1)",dur:"14h24",f:4199,s:30}
+];
 const money = f => "₹" + f.toLocaleString("en-IN", {maximumFractionDigits: 0});
 
 /* ---------- captures & deltas (vs first capture) ---------- */
-const CAPTURES = [{ date: "2026-12-08", buses: BUSES }];
+const CAPTURES = [{ date: "2026-12-08", buses: BUSES_08DEC }, { date: "2026-12-12", buses: BUSES }];
 function withKeys(buses){
   const seen = new Map();
   return buses.map(b => {
