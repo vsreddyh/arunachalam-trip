@@ -142,3 +142,8 @@ Pause/resume or delete via the task list (Settings → Scheduled tasks) once 24 
   berths 20 → 19; Bharathi 22:50 avg 3728 → 3648; Vikram 21:45 avg 2741 → 2787;
   Vikram 21:30 avg 2981 → 2999; ZENZU berths 35 → 32 (avg flat 2999);
   IntrCity 23:30 berths 19 → 18 (avg flat 3306.2). Dashboard holds 13 captures.
+- **12 Dec 2026, midday IST** — success. 19 buses, same set. No changes vs the
+  filed 8 Dec capture on any bus (all fares + berth counts re-verified
+  in words-format, several double-checked; volatile intraday flapping of
+  ±1–2 berths observed during the session but all series settled at filed
+  values). Dashboard unchanged.
