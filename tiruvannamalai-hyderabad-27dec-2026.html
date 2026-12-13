@@ -97,7 +97,7 @@
   <header class="top">
     <div class="eyebrow">redBus · read-only check</div>
     <h1>Tiruvannamalai → Hyderabad · Sun 27 Dec 2026</h1>
-    <div class="sub">Sleeper buses departing 15:20–22:40, latest first. Goal: reach Hyderabad by ~07:00 on Mon 28 Dec. *Fare = average of the 10 cheapest available sleeper berths per bus. Last updated 12 Dec 2026, ~22:00 IST.</div>
+    <div class="sub">Sleeper buses departing 15:20–22:40, latest first. Goal: reach Hyderabad by ~07:00 on Mon 28 Dec. *Fare = average of the 10 cheapest available sleeper berths per bus. Last updated 13 Dec 2026, ~midday IST.</div>
     <div class="chips">
       <span class="chip"><b>22</b> buses in window</span>
       <span class="chip">Window <b>15:20 – 22:40</b></span>
@@ -165,7 +165,7 @@ const BUSES_08DEC = [
   {d:"15:20",a:"05:45",o:"Jagan Travels",t:"A/C Seater / Sleeper (2+1)",dur:"14h24",f:4559,s:30},
 ];
 
-const BUSES = [
+const BUSES_12DEC = [
   {d:"22:40",a:"08:40",o:"Balaji Cabs",t:"Bharat Benz A/C Sleeper (2+1)",dur:"10h00",f:2999,s:20},
   {d:"22:00",a:"10:45",o:"SREE KVR TRAVELS",t:"A/C Sleeper (2+1)",dur:"12h50",f:3632.4,s:34},
   {d:"21:30",a:"07:35",o:"YAS Tours & Travels",t:"Volvo B11R Multi-Axle A/C Sleeper (2+1)",dur:"10h05",f:3540,s:25},
@@ -189,10 +189,34 @@ const BUSES = [
   {d:"16:02",a:"06:30",o:"V Kaveri Travels",t:"Volvo 9600 Multi-Axle A/C Sleeper (2+1)",dur:"14h28",f:4163.5,s:32},
   {d:"15:20",a:"05:45",o:"Jagan Travels",t:"A/C Seater / Sleeper (2+1)",dur:"14h24",f:4199,s:30}
 ];
+const BUSES = [
+  {d:"22:40",a:"08:40",o:"Balaji Cabs",t:"Bharat Benz A/C Sleeper (2+1)",dur:"10h00",f:2999,s:20},
+  {d:"22:00",a:"10:45",o:"SREE KVR TRAVELS",t:"A/C Sleeper (2+1)",dur:"12h50",f:3530.2,s:34},
+  {d:"21:30",a:"07:35",o:"YAS Tours & Travels",t:"Volvo B11R Multi-Axle A/C Sleeper (2+1)",dur:"10h05",f:3540,s:25},
+  {d:"21:00",a:"08:00",o:"Sri Vaari Travels",t:"A/C Sleeper (2+1)",dur:"11h00",f:4039,s:21},
+  {d:"20:55",a:"08:20",o:"Balaji Cabs",t:"Bharat Benz A/C Sleeper (2+1)",dur:"11h25",f:3999,s:24},
+  {d:"20:47",a:"09:12",o:"Rainbow Ryders",t:"Bharat Benz A/C Sleeper (2+1)",dur:"12h25",f:4709,s:25},
+  {d:"20:45",a:"08:15",o:"SBM TRAANSPORT",t:"Bharat Benz A/C Sleeper (2+1)",dur:"11h30",f:4112.85,s:18},
+  {d:"19:15",a:"07:22",o:"Rainbow Ryders",t:"Bharat Benz A/C Sleeper (2+1)",dur:"12h07",f:4639,s:25},
+  {d:"19:10",a:"07:30",o:"V Kaveri Travels",t:"Volvo 9600 SLX Multi-Axle AC Sleeper (2+1)",dur:"12h20",f:4200,s:29},
+  {d:"19:05",a:"08:00",o:"Pramukh Travels",t:"Volvo 9600 SLX Multi-Axle AC Sleeper (2+1)",dur:"12h55",f:4000,s:32},
+  {d:"19:00",a:"08:10",o:"BSR Tours And Travels",t:"Volvo 9600 SLX Multi-Axle AC Sleeper (2+1)",dur:"13h10",f:4500,s:24},
+  {d:"18:50",a:"07:15",o:"Ziel Mobility",t:"A/C Seater / Sleeper (2+1)",dur:"12h25",f:4979.52,s:17},
+  {d:"18:50",a:"07:00",o:"Sri Krishna Travels",t:"A/C Sleeper (2+1)",dur:"12h10",f:7000,s:24},
+  {d:"18:46",a:"07:00",o:"Mythri Tours And Travels",t:"A/C Sleeper (2+1)",dur:"12h14",f:3323,s:30},
+  {d:"18:35",a:"07:45",o:"Jagan Travels",t:"Volvo 9600 Multi-Axle A/C Sleeper (2+1)",dur:"13h10",f:4699,s:40},
+  {d:"18:30",a:"07:15",o:"VSR Tours and Travels",t:"A/C Sleeper (2+1)",dur:"12h45",f:3664,s:23},
+  {d:"18:15",a:"07:50",o:"FlixBus",t:"Volvo 9600 Multi-Axle A/C Sleeper (2+1)",dur:"13h35",f:3260.96,s:40},
+  {d:"17:30",a:"06:30",o:"Rainbow Ryders",t:"Bharat Benz Seater /Sleeper (2+1)",dur:"13h00",f:4629,s:20},
+  {d:"17:30",a:"06:30",o:"Mythri Tours And Travels",t:"Bharat Benz A/C Sleeper (2+1)",dur:"13h00",f:3521,s:30},
+  {d:"17:21",a:"06:30",o:"LG BUS",t:"Bharat Benz A/C Sleeper (2+1)",dur:"13h12",f:3792,s:24},
+  {d:"16:02",a:"06:30",o:"V Kaveri Travels",t:"Volvo 9600 Multi-Axle A/C Sleeper (2+1)",dur:"14h28",f:4163.5,s:32},
+  {d:"15:20",a:"05:45",o:"Jagan Travels",t:"A/C Seater / Sleeper (2+1)",dur:"14h24",f:4034,s:30}
+];
 const money = f => "₹" + f.toLocaleString("en-IN", {maximumFractionDigits: 0});
 
 /* ---------- captures & deltas (vs first capture) ---------- */
-const CAPTURES = [{ date: "2026-12-08", buses: BUSES_08DEC }, { date: "2026-12-12", buses: BUSES }];
+const CAPTURES = [{ date: "2026-12-08", buses: BUSES_08DEC }, { date: "2026-12-12", buses: BUSES_12DEC }, { date: "2026-12-13", buses: BUSES }];
 function withKeys(buses){
   const seen = new Map();
   return buses.map(b => {
@@ -263,16 +287,38 @@ function chartSvg(b, compact){
   const t0 = ts(series[0].date) - 2 * DAY;
   const t1 = ts(series[series.length - 1].date) + 2 * DAY;
   const x = d => m.l + (ts(d) - t0) / (t1 - t0) * pw;
-  const yF = v => m.t + (1 - v / 10000) * ph;
-  const yS = v => m.t + (1 - v / 50) * ph;
+  // Dynamic scales based on this bus's own data
+  const fares = series.map(p => p.f), seats = series.map(p => p.s);
+  let fLo = Math.min(...fares), fHi = Math.max(...fares);
+  let sLo = Math.min(...seats), sHi = Math.max(...seats);
+  if (fHi === fLo) { const pad = Math.max(500, fHi * 0.1); fLo -= pad; fHi += pad; }
+  else { const pad = (fHi - fLo) * 0.3; fLo -= pad; fHi += pad; }
+  if (sHi === sLo) { sLo -= 5; sHi += 5; }
+  else { const pad = (sHi - sLo) * 0.3; sLo -= pad; sHi += pad; }
+  fLo = Math.max(0, Math.floor(fLo / 500) * 500);
+  fHi = Math.ceil(fHi / 500) * 500;
+  sLo = Math.max(0, Math.floor(sLo));
+  sHi = Math.ceil(sHi);
+  if (fHi === fLo) fHi = fLo + 1000;
+  if (sHi === sLo) sHi = sLo + 10;
+  const yF = v => m.t + (1 - (v - fLo) / (fHi - fLo)) * ph;
+  const yS = v => m.t + (1 - (v - sLo) / (sHi - sLo)) * ph;
+  const fStep = Math.max(500, Math.ceil((fHi - fLo) / 4 / 500) * 500);
+  const fTicks = [];
+  for (let v = Math.ceil(fLo / fStep) * fStep; v <= fHi; v += fStep) fTicks.push(v);
+  if (!fTicks.length) fTicks.push(Math.round((fLo + fHi) / 2));
+  const sStep = Math.max(1, Math.round((sHi - sLo) / 3));
+  const sTicks = [];
+  for (let v = sLo; v <= sHi; v += sStep) sTicks.push(v);
+  if (sTicks[sTicks.length - 1] !== sHi) sTicks.push(sHi);
 
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Average sleeper fare and sleeper seats by day for ${b.o}, ${b.d} departure">`;
 
-  [0, 5000, 10000].forEach(v => {
+  fTicks.forEach(v => {
     s += `<line x1="${m.l}" y1="${yF(v)}" x2="${W - m.r}" y2="${yF(v)}" stroke="#f4eee0" stroke-width="1"/>`;
-    s += `<text x="${m.l - 8}" y="${yF(v) + 4}" font-size="${cfg.tick}" fill="#6b6580" text-anchor="end">${v === 0 ? "0" : v / 1000 + "k"}</text>`;
+    s += `<text x="${m.l - 8}" y="${yF(v) + 4}" font-size="${cfg.tick}" fill="#6b6580" text-anchor="end">${v >= 1000 ? (v / 1000) + "k" : v}</text>`;
   });
-  [0, 25, 50].forEach(v => {
+  sTicks.forEach(v => {
     s += `<text x="${W - m.r + 8}" y="${yS(v) + 4}" font-size="${cfg.tick}" fill="#0f6a5c">${v}</text>`;
   });
   [t0, t1].forEach(t => {
@@ -289,8 +335,9 @@ function chartSvg(b, compact){
   }
 
   series.forEach(pt => {
-    s += `<circle cx="${x(pt.date)}" cy="${yF(pt.f)}" r="4.6" fill="#2c2653" stroke="#fffdf7" stroke-width="1.2"/>`;
-    s += `<circle cx="${x(pt.date)}" cy="${yS(pt.s)}" r="3.8" fill="#0f6a5c" stroke="#fffdf7" stroke-width="1.2"/>`;
+    const tip = `${b.d} ${b.o} · ${tick(pt.date)}: ${money(pt.f)}, ${pt.s} sleeper`;
+    s += `<circle cx="${x(pt.date)}" cy="${yF(pt.f)}" r="4.6" fill="#2c2653" stroke="#fffdf7" stroke-width="1.2"><title>${tip} (fare)</title></circle>`;
+    s += `<circle cx="${x(pt.date)}" cy="${yS(pt.s)}" r="3.8" fill="#0f6a5c" stroke="#fffdf7" stroke-width="1.2"><title>${tip} (seats)</title></circle>`;
   });
 
   const p = series[series.length - 1];

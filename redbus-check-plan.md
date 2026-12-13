@@ -147,3 +147,15 @@ Pause/resume or delete via the task list (Settings → Scheduled tasks) once 24 
   in words-format, several double-checked; volatile intraday flapping of
   ±1–2 berths observed during the session but all series settled at filed
   values). Dashboard unchanged.
+- **13 Dec 2026, ~midday IST** — success (manual midday run, both legs).
+  Outbound 20 buses (+1 NEW Madesh 23:30, 5000/40): IntrCity 23:30 repriced
+  3306.2 → 5250 (re-verified, all 18 at 5250); SBM 3421.95 → 3558.45,
+  berths 24 → 21; Madesh 21:30 2909 → 2849 (37 → 36); Bharathi 22:50
+  3648 → 3598; Bharathi 22:00 2995 → 2953; LION 2819 → 2789 (30 → 29);
+  Vikram 21:45 2787 → 2807; Vikram 21:30 2999 → 2991; FlixBus 21:40 berths
+  35 → 36; Sri Krishna berths 18 → 17; Tulasi berths 20 → 19;
+  IntrCity 23:45 berths 22 → 20 (avg flat). Dashboard holds 14 captures.
+  Return 22 buses, same set: SREE KVR 3632 → 3530; Ziel 4429 → 4980;
+  Mythri 18:46 3453/32 → 3323/30; Mythri 17:30 3661 → 3521;
+  Rainbow 17:30 4679 → 4629; Jagan 15:20 4199 → 4034;
+  Rainbow 19:15 berths 24 → 25. Dashboard holds 3 captures.
