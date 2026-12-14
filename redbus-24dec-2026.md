@@ -8,42 +8,42 @@ Compiled 14 Dec 2026 (nightly multi-site pass). Earlier captures (25 Nov–13 De
 
 | Dep (LB Nagar) | Operator | Avg fare ₹ (cheapest FINAL avg-of-8, excl-tax) | Sleeper seats (redBus FINAL) | Arr (Koyambedu) | Website (cheapest, ties listed) | Dept stop | Arr stop |
 |---|---|---|---|---|---|---|---|
-| 23:15 | Sri Tulasi Tours | 2,437 | 20 | 10:30 | Yatra, goibibo | LB Nagar | Koyambedu |
-| 20:05 | FlixBus | 2,528 | 10 | 08:25 | MMT | Hyderabad - LB Nagar (S) (Van Pickups) | Chennai - Koyambedu Canara Bank |
-| 19:30 | Sri Sugam Bus Tours and Travels | 2,552 | 20 | 06:30 | MMT, ixigo | LB Nagar | Koyembedu |
-| 21:30 | Madesh Travels | 2,637 | 29 | 08:10 | Paytm | LB Nagar | Koyambedu |
-| 19:50 | Sri Krishna Travels | 2,660 | 12 | 06:55 | ixigo | L.B.Nagar | Koyembedu |
-| 22:25 | Vikram Travels | 2,707 | 20 | 10:00 | Yatra, goibibo | LB Nagar | Koyembedu |
-| 23:10 | LION Travels | 2,714 | 23 | 10:45 | Yatra, goibibo, Paytm | LB NAGAR | Koyambedu Royal Plaza Hotel |
-| 21:30 | FlixBus | 2,790 | 30 | 10:10 | goibibo | Hyderabad - LB Nagar (S) (Van Pickups) | Chennai - Koyambedu |
-| 20:30 | FlixBus | 2,790 | 30 | 08:55 | goibibo | Hyderabad - LB Nagar (S) (Van Pickups) | Chennai - Koyambedu |
-| 19:30 | FlixBus | 2,790 | 27 | 07:40 | goibibo | Hyderabad - LB Nagar (S) (Van Pickups) | Chennai - Koyambedu Canara Bank |
-| 19:45 | FlixBus | 2,790 | 30 | 07:55 | goibibo | Hyderabad - LB Nagar (S) (Van Pickups) | Chennai - Koyambedu Canara Bank |
-| 20:00 | FlixBus | 2,790 | 30 | 08:20 | goibibo | Hyderabad - LB Nagar (S) (Van Pickups) | Chennai - Koyambedu (infront of election commission) |
-| 22:55 | Sri Krishna Travels | 2,800 | 7 | 10:00 | Yatra, goibibo, Paytm | LB Nagar | Koyembedu |
-| 21:30 | Sri Sugam Bus Tours and Travels | 2,809 | 16 | 08:30 | MMT | LB Nagar | Koyembedu |
-| 21:00 | Pramukh Travels | 2,825 | 21 | 07:50 | ixigo | LB Nagar | Koyembedu |
-| 21:30 | Vikram Travels | 2,867 | 22 | 08:10 | Yatra, goibibo | LB Nagar | Koyembedu |
-| 23:00 | Bharathi Travels | 2,934 | 26 | 09:45 | Yatra, goibibo | Lb Nagar | Koyambedu Office |
-| 22:05 | ZENZU BUS | 2,999 | 26 | 09:50 | redBus, AbhiBus, MMT, EMT, Yatra, ixigo, goibibo | LB Nagar (Pickup Van/Bus) | Koyambedu |
-| 19:55 | IntrCity SmartBus | 3,019 | 23 | 07:40 | ixigo | LB Nagar (Van Pickup) | Koyambedu |
-| 20:20 | IntrCity SmartBus | 3,019 | 16 | 08:20 | ixigo | LB Nagar | Koyambedu |
-| 20:55 | IntrCity SmartBus | 3,058 | 13 | 08:50 | ixigo | LB Nagar | Koyambedu |
-| 23:10 | V Kaveri Travels | 3,103 | 21 | 10:00 | AbhiBus, goibibo | LB Nagar | Koyembedu |
-| 19:30 | zingbus plus | 3,181 | 19 | 07:30 | ZingBus direct | LB Nagar (Pickup By Van) | Koyambedu Royal Plaza Opp flower Market |
-| 20:40 | V Kaveri Travels | 3,195 | 21 | 08:00 | ixigo | LB Nagar | Koyembedu |
-| 22:00 | SBM TRAANSPORT | 3,199 | 17 | 08:40 | Yatra, goibibo | Lb Nagar | Koyambedu SBM Office |
-| 23:35 | AVK Travels | 3,204 | 10 | 09:20 | Yatra, goibibo | LB Nagar (No Dinner Stop) | Koyambedu |
-| 19:50 | Vikram Travels | 3,262 | 18 | 06:50 | ixigo | LB Nagar | Koyembedu |
-| 23:00 | Bharathi Travels | 3,265 | 24 | 09:45 | Yatra, goibibo | Lb Nagar | Koyambedu |
-| 23:45 | IntrCity SmartBus | 3,280 | 15 | 12:00 | redBus, AbhiBus, MMT, EMT, Yatra, Travelyaari, ixigo, goibibo, Paytm, IntrCity direct | LB Nagar | Koyambedu |
-| 22:00 | IntrCity SmartBus | 3,280 | 16 | 10:00 | redBus, AbhiBus, MMT, EMT, Yatra, Travelyaari, ixigo, goibibo, Paytm, IntrCity direct | LB Nagar | Koyambedu |
-| 21:10 | BSR Tours And Travels | 3,306 | 21 | 08:50 | ixigo | LB Nagar | Koyembedu |
-| 20:30 | Mayuri Travels | 3,799 | 22 | 07:50 | ixigo | LB Nagar | Koyambedu |
-| 20:20 | zingbus Maxx | 4,138 | 20 | 08:50 | ZingBus direct | LB Nagar (Pickup By Van) | Koyambedu (Infront of Geetham Restaurant) |
-| 23:30 | Madesh Travels | 4,900 | 34 | 10:15 | Paytm | Kukatpally (no LB Nagar) | Koyambedu |
-| 23:30 | IntrCity SmartBus | 5,000 | 15 | 11:30 | redBus, AbhiBus, MMT, EMT, Yatra, Travelyaari, ixigo, goibibo, Paytm, IntrCity direct | LB Nagar | Koyambedu |
-| 00:20 | MRM Travels | 5,999 | 12 | 12:10 | redBus, AbhiBus, MMT, EMT, Yatra, ixigo, goibibo, Paytm | Lb Nagar | Koyambedu |
+| 23:15 | Sri Tulasi Tours | 2437 | 20 | 10:30 | goibibo | LB Nagar | Koyambedu |
+| 20:05 | FlixBus | 2528 | 10 | 08:25 | MMT | Hyderabad - LB Nagar (S) (Van Pickups) | Chennai - Koyambedu Canara Bank |
+| 23:10 | LION Travels | 2609 | 23 | 10:45 | goibibo, Paytm | LB NAGAR | Koyambedu Royal Plaza Hotel |
+| 21:30 | Madesh Travels | 2637 | 29 | 08:10 | Paytm | LB Nagar | Koyambedu |
+| 19:30 | Sri Sugam Bus Tours and Travels | 2679 | 20 | 06:30 | ixigo | LB Nagar | Koyembedu |
+| 22:25 | Vikram Travels | 2707 | 20 | 10:00 | Yatra, goibibo | LB Nagar | Koyembedu |
+| 21:30 | FlixBus | 2790 | 30 | 10:10 | goibibo | Hyderabad - LB Nagar (S) (Van Pickups) | Chennai - Koyambedu |
+| 20:30 | FlixBus | 2790 | 30 | 08:55 | goibibo | Hyderabad - LB Nagar (S) (Van Pickups) | Chennai - Koyambedu |
+| 19:30 | FlixBus | 2790 | 27 | 07:40 | goibibo | Hyderabad - LB Nagar (S) (Van Pickups) | Chennai - Koyambedu Canara Bank |
+| 19:45 | FlixBus | 2790 | 30 | 07:55 | goibibo | Hyderabad - LB Nagar (S) (Van Pickups) | Chennai - Koyambedu Canara Bank |
+| 20:00 | FlixBus | 2790 | 30 | 08:20 | goibibo | Hyderabad - LB Nagar (S) (Van Pickups) | Chennai - Koyambedu (infront of election commission) |
+| 19:50 | Sri Krishna Travels | 2793 | 12 | 06:55 | ixigo | L.B.Nagar | Koyembedu |
+| 22:55 | Sri Krishna Travels | 2800 | 7 | 10:00 | Yatra, goibibo, Paytm | LB Nagar | Koyembedu |
+| 21:30 | Sri Sugam Bus Tours and Travels | 2809 | 16 | 08:30 | MMT | LB Nagar | Koyembedu |
+| 21:30 | Vikram Travels | 2867 | 22 | 08:10 | Yatra, goibibo | LB Nagar | Koyembedu |
+| 21:00 | Pramukh Travels | 2918 | 21 | 07:50 | goibibo | LB Nagar | Koyembedu |
+| 23:00 | Bharathi Travels | 2934 | 26 | 09:45 | goibibo | Lb Nagar | Koyambedu Office |
+| 22:05 | ZENZU BUS | 2992 | 26 | 09:50 | ixigo | LB Nagar (Pickup Van/Bus) | Koyambedu |
+| 23:10 | V Kaveri Travels | 3103 | 21 | 10:00 | AbhiBus | LB Nagar | Koyembedu |
+| 19:55 | IntrCity SmartBus | 3170 | 23 | 07:40 | ixigo | LB Nagar (Van Pickup) | Koyambedu |
+| 20:20 | IntrCity SmartBus | 3170 | 16 | 08:20 | ixigo | LB Nagar | Koyambedu |
+| 19:30 | zingbus plus | 3181 | 19 | 07:30 | ZingBus direct | LB Nagar (Pickup By Van) | Koyambedu Royal Plaza Opp flower Market |
+| 22:00 | SBM TRAANSPORT | 3199 | 17 | 08:40 | goibibo | Lb Nagar | Koyambedu SBM Office |
+| 23:35 | AVK Travels | 3204 | 10 | 09:20 | goibibo | LB Nagar (No Dinner Stop) | Koyambedu |
+| 20:55 | IntrCity SmartBus | 3211 | 13 | 08:50 | ixigo | LB Nagar | Koyambedu |
+| 23:00 | Bharathi Travels | 3265 | 24 | 09:45 | goibibo | Lb Nagar | Koyambedu |
+| 23:45 | IntrCity SmartBus | 3272 | 15 | 12:00 | ixigo | LB Nagar | Koyambedu |
+| 22:00 | IntrCity SmartBus | 3272 | 16 | 10:00 | ixigo | LB Nagar | Koyambedu |
+| 19:50 | Vikram Travels | 3282 | 18 | 06:50 | goibibo | LB Nagar | Koyembedu |
+| 20:40 | V Kaveri Travels | 3355 | 21 | 08:00 | ixigo | LB Nagar | Koyembedu |
+| 21:10 | BSR Tours And Travels | 3471 | 21 | 08:50 | ixigo | LB Nagar | Koyembedu |
+| 20:30 | Mayuri Travels | 3989 | 22 | 07:50 | ixigo | LB Nagar | Koyambedu |
+| 20:20 | zingbus Maxx | 4138 | 20 | 08:50 | ZingBus direct | LB Nagar (Pickup By Van) | Koyambedu (Infront of Geetham Restaurant) |
+| 23:30 | Madesh Travels | 4900 | 34 | 10:15 | Paytm | Kukatpally (no LB Nagar) | Koyambedu |
+| 23:30 | IntrCity SmartBus | 4988 | 15 | 11:30 | ixigo | LB Nagar | Koyambedu |
+| 00:20 | MRM Travels | 5984 | 12 | 12:10 | ixigo | Lb Nagar | Koyambedu |
 
 ## Site coverage (nightly pass)
 
