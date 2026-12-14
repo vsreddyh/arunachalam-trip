@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>redBus sleeper shortlist — Hyderabad → Chennai, 24 Dec 2026</title>
+<title>Sleeper shortlist (multi-site) — Hyderabad → Chennai, 24 Dec 2026</title>
 <style>
   :root{
     --night:#12122b; --ink:#23233d; --plum:#2c2653; --gold:#e8b34b; --gold-deep:#c98a2b;
@@ -49,6 +49,8 @@
   .panel{border:1px solid var(--line); border-top:0; border-radius:0 0 14px 14px; background:#fdf9ef; margin-top:-11px}
   .panel-slot{padding:12px 14px 10px}
   .panel svg{display:block; width:100%; height:auto}
+  .chart-tip{position:fixed; pointer-events:none; background:var(--plum); color:#fff; padding:5px 9px; border-radius:7px; font-size:12px; font-weight:600; z-index:99; display:none; box-shadow:var(--shadow); white-space:nowrap}
+  .node{cursor:pointer}
   .phead{display:flex; flex-wrap:wrap; align-items:baseline; gap:8px; font-size:12px; color:var(--muted); margin-bottom:2px}
   .phead b{font-family:Georgia,serif; font-size:15px; color:var(--night); font-weight:600}
   .plegend{display:flex; gap:14px; flex-wrap:wrap; font-size:11px; color:var(--muted); margin-top:2px}
@@ -84,6 +86,9 @@
   th{font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:700; background:#fdf9ef}
   tbody tr:hover{background:#fdf7e8}
   td.time{font-family:Georgia,serif; font-size:15px; color:var(--night); white-space:nowrap}
+  .stop{display:block; font-family:system-ui,sans-serif; font-size:10px; color:var(--muted); margin-top:2px; white-space:nowrap}
+  tr.intrcity-row td{background:#fff1a8}
+  tbody tr.intrcity-row:hover td{background:#ffec8a}
   td.num{font-variant-numeric:tabular-nums; white-space:nowrap}
   .opname{font-weight:600; color:var(--night)}
   .type{color:var(--muted); font-size:12px}
@@ -95,12 +100,11 @@
 <div class="wrap">
 
   <header class="top">
-    <div class="eyebrow">redBus · read-only check</div>
+    <div class="eyebrow">Multi-site · read-only check</div>
     <h1>Hyderabad → Chennai · Thu 24 Dec 2026</h1>
-    <div class="sub">Sleeper buses departing 21:30–23:45, latest first. *Fare = average of the 10 cheapest available sleeper berths per bus. Last updated 13 Dec 2026, ~midday IST.</div>
+    <div class="sub">Sleeper buses with <b>LB Nagar departure ≥19:30</b> (that time is the departure time; arrivals are the Koyambedu/CMBT times), sorted by cost, lowest first. Fare = cheapest FINAL average across sites: average of the <b>8 cheapest remaining sleeper berths</b> (berth-only; last row in the seat list and half-sold doubles removed), <b>excl-tax</b>. Updated 14 Dec 2026 (nightly pass).</div>
     <div class="chips">
-      <span class="chip"><b>20</b> buses in window</span>
-      <span class="chip">Window <b>21:30 – 23:45</b></span>
+      <span class="chip"><b>36</b> buses (LB Nagar ≥19:30)</span>
       <span class="chip">All <b>A/C sleeper</b></span>
       <a class="chip" href="trip-plan-24-28-dec-2026.html">Go to plan →</a>
       <a class="chip" href="tiruvannamalai-hyderabad-27dec-2026.html">Go to return leg →</a>
@@ -110,32 +114,15 @@
 
   <section class="card">
     <div class="card-head">
-      <h2>Priority operators</h2>
-      <span class="hint">IntrCity and FlixBus first, latest departure at the top · side values = change vs 25 Nov</span>
-    </div>
-    <div class="ops">
-      <div>
-        <div class="op-head"><span class="badge b-intrcity">IntrCity SmartBus</span><span class="hint">3 buses</span></div>
-        <div class="op-list" id="intrcity"></div>
-      </div>
-      <div>
-        <div class="op-head"><span class="badge b-flix">FlixBus</span><span class="hint">2 buses</span></div>
-        <div class="op-list" id="flix"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="card">
-    <div class="card-head">
-      <h2>All other operators</h2>
-      <span class="hint">15 buses · 21:30–23:45 · latest first · side values = change vs 25 Nov</span>
+      <h2>All operators</h2>
+      <span class="hint">36 buses · sorted by cost, lowest first · IntrCity rows highlighted yellow · side values = change vs 25 Nov (pre-14-Dec captures used the old avg-of-10 method; dep/arr = LB Nagar/Koyambedu times)</span>
     </div>
     <div class="scroll">
       <table>
         <thead>
           <tr>
             <th>Dep</th><th>Arr</th><th>Operator</th><th>Type</th><th>Dur</th>
-            <th>Avg fare ₹*</th><th>Sleeper seats</th><th></th>
+            <th>Avg fare ₹*</th><th>Sleeper seats</th><th>Website (cheapest)</th><th></th>
           </tr>
         </thead>
         <tbody id="others"></tbody>
@@ -144,7 +131,7 @@
   </section>
 
   <footer>
-    Source: redBus SRP, Hyderabad → Chennai, 24 Dec 2026, Sleeper filter, sorted Departure time descending. *Fare = average of the 10 cheapest available sleeper berths from the seat layout at capture time (sleeper berths only; seater berths excluded). Seat counts are available sleeper berths only. Read-only — no seats held, nothing booked.
+    Sources (14 Dec 2026 FINAL pass): redBus, AbhiBus, MakeMyTrip, EaseMyTrip, Yatra, Travelyaari, ixigo, goibibo, Paytm (5 buses), Cleartrip*, ZingBus direct, IntrCity direct, FlixBus direct. *Fare = cheapest site's average of the 8 cheapest remaining sleeper berths (berth-only; last row in the seat list and verified half-sold doubles removed), excl-tax — Cleartrip normalized ÷1.05 from its tax-inclusive chart fares (marked *). Website lists every site tied at the lowest price. Seat counts = redBus FINAL remaining berths (chart continuity). Fresh Bus &amp; YoloBus: no service on this route. Read-only — no seats held, nothing booked.
   </footer>
 </div>
 
@@ -453,7 +440,7 @@ const BUSES_12DEC = [
   {d:"21:30",a:"08:00",o:"Madesh Travels",t:"Volvo 9600 SLX A/C Sleeper (2+1)",dur:"10h30",f:2909,s:37},
   {d:"21:30",a:"08:10",o:"Vikram Travels",t:"Volvo 9600 A/C Sleeper (2+1)",dur:"10h40",f:2999,s:29},
 ];
-const BUSES = [
+const BUSES_13DEC = [
 {d:"23:45",a:"10:25",o:"IntrCity SmartBus",t:"A/C Seater/Sleeper (2+1)",dur:"10h40",f:3237.2,s:20},
   {d:"23:30",a:"10:10",o:"IntrCity SmartBus",t:"A/C Seater/Sleeper (2+1)",dur:"10h40",f:5250,s:18},
   {d:"23:30",a:"10:00",o:"Madesh Travels",t:"Volvo 9600 SLX Multi-Axle AC Sleeper (2+1)",dur:"10h30",f:5000,s:40},
@@ -475,12 +462,52 @@ const BUSES = [
   {d:"21:30",a:"08:00",o:"Madesh Travels",t:"Volvo 9600 SLX A/C Sleeper (2+1)",dur:"10h30",f:2849,s:36},
   {d:"21:30",a:"08:10",o:"Vikram Travels",t:"Volvo 9600 A/C Sleeper (2+1)",dur:"10h40",f:2991,s:29},
 ];
+/* 14 Dec 2026 FINAL multi-site: f = cheapest excl-tax avg-of-8 across sites; s = redBus FINAL kept; w = all tied-cheapest websites (*Cleartrip excl-tax normalized ÷1.05) */
+const BUSES = [
+{d:"22:00",a:"10:00",o:"Sri Tulasi Tours",t:"A/C Sleeper (2+1)",dur:"12h00",f:2437,s:20,w:"Yatra, goibibo",dp:"LB Nagar",ap:"Koyambedu",lb:"23:15",koy:"10:30"},
+{d:"21:15",a:"08:25",o:"FlixBus",t:"A/C Seater/Sleeper (2+1)",dur:"11h10",f:2528,s:10,w:"MMT",dp:"Hyderabad - LB Nagar (S) (Van Pickups)",ap:"Chennai - Koyambedu Canara Bank",lb:"20:05",koy:"08:25"},
+{d:"19:30",a:"06:45",o:"Sri Sugam Bus Tours and Travels",t:"Bharat Benz A/C Seater/Sleeper (2+1)",dur:"11h15",f:2552,s:20,w:"MMT, ixigo",dp:"LB Nagar",ap:"Koyembedu",lb:"19:30",koy:"06:30"},
+{d:"21:30",a:"08:00",o:"Madesh Travels",t:"Volvo 9600 SLX A/C Sleeper (2+1)",dur:"10h30",f:2637,s:29,w:"Paytm",dp:"LB Nagar",ap:"Koyambedu",lb:"21:30",koy:"08:10"},
+{d:"19:30",a:"06:50",o:"Sri Krishna Travels",t:"Volvo 9600 SLX Multi-Axle AC Sleeper (2+1)",dur:"11h20",f:2660,s:12,w:"ixigo",dp:"L.B.Nagar",ap:"Koyembedu",lb:"19:50",koy:"06:55"},
+{d:"21:45",a:"10:00",o:"Vikram Travels",t:"A/C Sleeper (2+1)",dur:"12h15",f:2707,s:20,w:"Yatra, goibibo",dp:"LB Nagar",ap:"Koyembedu",lb:"22:25",koy:"10:00"},
+{d:"23:10",a:"10:45",o:"LION Travels",t:"Bharat Benz A/C Sleeper (2+1)",dur:"11h35",f:2714,s:23,w:"Yatra, goibibo, Paytm",dp:"LB NAGAR",ap:"Koyambedu Royal Plaza Hotel",lb:"23:10",koy:"10:45"},
+{d:"22:40",a:"10:10",o:"FlixBus",t:"A/C Sleeper (2+1)",dur:"11h30",f:2790,s:30,w:"goibibo",dp:"Hyderabad - LB Nagar (S) (Van Pickups)",ap:"Chennai - Koyambedu",lb:"21:30",koy:"10:10"},
+{d:"21:40",a:"08:55",o:"FlixBus",t:"A/C Sleeper (2+1)",dur:"11h15",f:2790,s:30,w:"goibibo",dp:"Hyderabad - LB Nagar (S) (Van Pickups)",ap:"Chennai - Koyambedu",lb:"20:30",koy:"08:55"},
+{d:"20:40",a:"07:40",o:"FlixBus",t:"A/C Sleeper (2+1)",dur:"11h00",f:2790,s:27,w:"goibibo",dp:"Hyderabad - LB Nagar (S) (Van Pickups)",ap:"Chennai - Koyambedu Canara Bank",lb:"19:30",koy:"07:40"},
+{d:"20:20",a:"07:55",o:"FlixBus",t:"VE A/C Sleeper (2+1)",dur:"11h35",f:2790,s:30,w:"goibibo",dp:"Hyderabad - LB Nagar (S) (Van Pickups)",ap:"Chennai - Koyambedu Canara Bank",lb:"19:45",koy:"07:55"},
+{d:"21:15",a:"08:20",o:"FlixBus",t:"A/C Sleeper (2+1)",dur:"11h05",f:2790,s:30,w:"goibibo",dp:"Hyderabad - LB Nagar (S) (Van Pickups)",ap:"Chennai - Koyambedu (infront of election commission)",lb:"20:00",koy:"08:20"},
+{d:"23:00",a:"09:30",o:"Sri Krishna Travels",t:"Volvo 9600 A/C Sleeper (2+1)",dur:"10h30",f:2800,s:7,w:"Yatra, goibibo, Paytm",dp:"LB Nagar",ap:"Koyembedu",lb:"22:55",koy:"10:00"},
+{d:"21:30",a:"08:45",o:"Sri Sugam Bus Tours and Travels",t:"A/C Seater/Sleeper (2+1)",dur:"11h15",f:2809,s:16,w:"MMT",dp:"LB Nagar",ap:"Koyembedu",lb:"21:30",koy:"08:30"},
+{d:"21:00",a:"07:30",o:"Pramukh Travels",t:"Volvo 9600 SLX Multi-Axle AC Sleeper (2+1)",dur:"10h30",f:2825,s:21,w:"ixigo",dp:"LB Nagar",ap:"Koyembedu",lb:"21:00",koy:"07:50"},
+{d:"21:30",a:"08:10",o:"Vikram Travels",t:"Volvo 9600 A/C Sleeper (2+1)",dur:"10h40",f:2867,s:22,w:"Yatra, goibibo",dp:"LB Nagar",ap:"Koyembedu",lb:"21:30",koy:"08:10"},
+{d:"22:00",a:"09:00",o:"Bharathi Travels",t:"Volvo 9600 SLX A/C Sleeper (2+1)",dur:"11h00",f:2934,s:26,w:"Yatra, goibibo",dp:"Lb Nagar",ap:"Koyambedu Office",lb:"23:00",koy:"09:45"},
+{d:"22:30",a:"08:30",o:"ZENZU BUS",t:"Bharat Benz A/C Sleeper (2+1)",dur:"10h00",f:2999,s:26,w:"redBus, AbhiBus, MMT, EMT, Yatra, ixigo, goibibo",dp:"LB Nagar (Pickup Van/Bus)",ap:"Koyambedu",lb:"22:05",koy:"09:50"},
+{d:"19:55",a:"06:20",o:"IntrCity SmartBus",t:"Bharat Benz A/C Sleeper (2+1)",dur:"11h45",f:3019,s:23,w:"ixigo",dp:"LB Nagar (Van Pickup)",ap:"Koyambedu",lb:"19:55",koy:"07:40"},
+{d:"20:20",a:"06:45",o:"IntrCity SmartBus",t:"A/C Seater/Sleeper (2+2)",dur:"10h25",f:3019,s:16,w:"ixigo",dp:"LB Nagar",ap:"Koyambedu",lb:"20:20",koy:"08:20"},
+{d:"20:55",a:"07:30",o:"IntrCity SmartBus",t:"A/C Seater/Sleeper (2+1)",dur:"10h35",f:3058,s:13,w:"ixigo",dp:"LB Nagar",ap:"Koyambedu",lb:"20:55",koy:"08:50"},
+{d:"23:10",a:"09:30",o:"V Kaveri Travels",t:"Volvo 9600 A/C Sleeper (2+1)",dur:"10h20",f:3103,s:21,w:"AbhiBus, goibibo",dp:"LB Nagar",ap:"Koyembedu",lb:"23:10",koy:"10:00"},
+{d:"21:10",a:"06:10",o:"zingbus plus",t:"A/C Sleeper (2+1)",dur:"9h00",f:3181,s:19,w:"ZingBus direct",dp:"LB Nagar (Pickup By Van)",ap:"Koyambedu Royal Plaza Opp flower Market",lb:"19:30",koy:"07:30"},
+{d:"21:00",a:"07:30",o:"V Kaveri Travels",t:"Volvo 9600 SLX Multi-Axle AC Sleeper (2+1)",dur:"10h50",f:3195,s:21,w:"ixigo",dp:"LB Nagar",ap:"Koyembedu",lb:"20:40",koy:"08:00"},
+{d:"22:00",a:"08:40",o:"SBM TRAANSPORT",t:"Bharat Benz A/C Sleeper (2+1)",dur:"10h40",f:3199,s:17,w:"Yatra, goibibo",dp:"Lb Nagar",ap:"Koyambedu SBM Office",lb:"22:00",koy:"08:40"},
+{d:"21:40",a:"09:20",o:"AVK Travels",t:"Bharat Benz A/C Seater/Sleeper (2+1)",dur:"11h40",f:3204,s:10,w:"Yatra, goibibo",dp:"LB Nagar (No Dinner Stop)",ap:"Koyambedu",lb:"23:35",koy:"09:20"},
+{d:"19:50",a:"06:50",o:"Vikram Travels",t:"Volvo 9600 Multi-Axle A/C Sleeper (2+1)",dur:"11h00",f:3262,s:18,w:"ixigo",dp:"LB Nagar",ap:"Koyembedu",lb:"19:50",koy:"06:50"},
+{d:"22:50",a:"09:00",o:"Bharathi Travels",t:"Scania A/C Sleeper (2+1)",dur:"10h10",f:3265,s:24,w:"Yatra, goibibo",dp:"Lb Nagar",ap:"Koyambedu",lb:"23:00",koy:"09:45"},
+{d:"23:45",a:"10:25",o:"IntrCity SmartBus",t:"A/C Seater/Sleeper (2+1)",dur:"10h40",f:3280,s:15,w:"redBus, AbhiBus, MMT, EMT, Yatra, Travelyaari, ixigo, goibibo, Paytm, IntrCity direct",dp:"LB Nagar",ap:"Koyambedu",lb:"23:45",koy:"12:00"},
+{d:"22:00",a:"08:50",o:"IntrCity SmartBus",t:"A/C Seater/Sleeper (2+1)",dur:"10h50",f:3280,s:16,w:"redBus, AbhiBus, MMT, EMT, Yatra, Travelyaari, ixigo, goibibo, Paytm, IntrCity direct",dp:"LB Nagar",ap:"Koyambedu",lb:"22:00",koy:"10:00"},
+{d:"21:10",a:"08:15",o:"BSR Tours And Travels",t:"Volvo 9600 Multi-Axle A/C Sleeper (2+1)",dur:"11h05",f:3306,s:21,w:"ixigo",dp:"LB Nagar",ap:"Koyembedu",lb:"21:10",koy:"08:50"},
+{d:"20:00",a:"07:30",o:"Mayuri Travels",t:"Volvo 9600 Multi-Axle A/C Sleeper (2+1)",dur:"11h20",f:3799,s:22,w:"ixigo",dp:"LB Nagar",ap:"Koyambedu",lb:"20:30",koy:"07:50"},
+{d:"22:05",a:"06:50",o:"zingbus Maxx",t:"Volvo 9600 A/C Sleeper (2+1)",dur:"8h45",f:4138,s:20,w:"ZingBus direct",dp:"LB Nagar (Pickup By Van)",ap:"Koyambedu (Infront of Geetham Restaurant)",lb:"20:20",koy:"08:50"},
+{d:"23:30",a:"10:00",o:"Madesh Travels",t:"Volvo 9600 SLX Multi-Axle AC Sleeper (2+1)",dur:"10h30",f:4900,s:34,w:"Paytm",dp:"Kukatpally (no LB Nagar)",ap:"Koyambedu",lb:"23:30",koy:"10:15"},
+{d:"23:30",a:"10:10",o:"IntrCity SmartBus",t:"A/C Seater/Sleeper (2+1)",dur:"10h40",f:5000,s:15,w:"redBus, AbhiBus, MMT, EMT, Yatra, Travelyaari, ixigo, goibibo, Paytm, IntrCity direct",dp:"LB Nagar",ap:"Koyambedu",lb:"23:30",koy:"11:30"},
+{d:"22:30",a:"12:10",o:"MRM Travels",t:"A/C Seater/Sleeper (2+1)",dur:"13h40",f:5999,s:12,w:"redBus, AbhiBus, MMT, EMT, Yatra, ixigo, goibibo, Paytm",dp:"Lb Nagar",ap:"Koyambedu",lb:"00:20",koy:"12:10"}
+];
 const money = f => "₹" + f.toLocaleString("en-IN", {maximumFractionDigits: 0});
 
 /* ---------- captures & deltas (vs first capture) ---------- */
 const CAPTURES = [{ date: "2026-11-25", buses: BUSES_25NOV }, { date: "2026-11-26", buses: BUSES_26NOV }, { date: "2026-11-27", buses: BUSES_27NOV }, { date: "2026-11-28", buses: BUSES_28NOV }, { date: "2026-11-29", buses: BUSES_29NOV }, { date: "2026-12-01", buses: BUSES_01DEC }, { date: "2026-12-02", buses: BUSES_02DEC }, { date: "2026-12-03", buses: BUSES_03DEC }, { date: "2026-12-05", buses: BUSES_05DEC }, { date: "2026-12-06", buses: BUSES_06DEC }, { date: "2026-12-07", buses: BUSES_07DEC }, { date: "2026-12-08", buses: BUSES_08DEC },
   { date: "2026-12-12", buses: BUSES_12DEC },
-  { date: "2026-12-13", buses: BUSES }];
+  { date: "2026-12-13", buses: BUSES_13DEC },
+  { date: "2026-12-14", buses: BUSES }];
 function withKeys(buses){
   const seen = new Map();
   return buses.map(b => {
@@ -526,16 +553,14 @@ function busCard(b, i){
     <div>
       <div class="who">${b.o}</div>
       <div class="meta">${b.t} · ${b.dur} · ${b.s} sleeper seats <span class="sdelta">${sideSeat(i)}</span></div>
+      <div class="meta">Cheapest: <b>${b.w || ""}</b></div>
       <button class="chartbtn" data-idx="${i}" aria-expanded="false" aria-controls="pan-${i}">Show price &amp; seats</button>
     </div>
     <div class="fare">${money(b.f)}${sideFare(i)}</div>
   </div>
   <div class="panel" id="pan-${i}" hidden><div class="panel-slot"></div></div>`;
 }
-const intrcity = BUSES.map((b, i) => ({b, i})).filter(x => x.b.o === "IntrCity SmartBus");
-const flix = BUSES.map((b, i) => ({b, i})).filter(x => x.b.o === "FlixBus");
-document.getElementById("intrcity").innerHTML = intrcity.map(x => busCard(x.b, x.i)).join("");
-document.getElementById("flix").innerHTML = flix.map(x => busCard(x.b, x.i)).join("");
+/* Priority cards removed 14 Dec: IntrCity rows are pinned at the top of the single main table; FlixBus is a normal row. */
 
 
 const ts = d => typeof d === "number" ? d : Date.parse(d + "T00:00:00Z");
@@ -603,9 +628,11 @@ function chartSvg(b, compact){
   }
 
   series.forEach(pt => {
-    const tip = `${b.d} ${b.o} · ${tick(pt.date)}: ${money(pt.f)}, ${pt.s} sleeper`;
-    s += `<circle cx="${x(pt.date)}" cy="${yF(pt.f)}" r="4.6" fill="#2c2653" stroke="#fffdf7" stroke-width="1.2"><title>${tip} (fare)</title></circle>`;
-    s += `<circle cx="${x(pt.date)}" cy="${yS(pt.s)}" r="3.8" fill="#0f6a5c" stroke="#fffdf7" stroke-width="1.2"><title>${tip} (seats)</title></circle>`;
+    const tip = `${b.lb || b.d} ${b.o} · ${tick(pt.date)}: ${money(pt.f)}, ${pt.s} sleeper`;
+    s += `<circle cx="${x(pt.date)}" cy="${yF(pt.f)}" r="4.6" fill="#2c2653" stroke="#fffdf7" stroke-width="1.2" pointer-events="none"/>`;
+    s += `<circle class="node" cx="${x(pt.date)}" cy="${yF(pt.f)}" r="13" fill="#000" fill-opacity="0" stroke="none" data-tip="${tip} (fare)"/>`;
+    s += `<circle cx="${x(pt.date)}" cy="${yS(pt.s)}" r="3.8" fill="#0f6a5c" stroke="#fffdf7" stroke-width="1.2" pointer-events="none"/>`;
+    s += `<circle class="node" cx="${x(pt.date)}" cy="${yS(pt.s)}" r="13" fill="#000" fill-opacity="0" stroke="none" data-tip="${tip} (seats)"/>`;
   });
 
   const p = series[series.length - 1];
@@ -623,13 +650,30 @@ function chartSvg(b, compact){
 }
 
 function chartPanel(b, compact){
-  return `<div class="phead"><b>${b.d} ${b.o}</b><span>${b.t} · ${b.dur} · arrives ${b.a} · ${b.s} sleeper seats left</span></div>
+  return `<div class="phead"><b>${b.lb || b.d} ${b.o}</b><span>${b.t} · ${b.dur} · arrives ${b.koy || b.a} · ${b.s} sleeper seats left</span></div>
   ${chartSvg(b, compact)}
   <div class="plegend">
     <span><i class="swatch" style="background:#2c2653"></i>Avg sleeper fare ₹ (left)</span>
     <span><i class="swatch" style="background:#0f6a5c"></i>Sleeper seats left (right)</span>
   </div>`;
 }
+
+const chartTip = document.createElement("div");
+chartTip.className = "chart-tip";
+document.body.appendChild(chartTip);
+document.addEventListener("mouseover", e => {
+  const n = e.target.closest ? e.target.closest(".node") : null;
+  if (n) { chartTip.textContent = n.dataset.tip; chartTip.style.display = "block"; }
+});
+document.addEventListener("mousemove", e => {
+  if (chartTip.style.display === "block") {
+    chartTip.style.left = (e.clientX + 12) + "px";
+    chartTip.style.top = (e.clientY + 14) + "px";
+  }
+});
+document.addEventListener("mouseout", e => {
+  if (e.target.closest && e.target.closest(".node")) chartTip.style.display = "none";
+});
 
 document.addEventListener("click", e => {
   const btn = e.target.closest(".chartbtn");
@@ -647,19 +691,20 @@ document.addEventListener("click", e => {
 });
 
 /* ---------- others table ---------- */
-const others = BUSES.map((b, i) => ({b, i})).filter(x => x.b.o !== "IntrCity SmartBus" && x.b.o !== "FlixBus");
+const others = BUSES.map((b, i) => ({b, i}));
 document.getElementById("others").innerHTML = others.map(({b, i}) => `
-  <tr>
-    <td class="time">${b.d}</td>
-    <td class="num">${b.a}</td>
+  <tr${b.o === "IntrCity SmartBus" ? ' class="intrcity-row"' : ""}>
+    <td class="time">${b.lb || b.d}${b.dp ? `<small class="stop">${b.dp}</small>` : ""}</td>
+    <td class="num">${b.koy || b.a}${b.ap ? `<small class="stop">${b.ap}</small>` : ""}</td>
     <td class="opname">${b.o}</td>
     <td class="type">${b.t}</td>
     <td class="num">${b.dur}</td>
     <td class="num">${money(b.f)}${sideFare(i)}</td>
     <td class="num">${b.s}${sideSeatTd(i)}</td>
+    <td>${b.w || ""}</td>
     <td><button class="chartbtn" data-idx="${i}" aria-expanded="false" aria-controls="pan-${i}">Show price &amp; seats</button></td>
   </tr>
-  <tr class="detail" id="pan-${i}" hidden><td colspan="8"><div class="panel-slot"></div></td></tr>`).join("");
+  <tr class="detail" id="pan-${i}" hidden><td colspan="9"><div class="panel-slot"></div></td></tr>`).join("");
 
 </script>
 </body>
