@@ -99,10 +99,10 @@
 
   <header class="top">
     <div class="eyebrow">Multi-site · read-only check</div>
-    <h1>Tiruvannamalai → Hyderabad · Sun 27 Dec 2026</h1>
-    <div class="sub">Sleeper buses departing 15:20–22:40, sorted by cost, lowest first. Goal: reach Hyderabad by ~07:00 on Mon 28 Dec. Fare = cheapest FINAL average across sites: average of the <b>8 cheapest remaining sleeper berths</b> (berth-only; last row in the seat list and half-sold doubles removed), <b>excl-tax</b>. Updated 14 Dec 2026. Rainbow Ryders 19:15 has been withdrawn everywhere.</div>
+    <h1>Return leg: Arunachalam / Katpadi / Chennai → Hyderabad · Sun 27 Dec 2026</h1>
+    <div class="sub">Return-leg sleeper buses from <b>Arunachalam / Tiruvannamalai, Katpadi and Chennai</b> departing 15:20–22:40, sorted by cost, lowest first. Goal: reach Hyderabad by ~07:00 on Mon 28 Dec. Avalurpet-bypass pickups are ignored. Fare = cheapest FINAL average across sites: average of the <b>8 cheapest remaining sleeper berths</b> (berth-only; last row in seat list and half-sold doubles removed), <b>excl-tax</b>. Updated 15 Dec 2026.</div>
     <div class="chips">
-      <span class="chip"><b>21</b> buses in window</span>
+      <span class="chip"><b>29</b> return buses (3 origins)</span>
       <span class="chip">Window <b>15:20 – 22:40</b></span>
       <span class="chip">All <b>A/C sleeper</b></span>
       <a class="chip" href="trip-plan-24-28-dec-2026.html">Go to plan →</a>
@@ -113,13 +113,13 @@
   <section class="card">
     <div class="card-head">
       <h2>All operators</h2>
-      <span class="hint">21 buses · 15:20–22:40 · sorted by cost, lowest first · side values = change vs first capture (8 Dec; pre-14-Dec captures used the old avg-of-10 method)</span>
+      <span class="hint">29 buses · Arunachalam / Katpadi / Chennai · 15:20–22:40 · sorted by cost, lowest first · side values = change vs first capture (8 Dec; pre-14-Dec captures used the old avg-of-10 method)</span>
     </div>
     <div class="scroll">
       <table>
         <thead>
           <tr>
-            <th>Dep</th><th>Arr</th><th>Operator</th><th>Type</th><th>Dur</th>
+            <th>From</th><th>Dep</th><th>Arr</th><th>Operator</th><th>Type</th><th>Dur</th>
             <th>Avg fare ₹*</th><th>Sleeper seats</th><th>Website (cheapest)</th><th></th>
           </tr>
         </thead>
@@ -129,7 +129,7 @@
   </section>
 
   <footer>
-    Sources (14 Dec 2026 FINAL pass): redBus, AbhiBus, MakeMyTrip, EaseMyTrip, Yatra, Travelyaari (5 buses), ixigo, goibibo, Paytm, Cleartrip*, IntrCity partner inventory*, FlixBus direct. *Fare = cheapest site's average of the 8 cheapest remaining sleeper berths (berth-only; last row in the seat list and verified half-sold doubles removed), excl-tax — Cleartrip and IntrCity-partner fares normalized ÷1.05 from tax-inclusive amounts (marked *; Cleartrip FlixBus fares are already excl-tax). Website lists every site tied at the lowest price. Seat counts = redBus FINAL remaining berths. Rainbow Ryders 19:15 withdrawn on every site. SHT Travels 17:05 has 0 sleeper berths. ZingBus has no service on this route; IntrCity SmartBus itself has none (partner inventory only). Read-only — no seats held, nothing booked.
+    Sources (14–15 Dec 2026 returns pass): all 15 sites scanned for Arunachalam, Katpadi and Chennai origins for 27 Dec 2026. Arunachalam rows exclude Avalurpet-bypass pickups (V Kaveri 16:02 &amp; 19:10, VSR 18:30, Mythri 18:46, Rainbow 20:47, YAS 21:30 removed). Katpadi/Chennai rows show buses where at least one site priced an avg-of-8; boarding-point notes are in grey under Dep; grey lines under Arr are the standard drop point plus SE-area and NW Miyapur arrival points from redBus drop lists (LG Bus 19:40 has no SE point). *Fare = cheapest site's average of the 8 cheapest remaining sleeper berths (berth-only; last row in the seat list and verified half-sold doubles removed), excl-tax — Cleartrip and IntrCity-partner fares normalized ÷1.05 where applicable. Website lists every site tied at the lowest price; for new-origin rows Seat counts are the reported kept/pool berths. TGSRTC Chennai 19:30 has 0 sleeper berths; SHT 19:15 0 berths; JBT 19:30 &lt;8 berths. Read-only — no seats held, nothing booked.
   </footer>
 </div>
 
@@ -218,27 +218,35 @@ const BUSES_13DEC = [
 ];
 /* 14 Dec 2026 FINAL multi-site: f = cheapest excl-tax avg-of-8 across sites; s = redBus FINAL kept; w = all tied-cheapest websites (*normalized ÷1.05 excl-tax) */
 const BUSES = [
-{d:"18:50",a:"07:00",o:"Sri Krishna Travels",t:"A/C Sleeper (2+1)",dur:"12h10",f:2575,s:20,w:"goibibo",dp:"Arunachalam (tiruvannamalai)",ap:"Shamshabad",nwT:"08:50",seN:"Shamshabad",seT:"07:00"},
-{d:"22:40",a:"08:40",o:"Balaji Cabs",t:"Bharat Benz A/C Sleeper (2+1)",dur:"10h00",f:2899,s:14,w:"Cleartrip*",dp:"Tiruvannamalai",ap:"Jadcharla X Road",nwT:"12:20",seN:"Shamshabad",seT:"09:40"},
-{d:"18:15",a:"07:50",o:"FlixBus",t:"Volvo 9600 Multi-Axle A/C Sleeper (2+1)",dur:"13h35",f:3260,s:29,w:"goibibo",dp:"Tiruvannamalai - Bypass (W)",ap:"Gachibowli",nwT:"08:20",seN:"Shamshabad",seT:"07:30"},
-{d:"21:30",a:"07:35",o:"YAS Tours & Travels",t:"Volvo B11R Multi-Axle A/C Sleeper (2+1)",dur:"10h05",f:3400,s:20,w:"MMT",dp:"Avulurpet Bypass",ap:"Rajendranagar",nwT:"09:30",seN:"Shamshabad",seT:"07:20"},
-{d:"22:00",a:"10:45",o:"SREE KVR TRAVELS",t:"A/C Sleeper (2+1)",dur:"12h50",f:3494,s:34,w:"redBus, AbhiBus, EMT, Cleartrip*, IntrCity partner*",dp:"TIRUVANNAMALAI",ap:"Gachibowli",nwT:"11:05",seN:"Shamshabad",seT:"10:25"},
-{d:"15:20",a:"05:45",o:"Jagan Travels",t:"A/C Seater / Sleeper (2+1)",dur:"14h24",f:3516,s:25,w:"MMT",dp:"Arunachalam (tiruvannamalai)",ap:"Gachibowli",nwT:"07:00",seN:"Shamshabad",seT:"05:30"},
-{d:"18:46",a:"07:00",o:"Mythri Tours And Travels",t:"A/C Sleeper (2+1)",dur:"12h14",f:3677,s:24,w:"ixigo",dp:"Avalurpet bypass",ap:"Gachibowli",nwT:"07:15",seN:"Shamshabad",seT:"06:45"},
-{d:"21:00",a:"08:00",o:"Sri Vaari Travels",t:"A/C Sleeper (2+1)",dur:"11h00",f:3700,s:18,w:"Cleartrip*",dp:"Tiruvannamalai By pass",ap:"Shamshabad",nwT:"09:10",seN:"Shamshabad",seT:"08:00"},
-{d:"17:30",a:"06:30",o:"Mythri Tours And Travels",t:"Bharat Benz A/C Sleeper (2+1)",dur:"13h00",f:3719,s:24,w:"goibibo",dp:"TVS TOLLGATE",ap:"Gachibowli",nwT:"07:43",seN:"Shamshabad",seT:"06:15"},
-{d:"18:30",a:"07:15",o:"VSR Tours and Travels",t:"A/C Sleeper (2+1)",dur:"12h45",f:3774,s:16,w:"Yatra, goibibo",dp:"AVULURIPET BYPASS",ap:"Shamshabad",nwT:"08:40",seN:"Shamshabad",seT:"07:15"},
-{d:"17:21",a:"06:30",o:"LG BUS",t:"Bharat Benz A/C Sleeper (2+1)",dur:"13h12",f:3804,s:18,w:"Paytm",dp:"Arunachalam (Tiruvanamalai)",ap:"Gachibowli",nwT:"08:00",seN:"no SE point",seT:"—"},
-{d:"16:02",a:"06:30",o:"V Kaveri Travels",t:"Volvo 9600 Multi-Axle A/C Sleeper (2+1)",dur:"14h28",f:3818,s:27,w:"Paytm",dp:"Avulurpet (By pass)",ap:"Hayathnagar",nwT:"08:25",seN:"LB Nagar",seT:"06:40"},
-{d:"19:10",a:"07:30",o:"V Kaveri Travels",t:"Volvo 9600 SLX Multi-Axle AC Sleeper (2+1)",dur:"12h20",f:3848,s:23,w:"redBus, AbhiBus, MMT, EMT, Travelyaari, ixigo, goibibo, Paytm, IntrCity partner*",dp:"Avulurpet (By pass)",ap:"Lakdikapul",nwT:"08:25",seN:"Shamshabad",seT:"07:10"},
-{d:"20:45",a:"08:15",o:"SBM TRAANSPORT",t:"Bharat Benz A/C Sleeper (2+1)",dur:"11h30",f:3864,s:15,w:"goibibo",dp:"Tiruvannamalai Bypass",ap:"Shadnagar",nwT:"09:45",seN:"Shamshabad",seT:"08:20"},
-{d:"20:55",a:"08:20",o:"Balaji Cabs",t:"Bharat Benz A/C Sleeper (2+1)",dur:"11h25",f:3866,s:18,w:"Cleartrip*",dp:"Arunachalam Tiruvannamalai",ap:"Jadcharla X Road",nwT:"11:55",seN:"Shamshabad",seT:"09:25"},
-{d:"19:05",a:"08:00",o:"Pramukh Travels",t:"Volvo 9600 SLX Multi-Axle AC Sleeper (2+1)",dur:"12h55",f:4000,s:25,w:"redBus, AbhiBus, MMT, EMT, Yatra, ixigo, goibibo, Paytm, Cleartrip*, IntrCity partner*",dp:"Thiruvannamali",ap:"Ameerpet",nwT:"08:45",seN:"Shamshabad",seT:"07:10"},
-{d:"17:30",a:"06:30",o:"Rainbow Ryders",t:"Bharat Benz Seater /Sleeper (2+1)",dur:"13h00",f:4039,s:15,w:"Paytm",dp:"Inamkariyandal Toll Plaza",ap:"Gachibowli",nwT:"07:45",seN:"Shamshabad",seT:"05:55"},
-{d:"18:35",a:"07:45",o:"Jagan Travels",t:"Volvo 9600 Multi-Axle A/C Sleeper (2+1)",dur:"13h10",f:4177,s:34,w:"MMT",dp:"Arunachalam (tiruvannamalai)",ap:"Ameerpet",nwT:"08:20",seN:"Shamshabad",seT:"06:45"},
-{d:"20:47",a:"09:12",o:"Rainbow Ryders",t:"Bharat Benz A/C Sleeper (2+1)",dur:"12h25",f:4214,s:18,w:"Paytm",dp:"Avulurpet Bypass",ap:"Gachibowli",lb:"20:47",koy:"08:57",nwT:"09:18",seN:"Shamshabad",seT:"08:32"},
-{d:"19:00",a:"08:10",o:"BSR Tours And Travels",t:"Volvo 9600 SLX Multi-Axle AC Sleeper (2+1)",dur:"13h10",f:4480,s:19,w:"goibibo",dp:"Tiruvannamalai",ap:"Ameerpet",nwT:"08:45",seN:"Shamshabad",seT:"07:10"},
-{d:"18:50",a:"07:15",o:"Ziel Mobility",t:"A/C Seater / Sleeper (2+1)",dur:"12h25",f:4714,s:12,w:"Cleartrip*",dp:"TVS TOLLGATE",ap:"Gachibowli",nwT:"07:30",seN:"Shamshabad",seT:"06:45"}
+{d:"17:30",a:"06:00",o:"Sri Krishna Travels",t:"Volvo 9600 A/C Sleeper (2+1)",dur:"12h30",f:1894,s:26,w:"AbhiBus",org:"Chennai",dp:"Koyambedu Omni Bus Stand 17:30",ap:"Erragadda",seN:"LB Nagar",seT:"05:15",nwT:"06:27"},
+{d:"18:15",a:"06:00",o:"JBT Travels",t:"A/C Sleeper (2+1)",dur:"11h45",f:1899,s:18,w:"goibibo",org:"Katpadi",dp:"Katpadi 18:25 (shown on MMT/AbhiBus/ixigo; redBus says Vellore/VIT only)",ap:"Gachibowli",seN:"Shamshabad",seT:"05:30",nwT:"07:10"},
+{d:"20:00",a:"06:30",o:"Sri Krishna Travels",t:"Volvo 9600 SLX A/C Sleeper (2+1)",dur:"10h30",f:2268,s:20,w:"AbhiBus",org:"Chennai",dp:"Koyambedu 20:00 (first Siruseri 17:30)",ap:"Vanasthalipuram",seN:"LB Nagar",seT:"06:35",nwT:"08:15"},
+{d:"19:00",a:"07:00",o:"FlixBus",t:"A/C Seater/Sleeper (2+1)",dur:"12h00",f:2487,s:21,w:"redBus",org:"Katpadi",dp:"Katpadi–KRS Nagar 19:15 / Kingston 19:25 (std New Bus Stand 19:00)",ap:"Gachibowli",seN:"Shamshabad",seT:"06:10",nwT:"07:45"},
+{d:"18:50",a:"07:00",o:"Sri Krishna Travels",t:"A/C Sleeper (2+1)",dur:"12h10",f:2575,s:20,w:"goibibo",dp:"Arunachalam (tiruvannamalai)",ap:"Shamshabad",nwT:"08:50",seN:"Shamshabad",seT:"07:00",org:"Arunachalam"},
+{d:"20:50",a:"07:00",o:"Sri Krishna Travels",t:"A/C Sleeper (2+1)",dur:"10h10",f:2575,s:20,w:"goibibo",org:"Katpadi",dp:"Katpadi 20:50 (Yatra/Travelyaari/MMT/Paytm; redBus/ixigo say Vellore/VIT only)",ap:"Shamshabad",seN:"Shamshabad",seT:"07:00",nwT:"08:50"},
+{d:"20:45",a:"06:50",o:"IntrCity SmartBus",t:"A/C Seater/Sleeper (2+2)",dur:"10h05",f:2715,s:15,w:"AbhiBus",org:"Chennai",dp:"Gummidipoondi 20:45 (first Koyambedu 19:15)",ap:"Ramoji Film City",seN:"LB Nagar",seT:"07:10",nwT:"08:50"},
+{d:"19:50",a:"06:10",o:"IntrCity SmartBus",t:"A/C Seater/Sleeper (2+2)",dur:"10h20",f:2898,s:16,w:"redBus",org:"Chennai",dp:"Gummidipoondi 19:50 (first Koyambedu 17:45)",ap:"Ramoji Film City",seN:"LB Nagar",seT:"06:30",nwT:"08:05"},
+{d:"22:40",a:"08:40",o:"Balaji Cabs",t:"Bharat Benz A/C Sleeper (2+1)",dur:"10h00",f:2899,s:14,w:"Cleartrip*",dp:"Tiruvannamalai",ap:"Jadcharla X Road",nwT:"12:20",seN:"Shamshabad",seT:"09:40",org:"Arunachalam"},
+{d:"20:20",a:"06:20",o:"IntrCity SmartBus",t:"A/C Seater/Sleeper (2+1)",dur:"10h00",f:2968,s:16,w:"AbhiBus",org:"Chennai",dp:"Gummidipoondi 20:20 (first Koyambedu 18:20)",ap:"Ramoji Film City",seN:"LB Nagar",seT:"06:40",nwT:"08:00"},
+{d:"22:30",a:"08:00",o:"Sri Vaari Travels",t:"A/C Sleeper (2+1)",dur:"9h30",f:3037,s:18,w:"AbhiBus, ixigo",org:"Katpadi",dp:"Katpadi 22:30",ap:"Shamshabad",seN:"Shamshabad",seT:"08:00",nwT:"09:10"},
+{d:"18:15",a:"07:50",o:"FlixBus",t:"Volvo 9600 Multi-Axle A/C Sleeper (2+1)",dur:"13h35",f:3260,s:29,w:"goibibo",dp:"Tiruvannamalai - Bypass (W)",ap:"Gachibowli",nwT:"08:20",seN:"Shamshabad",seT:"07:30",org:"Arunachalam"},
+{d:"22:00",a:"10:45",o:"SREE KVR TRAVELS",t:"A/C Sleeper (2+1)",dur:"12h50",f:3494,s:34,w:"redBus, AbhiBus, EMT, Cleartrip*, IntrCity partner*",dp:"TIRUVANNAMALAI",ap:"Gachibowli",nwT:"11:05",seN:"Shamshabad",seT:"10:25",org:"Arunachalam"},
+{d:"15:20",a:"05:45",o:"Jagan Travels",t:"A/C Seater / Sleeper (2+1)",dur:"14h24",f:3516,s:25,w:"MMT",dp:"Arunachalam (tiruvannamalai)",ap:"Gachibowli",nwT:"07:00",seN:"Shamshabad",seT:"05:30",org:"Arunachalam"},
+{d:"21:00",a:"08:00",o:"Sri Vaari Travels",t:"A/C Sleeper (2+1)",dur:"11h00",f:3700,s:18,w:"Cleartrip*",dp:"Tiruvannamalai By pass",ap:"Shamshabad",nwT:"09:10",seN:"Shamshabad",seT:"08:00",org:"Arunachalam"},
+{d:"17:30",a:"06:30",o:"Mythri Tours And Travels",t:"Bharat Benz A/C Sleeper (2+1)",dur:"13h00",f:3719,s:24,w:"goibibo",dp:"TVS TOLLGATE",ap:"Gachibowli",nwT:"07:43",seN:"Shamshabad",seT:"06:15",org:"Arunachalam"},
+{d:"20:40",a:"07:00",o:"Mythri Tours And Travels",t:"A/C Sleeper (2+1)",dur:"10h20",f:3784,s:24,w:"redBus",org:"Katpadi",dp:"Katpadi 20:40",ap:"Gachibowli",seN:"Shamshabad",seT:"06:45",nwT:"07:15"},
+{d:"17:21",a:"06:30",o:"LG BUS",t:"Bharat Benz A/C Sleeper (2+1)",dur:"13h12",f:3804,s:18,w:"Paytm",dp:"Arunachalam (Tiruvanamalai)",ap:"Gachibowli",nwT:"08:00",seN:"no SE point",seT:"—",org:"Arunachalam"},
+{d:"19:40",a:"06:30",o:"LG Bus",t:"Bharat Benz A/C Sleeper (2+1)",dur:"10h50",f:3804,s:22,w:"Paytm",org:"Katpadi",dp:"Katpadi 19:40",ap:"Gachibowli",seN:"no SE point",seT:"—",nwT:"08:00"},
+{d:"20:45",a:"08:15",o:"SBM TRAANSPORT",t:"Bharat Benz A/C Sleeper (2+1)",dur:"11h30",f:3864,s:15,w:"goibibo",dp:"Tiruvannamalai Bypass",ap:"Shadnagar",nwT:"09:45",seN:"Shamshabad",seT:"08:20",org:"Arunachalam"},
+{d:"20:55",a:"08:20",o:"Balaji Cabs",t:"Bharat Benz A/C Sleeper (2+1)",dur:"11h25",f:3866,s:18,w:"Cleartrip*",dp:"Arunachalam Tiruvannamalai",ap:"Jadcharla X Road",nwT:"11:55",seN:"Shamshabad",seT:"09:25",org:"Arunachalam"},
+{d:"18:10",a:"06:30",o:"V Kaveri Travels",t:"Volvo 9600 Multi-Axle A/C Sleeper (2+1)",dur:"12h20",f:3901,s:27,w:"Travelyaari",org:"Katpadi",dp:"Katpadi 18:10 (some sites)",ap:"Hayathnagar",seN:"LB Nagar",seT:"06:40",nwT:"08:25"},
+{d:"19:30",a:"06:30",o:"Rainbow Ryders",t:"Bharat Benz A/C Seater/Sleeper (2+1)",dur:"11h00",f:3976.5,s:12,w:"AbhiBus",org:"Katpadi",dp:"Katpadi Road 19:30",ap:"Gachibowli",seN:"Shamshabad",seT:"05:55",nwT:"07:45"},
+{d:"17:35",a:"05:45",o:"Jagan Travels",t:"A/C Seater/Sleeper (2+1)",dur:"12h10",f:3996.5,s:27,w:"redBus",org:"Katpadi",dp:"Katpadi railway station 17:35",ap:"Gachibowli",seN:"Shamshabad",seT:"05:30",nwT:"07:00"},
+{d:"19:05",a:"08:00",o:"Pramukh Travels",t:"Volvo 9600 SLX Multi-Axle AC Sleeper (2+1)",dur:"12h55",f:4000,s:25,w:"redBus, AbhiBus, MMT, EMT, Yatra, ixigo, goibibo, Paytm, Cleartrip*, IntrCity partner*",dp:"Thiruvannamali",ap:"Ameerpet",nwT:"08:45",seN:"Shamshabad",seT:"07:10",org:"Arunachalam"},
+{d:"17:30",a:"06:30",o:"Rainbow Ryders",t:"Bharat Benz Seater /Sleeper (2+1)",dur:"13h00",f:4039,s:15,w:"Paytm",dp:"Inamkariyandal Toll Plaza",ap:"Gachibowli",nwT:"07:45",seN:"Shamshabad",seT:"05:55",org:"Arunachalam"},
+{d:"18:35",a:"07:45",o:"Jagan Travels",t:"Volvo 9600 Multi-Axle A/C Sleeper (2+1)",dur:"13h10",f:4177,s:34,w:"MMT",dp:"Arunachalam (tiruvannamalai)",ap:"Ameerpet",nwT:"08:20",seN:"Shamshabad",seT:"06:45",org:"Arunachalam"},
+{d:"19:00",a:"08:10",o:"BSR Tours And Travels",t:"Volvo 9600 SLX Multi-Axle AC Sleeper (2+1)",dur:"13h10",f:4480,s:19,w:"goibibo",dp:"Tiruvannamalai",ap:"Ameerpet",nwT:"08:45",seN:"Shamshabad",seT:"07:10",org:"Arunachalam"},
+{d:"18:50",a:"07:15",o:"Ziel Mobility",t:"A/C Seater / Sleeper (2+1)",dur:"12h25",f:4714,s:12,w:"Cleartrip*",dp:"TVS TOLLGATE",ap:"Gachibowli",nwT:"07:30",seN:"Shamshabad",seT:"06:45",org:"Arunachalam"}
 ];
 const money = f => "₹" + f.toLocaleString("en-IN", {maximumFractionDigits: 0});
 
@@ -428,6 +436,7 @@ document.addEventListener("click", e => {
 const others = BUSES.map((b, i) => ({b, i}));
 document.getElementById("others").innerHTML = others.map(({b, i}) => `
   <tr>
+    <td class="num">${b.org || "Arunachalam"}</td>
     <td class="time">${b.d}${b.dp ? `<small class="stop">${b.dp}</small>` : ""}</td>
     <td class="num">${b.koy || b.a}${b.ap ? `<small class="stop">${b.ap}</small>` : ""}${b.seT ? `<small class="stop">SE ${b.seN} ${b.seT}</small>` : ""}${b.nwT ? `<small class="stop">NW Miyapur ${b.nwT}</small>` : ""}</td>
     <td class="opname">${b.o}</td>
@@ -438,7 +447,7 @@ document.getElementById("others").innerHTML = others.map(({b, i}) => `
     <td>${b.w || ""}</td>
     <td><button class="chartbtn" data-idx="${i}" aria-expanded="false" aria-controls="pan-${i}">Show price &amp; seats</button></td>
   </tr>
-  <tr class="detail" id="pan-${i}" hidden><td colspan="9"><div class="panel-slot"></div></td></tr>`).join("");
+  <tr class="detail" id="pan-${i}" hidden><td colspan="10"><div class="panel-slot"></div></td></tr>`).join("");
 
 </script>
 </body>
