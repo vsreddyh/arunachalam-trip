@@ -100,7 +100,7 @@
   <header class="top">
     <div class="eyebrow">Multi-site · read-only check</div>
     <h1>Return leg: Arunachalam / Katpadi / Chennai → Hyderabad · Sun 27 Dec 2026</h1>
-    <div class="sub">Return-leg sleeper buses from <b>Arunachalam / Tiruvannamalai, Katpadi and Chennai</b> departing 15:20–22:40, sorted by cost, lowest first. Goal: reach Hyderabad by ~07:00 on Mon 28 Dec. Avalurpet-bypass pickups are ignored. Fare = cheapest FINAL average across sites: average of the <b>8 cheapest remaining sleeper berths</b> (berth-only; last row in seat list and half-sold doubles removed), <b>excl-tax</b>. Updated 17 Dec 2026 (nightly pass).</div>
+    <div class="sub">Return-leg sleeper buses from <b>Arunachalam / Tiruvannamalai, Katpadi and Chennai</b> departing 15:20–22:40, sorted by cost, lowest first. Goal: reach Hyderabad by ~07:00 on Mon 28 Dec. Avalurpet-bypass pickups are ignored. Fare = cheapest FINAL average across sites: average of the <b>8 cheapest remaining sleeper berths</b> (berth-only; last row in seat list and half-sold doubles removed), <b>excl-tax</b>. Updated 18 Dec 2026 (nightly pass).</div>
     <div class="chips">
       <span class="chip"><b>72</b> return buses (3 origins)</span>
       <span class="chip">Window <b>15:20 – 22:40</b></span>
@@ -129,7 +129,7 @@
   </section>
 
   <footer>
-    Sources (17 Dec 2026 nightly pass): all 15 sites scanned for Arunachalam, Katpadi and Chennai origins for 27 Dec 2026 (one agent per site covering all 3 origins). 72 buses cost-sorted: same roster (15 A / 15 K / 42 C); JBT Katpadi retimed 18:15→18:00 (Katpadi 18:10); no new/withdrawn. Seat counts refreshed from redBus FINAL kept (total 1,519→1,455; net −64). Cleartrip PARTIAL: A 10/20 priced, Katpadi/Chennai 0 priced — HTTP 403 at Jagan A 18:35, stopped immediately; earlier A-priced rows retained. IntrCity partner channel listed new AbhiBus/FlixBus rides (normalized ÷1.05) giving new lows; Paytm IntrCity hybrid rows corrected to berth-only (prior ₹2,205/2,208/2,450 lows invalid). FlixBus direct OK all 3 (A 1/K 1 genuine/C 9; Vellore-only excluded). Fresh Bus & YoloBus OUT all 3. *Cleartrip fare normalized ÷1.05 (FlixBus channel already excl-tax); fare = cheapest site's average of 8 cheapest remaining sleeper berths, excl-tax; Website lists all sites tied at rounded lowest; Seats = redBus FINAL kept. Flags: Sri Krishna A/K kept 7 (goibibo kept 2 & avg ₹2,550 flagged <8), VRL C kept 7; LG A/K no SE point; SHT A 17:05/K 19:15 0 berths; TGSRTC C 19:30 0 berths; IntrCity C 21:10 sold out; Dream Line junk excluded; Rainbow 19:15 absent. Avalurpet-bypass pickups ignored; flagged variants not added. Read-only — no seats held, nothing booked.
+    Sources (18 Dec 2026 nightly pass): all 15 sites scanned for Arunachalam, Katpadi and Chennai origins for 27 Dec 2026 (one agent per site, all 3 origins). 72 buses cost-sorted: same roster; Sri Krishna Chennai retimed 18:30→18:00 (₹2,000); no new/withdrawn. Cross-site consensus seats kept (median of reporting full sites; redBus max-X corrected): 1,455→1,449 (net −6; 7 lost 12, 5 gained 6). AbhiBus 11 hybrid rows had chair-inflated availability/lower fares (e.g FlixBus K 40/48, AVK 25/32, IntrCity ~35/41, Sri Sugam 32–37/40–45) and were excluded from aggregation; Cleartrip PARTIAL (6 priced, no 403, timebox); MMT FULL retry (75 priced within 92 seatmaps); FlixBus direct OK all 3 (K 19:00 ₹2,534.76, A ₹4,471.43, C 9 rides); Fresh Bus & YoloBus OUT. *Cleartrip fare normalized ÷1.05 (FlixBus channel excl); fare = cheapest site's avg of 8 cheapest remaining sleeper berths excl-tax; Website lists all sites tied at rounded lowest. Flags: Sri Krishna A/K kept 7 (Yatra A avg-of-2 ₹2,550 flagged), VRL C 8; Yatra low kept variances; SHT/TGSRTC traps; Rainbow 19:15 absent; Dream Line junk excluded; bypass-first variants ignored. Read-only — no seats held, nothing booked.
   </footer>
 </div>
 
@@ -395,7 +395,7 @@ const BUSES_16DEC = [
 {d:"19:20",a:"06:45",o:"Madesh Travels",t:"Volvo 9600 SLX Multi-Axle AC Sleeper (2+1)",dur:"11h25",f:4900,s:34,w:"Paytm",dp:"Padi 19:20",ap:"Begumpet 06:45",seN:"LB Nagar",seT:"06:05",nwT:"07:27",org:"Chennai"},
 {d:"20:30",a:"07:00",o:"Mayuri Travels",t:"Volvo 9600 Sleeper (2+1)",dur:"10h30",f:4999,s:22,w:"redBus, AbhiBus, MMT, EMT, Yatra, Travelyaari, ixigo, goibibo, Paytm, IntrCity",dp:"Koyambedu 20:30 (first Siruseri 18:30)",ap:"Ramoji Film City",seN:"LB Nagar",seT:"07:10",nwT:"08:50",org:"Chennai"}
 ];
-const BUSES = [
+const BUSES_17DEC = [
 {d:"18:30",a:"06:30",o:"Sri Krishna Travels",t:"Volvo 9600 Multi-Axle A/C Sleeper (2+1)",dur:"12h00",f:1988,s:21,w:"goibibo",dp:"Koyambedu 18:30",ap:"Malakpet 06:30",seN:"LB Nagar",seT:"06:15",nwT:"07:27",org:"Chennai"},
 {d:"18:00",a:"06:00",o:"JBT Travels",t:"A/C Sleeper (2+1)",dur:"12h00",f:2023,s:18,w:"IntrCity",dp:"Katpadi 18:10 (AbhiBus/MMT/EMT/Yatra/ixigo/goibibo/IntrCity; first BP Vellore JBT office 18:00; redBus/ixigo Vellore-only)",ap:"Gachibowli",seN:"Shamshabad",seT:"05:30",nwT:"07:10",org:"Katpadi"},
 {d:"20:00",a:"06:30",o:"Sri Krishna Travels",t:"Volvo 9600 SLX A/C Sleeper (2+1)",dur:"10h30",f:2375,s:13,w:"goibibo",dp:"Koyambedu 20:00 (first Siruseri 17:30)",ap:"Vanasthalipuram",seN:"LB Nagar",seT:"06:35",nwT:"08:15",org:"Chennai"},
@@ -469,13 +469,88 @@ const BUSES = [
 {d:"19:20",a:"06:45",o:"Madesh Travels",t:"Volvo 9600 SLX Multi-Axle AC Sleeper (2+1)",dur:"11h25",f:4900,s:22,w:"Paytm",dp:"Padi 19:20",ap:"Begumpet 06:45",seN:"LB Nagar",seT:"06:05",nwT:"07:27",org:"Chennai"},
 {d:"20:30",a:"07:00",o:"Mayuri Travels",t:"Volvo 9600 Sleeper (2+1)",dur:"10h30",f:4999,s:22,w:"redBus, AbhiBus, MMT, EMT, Yatra, Travelyaari, ixigo, goibibo, Paytm, IntrCity",dp:"Koyambedu 20:30 (first Siruseri 18:30)",ap:"Ramoji Film City",seN:"LB Nagar",seT:"07:10",nwT:"08:50",org:"Chennai"}
 ];
+const BUSES = [
+{d:"18:00",a:"06:30",o:"Sri Krishna Travels",t:"Volvo 9600 Multi-Axle A/C Sleeper (2+1)",dur:"12h30",f:2000,s:19,w:"redBus, AbhiBus, MMT, EMT, Travelyaari, ixigo, goibibo, Paytm, Cleartrip*, IntrCity",dp:"Koyambedu 18:00",ap:"Erragadda 06:30",seN:"LB Nagar",seT:"05:45",nwT:"06:57",org:"Chennai"},
+{d:"18:00",a:"06:00",o:"JBT Travels",t:"A/C Sleeper (2+1)",dur:"12h00",f:2074,s:18,w:"Yatra",dp:"Katpadi 18:10 (AbhiBus/MMT/EMT/Yatra/ixigo/goibibo/IntrCity; first BP Vellore JBT office 18:00; redBus/ixigo Vellore-only)",ap:"Gachibowli",seN:"Shamshabad",seT:"05:30",nwT:"07:10",org:"Katpadi"},
+{d:"20:00",a:"06:30",o:"Sri Krishna Travels",t:"Volvo 9600 SLX A/C Sleeper (2+1)",dur:"10h30",f:2438,s:13,w:"ixigo",dp:"Koyambedu 20:00 (first Siruseri 17:30)",ap:"Vanasthalipuram",seN:"LB Nagar",seT:"06:35",nwT:"08:15",org:"Chennai"},
+{d:"19:00",a:"07:00",o:"FlixBus",t:"A/C Seater/Sleeper (2+1)",dur:"12h00",f:2535,s:20,w:"FlixBus direct",dp:"Katpadi–KRS Nagar 19:15 / Kingston 19:25 (std New Bus Stand 19:00)",ap:"Gachibowli",seN:"Shamshabad",seT:"06:10",nwT:"07:40",org:"Katpadi"},
+{d:"18:50",a:"07:00",o:"Sri Krishna Travels",t:"A/C Sleeper (2+1)",dur:"12h10",f:2550,s:7,w:"Yatra",dp:"Arunachalam (tiruvannamalai)",ap:"Shamshabad",seN:"Shamshabad",seT:"07:00",nwT:"08:50",org:"Arunachalam"},
+{d:"18:20",a:"06:10",o:"FlixBus",t:"A/C Sleeper (2+1)",dur:"11h50",f:2556,s:28,w:"MMT",dp:"Koyambedu 18:20 (first Kilambakkam 17:00)",ap:"Ramoji Film City",seN:"LB Nagar",seT:"06:50",nwT:"08:35",org:"Chennai"},
+{d:"19:30",a:"07:20",o:"FlixBus",t:"A/C Sleeper (2+1)",dur:"11h50",f:2556,s:28,w:"MMT",dp:"Koyambedu 19:30 (first SIPCOT 17:30)",ap:"Ramoji Film City",seN:"LB Nagar",seT:"08:00",nwT:"09:40",org:"Chennai"},
+{d:"20:10",a:"06:15",o:"zingbus plus",t:"A/C Sleeper (2+1)",dur:"10h05",f:2778,s:16,w:"ZingBus",dp:"Tada Bus Stop 20:10 (first SIPCOT 16:15)",ap:"LB Nagar",seN:"LB Nagar",seT:"06:15",nwT:"08:05",org:"Chennai"},
+{d:"20:30",a:"08:45",o:"FlixBus",t:"A/C Sleeper (2+1)",dur:"12h15",f:2804,s:27,w:"AbhiBus",dp:"Koyambedu 20:30 (first SIPCOT 18:30)",ap:"Ramoji Film City",seN:"LB Nagar",seT:"09:25",nwT:"11:25",org:"Chennai"},
+{d:"18:45",a:"06:40",o:"FlixBus",t:"A/C Sleeper (2+1)",dur:"11h55",f:2805,s:23,w:"redBus, MMT, goibibo, FlixBus direct",dp:"Koyambedu 18:45 (first SIPCOT 16:25)",ap:"Ramoji Film City",seN:"LB Nagar",seT:"07:20",nwT:"09:00",org:"Chennai"},
+{d:"20:00",a:"07:55",o:"FlixBus",t:"A/C Sleeper (2+1)",dur:"11h55",f:2805,s:29,w:"redBus, MMT, goibibo, FlixBus direct",dp:"Koyambedu 20:00 (first SIPCOT 18:00)",ap:"Ramoji Film City",seN:"LB Nagar",seT:"08:35",nwT:"10:05",org:"Chennai"},
+{d:"18:30",a:"05:35",o:"LION Travels",t:"Bharat Benz Sleeper (2+1)",dur:"11h05",f:2827,s:24,w:"Yatra",dp:"Koyambedu 18:30",ap:"LB Nagar",seN:"LB Nagar",seT:"05:35",nwT:"07:05",org:"Chennai"},
+{d:"22:20",a:"08:50",o:"Sri Tulasi Tours",t:"A/C Sleeper (2+1)",dur:"10h30",f:2837,s:20,w:"Yatra",dp:"Koyambedu 22:15 (shows 22:20; first Navalur 20:10)",ap:"LB Nagar",seN:"LB Nagar",seT:"08:50",nwT:"09:45",nwLabel:"Kukatpally",org:"Chennai"},
+{d:"19:45",a:"07:55",o:"FlixBus",t:"VE A/C Sleeper (2+1)",dur:"12h10",f:2839,s:30,w:"AbhiBus",dp:"Koyambedu 19:45 (first SIPCOT 17:15)",ap:"Ramoji Film City",seN:"LB Nagar",seT:"08:35",nwT:"10:15",org:"Chennai"},
+{d:"21:30",a:"09:30",o:"FlixBus",t:"A/C Sleeper (2+1)",dur:"12h00",f:2839,s:30,w:"AbhiBus",dp:"Koyambedu 21:30 (first SIPCOT 19:30)",ap:"Ramoji Film City",seN:"LB Nagar",seT:"10:10",nwT:"11:40",org:"Chennai"},
+{d:"19:00",a:"06:55",o:"FlixBus",t:"A/C Seater/Sleeper (2+1)",dur:"11h55",f:2844,s:12,w:"MMT",dp:"Koyambedu 19:00 (first SIPCOT 17:00)",ap:"Ramoji Film City",seN:"LB Nagar",seT:"07:35",nwT:"09:10",org:"Chennai"},
+{d:"18:15",a:"06:00",o:"AVK Travels",t:"Bharat Benz Seater/Sleeper (2+1)",dur:"11h45",f:2864,s:10,w:"Yatra",dp:"Koyambedu 18:15",ap:"Miyapur",seN:"LB Nagar",seT:"04:05",nwT:"06:00",org:"Chennai"},
+{d:"20:30",a:"07:45",o:"Madesh Travels",t:"Volvo 9600 SLX Sleeper (2+1)",dur:"11h15",f:2864,s:31,w:"Paytm",dp:"Koyambedu 20:30 (first SIPCOT 18:05)",ap:"Malakpet",seN:"LB Nagar",seT:"07:30",nwT:"08:40",org:"Chennai"},
+{d:"21:30",a:"06:30",o:"V Kaveri Travels",t:"Volvo 9600 A/C Sleeper (2+1)",dur:"9h00",f:2865,s:22,w:"Yatra",dp:"Gummidipoondi 21:30 (first Koyambedu 20:00)",ap:"Ramoji Film City",seN:"LB Nagar",seT:"06:50",nwT:"08:15",org:"Chennai"},
+{d:"21:00",a:"09:05",o:"FlixBus",t:"A/C Sleeper (2+1)",dur:"12h05",f:2868,s:24,w:"AbhiBus",dp:"Koyambedu 21:00 (first SIPCOT 19:00)",ap:"Ramoji Film City",seN:"LB Nagar",seT:"09:45",nwT:"11:25",org:"Chennai"},
+{d:"20:50",a:"07:00",o:"Sri Krishna Travels",t:"A/C Sleeper (2+1)",dur:"10h10",f:2907,s:7,w:"MMT, Travelyaari, Paytm",dp:"Katpadi 20:50 (Yatra/Travelyaari/MMT/Paytm/goibibo; redBus/ixigo say Vellore/VIT only)",ap:"Shamshabad",seN:"Shamshabad",seT:"07:00",nwT:"08:50",org:"Katpadi"},
+{d:"20:45",a:"06:50",o:"IntrCity SmartBus",t:"A/C Seater/Sleeper (2+2)",dur:"10h05",f:2956,s:15,w:"MMT",dp:"Gummidipoondi 20:45 (first Koyambedu 19:15)",ap:"Ramoji Film City",seN:"LB Nagar",seT:"07:10",nwT:"08:50",org:"Chennai"},
+{d:"21:30",a:"07:40",o:"Bharathi Travels",t:"Volvo 9600 SLX Sleeper (2+1)",dur:"10h10",f:2965,s:27,w:"redBus, AbhiBus, Travelyaari",dp:"Koyambedu 21:30 (first SIPCOT 19:05)",ap:"Ramoji Film City",seN:"LB Nagar",seT:"07:49",nwT:"08:50",nwLabel:"Kukatpally",org:"Chennai"},
+{d:"17:00",a:"06:50",o:"7Hills Roadways",t:"Volvo Multi-Axle A/C Sleeper (2+1)",dur:"13h50",f:2969,s:20,w:"redBus, AbhiBus, MMT, EMT, Travelyaari, goibibo, Paytm, IntrCity",dp:"SIPCOT Siruseri 17:00 (first Kelambakkam 16:50)",ap:"Dr Reddys Lab IPDO",seN:"LB Nagar",seT:"05:00",nwT:"06:30",org:"Chennai"},
+{d:"20:20",a:"06:20",o:"IntrCity SmartBus",t:"A/C Seater/Sleeper (2+1)",dur:"10h00",f:2992,s:15,w:"redBus",dp:"Gummidipoondi 20:20 (first Koyambedu 18:20)",ap:"Ramoji Film City",seN:"LB Nagar",seT:"06:40",nwT:"08:00",org:"Chennai"},
+{d:"22:40",a:"08:40",o:"Balaji Cabs",t:"Bharat Benz A/C Sleeper (2+1)",dur:"10h00",f:2999,s:14,w:"redBus, AbhiBus, MMT, Yatra, Travelyaari, goibibo, Paytm, IntrCity",dp:"Tiruvannamalai",ap:"Jadcharla X Road",seN:"Shamshabad",seT:"09:40",nwT:"12:20",org:"Arunachalam"},
+{d:"21:00",a:"09:00",o:"ZENZU BUS",t:"Bharat Benz Sleeper (2+1)",dur:"12h00",f:2999,s:24,w:"redBus, AbhiBus, MMT, EMT, Yatra, ixigo, goibibo, IntrCity",dp:"Madhya Kailash 21:00 (first SIPCOT 20:00)",ap:"Vanasthalipuram",seN:"LB Nagar",seT:"09:15",nwT:"11:19",org:"Chennai"},
+{d:"19:50",a:"06:10",o:"IntrCity SmartBus",t:"A/C Seater/Sleeper (2+2)",dur:"10h20",f:3004,s:13,w:"Yatra",dp:"Gummidipoondi 19:50 (first Koyambedu 17:45)",ap:"Ramoji Film City",seN:"LB Nagar",seT:"06:30",nwT:"08:05",org:"Chennai"},
+{d:"21:30",a:"09:15",o:"SBM TRAANSPORT",t:"Bharat Benz Sleeper (2+1)",dur:"11h45",f:3014,s:20,w:"Yatra",dp:"Koyambedu 21:30 (first SIPCOT 19:10)",ap:"LB Nagar",seN:"LB Nagar",seT:"09:15",nwT:"12:00",org:"Chennai"},
+{d:"21:00",a:"07:00",o:"V Kaveri Travels",t:"Volvo 9600 SLX Sleeper (2+1)",dur:"10h00",f:3032,s:23,w:"AbhiBus",dp:"Koyambedu 21:00 (first SIPCOT 19:00)",ap:"Ramoji Film City",seN:"LB Nagar",seT:"07:20",nwT:"08:45",org:"Chennai"},
+{d:"19:20",a:"05:25",o:"IntrCity SmartBus",t:"Bharat Benz Sleeper (2+1)",dur:"10h05",f:3034,s:16,w:"Yatra",dp:"Gummidipoondi 19:20 (first Velachery 17:00)",ap:"Hayathnagar",seN:"LB Nagar",seT:"05:40",nwT:"07:10",org:"Chennai"},
+{d:"21:40",a:"08:05",o:"IntrCity SmartBus",t:"A/C Seater/Sleeper (2+2)",dur:"10h25",f:3040,s:16,w:"MMT",dp:"Gummidipoondi 21:40 (first SIPCOT 18:00)",ap:"Ramoji Film City",seN:"LB Nagar",seT:"08:30",nwT:"09:50",org:"Chennai"},
+{d:"19:50",a:"05:55",o:"IntrCity SmartBus",t:"A/C Seater/Sleeper (2+1)",dur:"10h05",f:3090,s:15,w:"MMT",dp:"Gummidipoondi 19:50 (first Velachery 17:30)",ap:"Hayathnagar",seN:"LB Nagar",seT:"06:10",nwT:"07:40",org:"Chennai"},
+{d:"20:45",a:"06:20",o:"IntrCity SmartBus",t:"Bharat Benz Sleeper (2+1)",dur:"9h35",f:3137,s:20,w:"Yatra",dp:"Gummidipoondi 20:45 (first SIPCOT 17:00)",ap:"Ramoji Film City",seN:"LB Nagar",seT:"06:45",nwT:"08:10",org:"Chennai"},
+{d:"18:30",a:"09:30",o:"VRL Travels",t:"Volvo 9600 A/C Sleeper (2+1)",dur:"15h00",f:3139,s:8,w:"MMT",dp:"Sholinganallur 18:30 (first Padur 18:00)",ap:"Miyapur",seN:"LB Nagar",seT:"07:40",nwT:"09:30",org:"Chennai"},
+{d:"20:00",a:"06:55",o:"BSR Tours And Travels",t:"Volvo 9600 Sleeper (2+1)",dur:"10h55",f:3143,s:23,w:"ixigo",dp:"Red Hills 20:00 (first Koyambedu 19:15)",ap:"LB Nagar",seN:"LB Nagar",seT:"06:55",nwT:"08:20",org:"Chennai"},
+{d:"20:40",a:"06:50",o:"zingbus plus",t:"A/C Sleeper (2+1)",dur:"10h10",f:3180,s:18,w:"ZingBus",dp:"Tada Bus Stop 20:40 (first SIPCOT 16:30)",ap:"Hayathnagar",seN:"LB Nagar",seT:"06:55",nwT:"08:30",org:"Chennai"},
+{d:"19:30",a:"06:50",o:"Vikram Travels",t:"Volvo 9600 Sleeper (2+1)",dur:"11h20",f:3197,s:23,w:"Yatra",dp:"Koyambedu 19:30 (first SIPCOT 17:15)",ap:"LB Nagar",seN:"LB Nagar",seT:"06:50",nwT:"08:15",org:"Chennai"},
+{d:"19:45",a:"07:40",o:"Vikram Travels",t:"VE A/C Sleeper (2+1)",dur:"11h55",f:3199,s:20,w:"Yatra",dp:"Koyambedu 19:45 (first Kilambakkam 18:30)",ap:"LB Nagar",seN:"LB Nagar",seT:"07:40",nwT:"08:50",org:"Chennai"},
+{d:"20:00",a:"07:00",o:"Pramukh Travels",t:"Volvo 9600 SLX Sleeper (2+1)",dur:"11h00",f:3199,s:22,w:"Yatra",dp:"Anna Nagar 20:00 (first SIPCOT 17:15)",ap:"Punjagutta",seN:"LB Nagar",seT:"06:30",nwT:"08:00",org:"Chennai"},
+{d:"21:30",a:"08:00",o:"Vikram Travels",t:"Volvo 9600 Sleeper (2+1)",dur:"10h30",f:3249,s:21,w:"redBus, AbhiBus, MMT, EMT, Travelyaari, goibibo, Paytm, IntrCity",dp:"Koyambedu 21:30 (first SIPCOT 19:15)",ap:"LB Nagar",seN:"LB Nagar",seT:"08:00",nwT:"09:20",org:"Chennai"},
+{d:"21:45",a:"09:30",o:"Bharathi Travels",t:"Scania Sleeper (2+1)",dur:"11h45",f:3280,s:24,w:"redBus, AbhiBus, MMT, Travelyaari, goibibo, Paytm, IntrCity",dp:"Koyambedu 21:45 (first Central Railway Station 20:35)",ap:"Miyapur",seN:"LB Nagar",seT:"08:00",nwT:"09:30",org:"Chennai"},
+{d:"22:00",a:"10:45",o:"SREE KVR TRAVELS",t:"A/C Sleeper (2+1)",dur:"12h50",f:3393,s:34,w:"redBus, MMT, EMT, goibibo, IntrCity",dp:"TIRUVANNAMALAI",ap:"Gachibowli",seN:"Shamshabad",seT:"10:25",nwT:"11:05",org:"Arunachalam"},
+{d:"22:30",a:"10:08",o:"Sri Sugam Bus Tours and Travels",t:"Bharat Benz Seater/Sleeper (2+1)",dur:"11h38",f:3395,s:18,w:"MMT",dp:"Koyambedu 22:30 (first Mahendra City 20:15)",ap:"Moosapet",seN:"Kothapet",seT:"09:30",nwT:"09:30",nwLabel:"Kukatpally",org:"Chennai"},
+{d:"20:15",a:"08:00",o:"Sri Sugam Bus Tours and Travels",t:"Bharat Benz Seater/Sleeper (2+1)",dur:"11h45",f:3428,s:14,w:"ixigo",dp:"Koyambedu 20:15 (first Mahendra City 18:00)",ap:"LB Nagar",seN:"LB Nagar",seT:"08:00",nwT:"09:37",org:"Chennai"},
+{d:"21:00",a:"08:00",o:"Sri Vaari Travels",t:"A/C Sleeper (2+1)",dur:"11h00",f:3429,s:18,w:"MMT",dp:"Tiruvannamalai By pass",ap:"Shamshabad",seN:"Shamshabad",seT:"08:00",nwT:"09:10",org:"Arunachalam"},
+{d:"22:30",a:"08:00",o:"Sri Vaari Travels",t:"A/C Sleeper (2+1)",dur:"9h30",f:3429,s:18,w:"MMT",dp:"Katpadi 22:30",ap:"Shamshabad",seN:"Shamshabad",seT:"08:00",nwT:"09:10",org:"Katpadi"},
+{d:"15:20",a:"05:45",o:"Jagan Travels",t:"A/C Seater / Sleeper (2+1)",dur:"14h24",f:3637,s:25,w:"MMT",dp:"Arunachalam (tiruvannamalai)",ap:"Gachibowli",seN:"Shamshabad",seT:"05:30",nwT:"07:00",org:"Arunachalam"},
+{d:"17:35",a:"05:45",o:"Jagan Travels",t:"A/C Seater/Sleeper (2+1)",dur:"12h10",f:3637,s:25,w:"MMT",dp:"Katpadi railway station 17:35",ap:"Gachibowli",seN:"Shamshabad",seT:"05:30",nwT:"07:00",org:"Katpadi"},
+{d:"19:30",a:"06:50",o:"JBT Travels",t:"A/C Sleeper (2+1)",dur:"11h20",f:3662,s:11,w:"AbhiBus",dp:"Katpadi 19:40 (MMT/AbhiBus/EMT/Yatra/IntrCity); redBus/Cleartrip VIT-only; goibibo kept 2 <8",ap:"Kukatpally",seN:"Shamshabad",seT:"05:35",nwT:"06:45",nwLabel:"Kukatpally",org:"Katpadi"},
+{d:"21:00",a:"07:30",o:"V Kaveri Travels",t:"Volvo 9600 Multi-Axle A/C Sleeper (2+1)",dur:"10h30",f:3700,s:20,w:"Yatra",dp:"Katpadi Road 21:05 (redBus/MMT/Cleartrip list VIT-only)",ap:"Lakdikapul",seN:"Shamshabad",seT:"07:10",nwT:"08:25",org:"Katpadi"},
+{d:"18:35",a:"07:45",o:"Jagan Travels",t:"Volvo 9600 Multi-Axle A/C Sleeper (2+1)",dur:"13h10",f:3770,s:32,w:"MMT",dp:"Arunachalam (tiruvannamalai)",ap:"Ameerpet",seN:"Shamshabad",seT:"06:45",nwT:"08:20",org:"Arunachalam"},
+{d:"20:15",a:"07:45",o:"Jagan Travels",t:"Volvo 9600 Multi-Axle A/C Sleeper (2+1)",dur:"11h30",f:3770,s:32,w:"MMT",dp:"Katpadi railway station 20:15",ap:"Ameerpet",seN:"Shamshabad",seT:"06:45",nwT:"08:20",org:"Katpadi"},
+{d:"18:10",a:"06:30",o:"V Kaveri Travels",t:"Volvo 9600 Multi-Axle A/C Sleeper (2+1)",dur:"12h20",f:3835,s:27,w:"redBus",dp:"Katpadi 18:10 (some sites)",ap:"Hayathnagar",seN:"LB Nagar",seT:"06:40",nwT:"08:25",org:"Katpadi"},
+{d:"17:21",a:"06:30",o:"LG BUS",t:"Bharat Benz A/C Sleeper (2+1)",dur:"13h12",f:3872,s:18,w:"Yatra",dp:"Arunachalam (Tiruvanamalai)",ap:"Gachibowli",seN:"none · NW Miyapur",seT:"08:00",nwT:"08:00",org:"Arunachalam"},
+{d:"17:30",a:"06:30",o:"Mythri Tours And Travels",t:"Bharat Benz A/C Sleeper (2+1)",dur:"13h00",f:3880,s:24,w:"Yatra",dp:"TVS TOLLGATE",ap:"Gachibowli",seN:"Shamshabad",seT:"06:15",nwT:"07:43",org:"Arunachalam"},
+{d:"19:40",a:"06:30",o:"Mythri Tours And Travels",t:"Bharat Benz A/C Sleeper (2+1)",dur:"10h50",f:3880,s:24,w:"Yatra",dp:"Katpadi 19:40 (19:20/19:30 on AbhiBus/Yatra/ixigo)",ap:"Gachibowli",seN:"Shamshabad",seT:"06:15",nwT:"07:43",org:"Katpadi"},
+{d:"20:55",a:"06:30",o:"zingbus Maxx",t:"Volvo 9600 Sleeper (2+1)",dur:"9h35",f:3939,s:18,w:"ZingBus",dp:"RMK Engineering College 20:55 (first SIPCOT 17:15)",ap:"Hayathnagar",seN:"LB Nagar",seT:"06:40",nwT:"08:10",org:"Chennai"},
+{d:"20:25",a:"07:15",o:"VSR Tours and Travels",t:"A/C Sleeper (2+1)",dur:"10h50",f:3962,s:18,w:"redBus, MMT, goibibo, Paytm",dp:"Katpadi 20:25",ap:"Shamshabad",seN:"Shamshabad",seT:"07:15",nwT:"08:40",org:"Katpadi"},
+{d:"19:40",a:"06:30",o:"LG Bus",t:"Bharat Benz A/C Sleeper (2+1)",dur:"10h50",f:3977,s:18,w:"redBus, MMT, goibibo, Paytm",dp:"Katpadi 19:40",ap:"Gachibowli",seN:"none · NW Miyapur",seT:"08:00",nwT:"08:00",org:"Katpadi"},
+{d:"20:55",a:"08:20",o:"Balaji Cabs",t:"Bharat Benz A/C Sleeper (2+1)",dur:"11h25",f:3999,s:17,w:"redBus, AbhiBus, MMT, Yatra, Travelyaari, goibibo, Paytm, IntrCity",dp:"Arunachalam Tiruvannamalai",ap:"Jadcharla X Road",seN:"Shamshabad",seT:"09:25",nwT:"11:55",org:"Arunachalam"},
+{d:"19:00",a:"08:10",o:"BSR Tours And Travels",t:"Volvo 9600 SLX Multi-Axle AC Sleeper (2+1)",dur:"13h10",f:4055,s:19,w:"ixigo",dp:"Tiruvannamalai",ap:"Ameerpet",seN:"Shamshabad",seT:"07:10",nwT:"08:45",org:"Arunachalam"},
+{d:"21:00",a:"08:10",o:"BSR Tours And Travels",t:"Volvo 9600 SLX Multi-Axle AC Sleeper (2+1)",dur:"11h10",f:4055,s:19,w:"ixigo",dp:"Katpadi Road 21:05 (redBus/MMT list VIT-only)",ap:"Ameerpet",seN:"Shamshabad",seT:"07:10",nwT:"08:45",org:"Katpadi"},
+{d:"20:40",a:"07:00",o:"Mythri Tours And Travels",t:"A/C Sleeper (2+1)",dur:"10h20",f:4062,s:23,w:"redBus, MMT, goibibo, Paytm",dp:"Katpadi 20:40",ap:"Gachibowli",seN:"Shamshabad",seT:"06:45",nwT:"07:15",org:"Katpadi"},
+{d:"17:30",a:"06:30",o:"Rainbow Ryders",t:"Bharat Benz Seater /Sleeper (2+1)",dur:"13h00",f:4063,s:15,w:"MMT",dp:"Inamkariyandal Toll Plaza",ap:"Gachibowli",seN:"Shamshabad",seT:"05:55",nwT:"07:45",org:"Arunachalam"},
+{d:"19:05",a:"08:00",o:"Pramukh Travels",t:"Volvo 9600 SLX Multi-Axle AC Sleeper (2+1)",dur:"12h55",f:4069,s:17,w:"redBus, AbhiBus, MMT, Travelyaari, goibibo, Paytm, IntrCity",dp:"Thiruvannamali",ap:"Ameerpet",seN:"Shamshabad",seT:"07:10",nwT:"08:45",org:"Arunachalam"},
+{d:"19:30",a:"06:30",o:"Rainbow Ryders",t:"Bharat Benz A/C Seater/Sleeper (2+1)",dur:"11h00",f:4089,s:15,w:"redBus",dp:"Katpadi Road 19:30",ap:"Gachibowli",seN:"Shamshabad",seT:"05:55",nwT:"07:45",org:"Katpadi"},
+{d:"18:15",a:"07:50",o:"FlixBus",t:"Volvo 9600 Multi-Axle A/C Sleeper (2+1)",dur:"13h35",f:4318,s:25,w:"redBus",dp:"Tiruvannamalai - Bypass (W)",ap:"Gachibowli",seN:"Shamshabad",seT:"07:30",nwT:"08:20",org:"Arunachalam"},
+{d:"18:50",a:"07:15",o:"Ziel Mobility",t:"A/C Seater / Sleeper (2+1)",dur:"12h25",f:4598,s:12,w:"ixigo",dp:"TVS TOLLGATE",ap:"Gachibowli",seN:"Shamshabad",seT:"06:45",nwT:"07:30",org:"Arunachalam"},
+{d:"19:20",a:"06:45",o:"Madesh Travels",t:"Volvo 9600 SLX Multi-Axle AC Sleeper (2+1)",dur:"11h25",f:4900,s:22,w:"Paytm",dp:"Padi 19:20",ap:"Begumpet 06:45",seN:"LB Nagar",seT:"06:05",nwT:"07:27",org:"Chennai"},
+{d:"20:30",a:"07:00",o:"Mayuri Travels",t:"Volvo 9600 Sleeper (2+1)",dur:"10h30",f:4999,s:22,w:"redBus, AbhiBus, MMT, EMT, Yatra, Travelyaari, ixigo, goibibo, Paytm, IntrCity",dp:"Koyambedu 20:30 (first Siruseri 18:30)",ap:"Ramoji Film City",seN:"LB Nagar",seT:"07:10",nwT:"08:50",org:"Chennai"},
+{d:"20:45",a:"08:15",o:"SBM TRAANSPORT",t:"Bharat Benz A/C Sleeper (2+1)",dur:"11h30",f:5024,s:14,w:"Yatra",dp:"Tiruvannamalai Bypass",ap:"Shadnagar",seN:"Shamshabad",seT:"08:20",nwT:"09:45",org:"Arunachalam"}
+];
 const money = f => "₹" + f.toLocaleString("en-IN", {maximumFractionDigits: 0});
 
 /* ---------- captures & deltas (vs first capture) ---------- */
 const CAPTURES = [{ date: "2026-12-08", buses: BUSES_08DEC }, { date: "2026-12-12", buses: BUSES_12DEC }, { date: "2026-12-13", buses: BUSES_13DEC }, { date: "2026-12-14", buses: BUSES_14DEC },
   { date: "2026-12-15", buses: BUSES_15DEC },
   { date: "2026-12-16", buses: BUSES_16DEC },
-  { date: "2026-12-17", buses: BUSES }];
+  { date: "2026-12-17", buses: BUSES_17DEC },
+  { date: "2026-12-18", buses: BUSES }];
 function withKeys(buses){
   const seen = new Map();
   return buses.map(b => {
