@@ -4,6 +4,11 @@ Compiled 19 Dec 2026 (nightly multi-site pass). Earlier captures (25 Nov–18 De
 
 **Selection rule:** sleeper buses whose **LB Nagar departure is ≥19:30** (SRP departure time no longer matters) with a **Koyambedu (CMBT) drop**. **Dep/Arr columns show LB Nagar / Koyambedu times**; grey stop names in the HTML dashboard. Fare = cheapest site's average of the 8 cheapest remaining sleeper berths (berth-only; last row in the seat list and verified half-sold doubles removed), **excl-tax** (Cleartrip ÷1.05 except its FlixBus channel; Yatra duplicates ×1.05 ignored; FlixBus direct net). Website = every site tied at the rounded lowest price. Seats = cross-site consensus kept berths (median of full sites; redBus corrected max-X cross-section; Paytm kept not driving consensus where mate pairing unavailable). Sorted by cost, lowest first. **39 buses** (38 tracked + NEW Khaja Sardar Travels Hyd 22:30). **Madesh 23:30 LB Nagar 23:30 verified**; **Maharaja 23:20 live on redBus/goibibo at ₹8,999 (kept 24)** (Yatra ₹9,448.95 ×1.05); **FlixBus 20:00 new lower bucket ₹1,991.25–1,992.25 across AbhiBus/EMT/FlixBus direct/goibibo/Cleartrip** (redBus ₹2,591.90 diverges, flagged). VRL still no LB Nagar; TGSRTC excluded (no Koyambedu drop).
 
+## Phase C — Best 6-passenger totals (incl. taxes & promos) — updated 21 Dec 2026
+
+Read-only; no payment/booking/hold. Totals include taxes/fees and non-bank promos only. **Best optimized:** redBus ₹15,528.73 (split `3+1+1+1` with `RED500 / GRAB500 / CKRB500 / TCRB500`; estimate from verified size components; saves ₹303.29 vs single ₹15,832.02). **Best verified single 6-seat payment-page total:** goibibo ₹15,782.04 (single `6`, `BIGBUS`). Full concise table and notes: [phase-c-optimized-report.md](phase-c-optimized-report.md).
+
+
 ## Buses (LB Nagar ≥19:30), sorted by cost (39 buses)
 
 | Dep (LB Nagar) | Operator | Avg fare ₹ (cheapest FINAL avg-of-8, excl-tax) | Sleeper seats (consensus kept) | Arr (Koyambedu) | Website (cheapest, ties listed) | Dept stop | Arr stop |
