@@ -94,14 +94,6 @@
   .type{color:var(--muted); font-size:12px}
   .note{font-size:12.5px; color:var(--muted); margin-top:14px}
   footer{margin-top:26px; padding-top:16px; border-top:1px solid var(--line); font-size:12px; color:var(--muted)}
-
-  .pc-best-wrap{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; margin:14px 0 4px}
-  .pc-best{border:1px solid var(--line); border-radius:14px; padding:14px 16px; background:#fdf9ef}
-  .pc-best.win{border-color:var(--gold); background:#fff8e6}
-  .pc-site{font-weight:700; color:var(--night); margin-top:4px}
-  .pc-total{font-family:Georgia,serif; font-size:30px; color:var(--night); margin:2px 0}
-  .pc-meta{font-size:12.5px; color:var(--muted)}
-  .pc-table{min-width:980px}
 </style>
 </head>
 <body>
@@ -110,127 +102,14 @@
   <header class="top">
     <div class="eyebrow">Multi-site · read-only check</div>
     <h1>Hyderabad → Chennai · Thu 24 Dec 2026</h1>
-    <div class="sub">Sleeper buses with <b>LB Nagar departure ≥19:30</b> (arrivals are Koyambedu/CMBT times). Updated 21 Dec 2026: <b>Phase C 6-passenger optimized totals incl. taxes &amp; promos</b> above; the 39-bus average-fare table and charts below are the 19 Dec nightly avg-of-8 excl-tax baseline.</div>
+    <div class="sub">Sleeper buses with <b>LB Nagar departure ≥19:30</b> (that time is the departure time; arrivals are the Koyambedu/CMBT times), sorted by cost, lowest first. Fare = cheapest FINAL average across sites: average of the <b>8 cheapest remaining sleeper berths</b> (berth-only; last row in the seat list and half-sold doubles removed), <b>excl-tax</b>. Updated 19 Dec 2026 (nightly pass).</div>
     <div class="chips">
-      <a class="chip" href="#phase-c">Phase C best price ↓</a>
       <span class="chip"><b>39</b> buses (LB Nagar ≥19:30)</span>
       <span class="chip">All <b>A/C sleeper</b></span>
       <a class="chip" href="trip-plan-24-28-dec-2026.html">Go to plan →</a>
       <a class="chip" href="tiruvannamalai-hyderabad-27dec-2026.html">Go to return leg →</a>
     </div>
   </header>
-
-  <section class="card" id="phase-c">
-    <div class="card-head">
-      <h2>Phase C · Best price for 6 passengers</h2>
-      <span class="hint">Updated 21 Dec 2026 · totals incl. taxes &amp; fees · non-bank promos only · no payment/booking made</span>
-    </div>
-    <div class="pc-best-wrap">
-      <div class="pc-best win">
-        <div class="eyebrow">Best optimized</div>
-        <div class="pc-site">redBus · Sri Sugam 21:30</div>
-        <div class="pc-total">₹15,528.73</div>
-        <div class="pc-meta">Split <b>3+1+1+1</b> · RED500 / GRAB500 / CKRB500 / TCRB500 · saves ₹303.29 vs single 6-seat (₹15,832.02). Estimate from verified per-size components.</div>
-      </div>
-      <div class="pc-best">
-        <div class="eyebrow">Best verified single 6-seat</div>
-        <div class="pc-site">goibibo · Sri Sugam 21:30</div>
-        <div class="pc-total">₹15,782.04</div>
-        <div class="pc-meta">Single 6 seats · BIGBUS −₹300 · payment page verified incl. taxes &amp; fees.</div>
-      </div>
-    </div>
-    <div class="scroll">
-      <table class="pc-table">
-        <thead>
-          <tr><th>Site</th><th>Bus (LB Nagar → Koyambedu)</th><th>Best total ₹</th><th>Best split / promos</th><th>Single 6-seat ₹</th><th>Basis / status</th></tr>
-        </thead>
-        <tbody>
-        <tr>
-          <td class="opname">redBus</td>
-          <td>Sri Sugam 21:30 LB Nagar → 08:30 Koyambedu</td>
-          <td class="num"><b>₹15,528.73</b></td>
-          <td>Split <b>3+1+1+1</b>: RED500 / GRAB500 / CKRB500 / TCRB500</td>
-          <td class="num">₹15,832.02 <span class="type">(RED500)</span></td>
-          <td class="type">optimized split estimate from verified size components</td>
-        </tr>
-        <tr>
-          <td class="opname">MakeMyTrip</td>
-          <td>Sri Sugam 21:30 LB Nagar → 08:30 Koyambedu</td>
-          <td class="num"><b>₹15,776.02</b></td>
-          <td>Single 6: <b>MEGABUS</b></td>
-          <td class="num">₹15,776.02 <span class="type">(MEGABUS)</span></td>
-          <td class="type">single 6-seat; splits estimated worse</td>
-        </tr>
-        <tr>
-          <td class="opname">goibibo</td>
-          <td>Sri Sugam 21:30 LB Nagar → 08:30 Koyambedu</td>
-          <td class="num"><b>₹15,782.04</b></td>
-          <td>Single 6: <b>BIGBUS</b></td>
-          <td class="num">₹15,782.04 <span class="type">(BIGBUS)</span></td>
-          <td class="type">single 6-seat; 5+1 verified worse on pricier berths; other splits untested</td>
-        </tr>
-        <tr>
-          <td class="opname">Cleartrip</td>
-          <td>Sri Sugam 21:30 LB Nagar → 08:30 Koyambedu</td>
-          <td class="num"><b>₹16,187.00</b></td>
-          <td>Single 6: <b>CTBUS</b></td>
-          <td class="num">₹16,187.00 <span class="type">(CTBUS)</span></td>
-          <td class="type">single 6-seat; splits estimated worse (extra convenience fee, coupon cap ₹100)</td>
-        </tr>
-        <tr>
-          <td class="opname">ixigo</td>
-          <td>Sri Sugam 21:30 LB Nagar → 08:30 Koyambedu</td>
-          <td class="num"><b>₹16,725.46</b></td>
-          <td>Single 6: <b>IX15</b></td>
-          <td class="num">₹16,725.46 <span class="type">(IX15)</span></td>
-          <td class="type">single 6-seat; split estimates do not beat it without unverified code reuse</td>
-        </tr>
-        <tr>
-          <td class="opname">EaseMyTrip</td>
-          <td>Sri Sugam 21:30 LB Nagar → 08:30 Koyambedu</td>
-          <td class="num"><b>₹16,798.00</b></td>
-          <td>Split <b>3+1+1+1 (tie 2+2+1+1)</b>: BUS500 / EMTBUS / EMTFIRST / BUSTRAVEL</td>
-          <td class="num">₹17,370.00 <span class="type">(BUS500)</span></td>
-          <td class="type">derived from verified per-size discounts</td>
-        </tr>
-        <tr>
-          <td class="opname">Yatra</td>
-          <td>Sri Sugam 21:30 LB Nagar → 08:30 Koyambedu</td>
-          <td class="num"><b>₹17,470.00</b></td>
-          <td>Split <b>4+2</b>: YTBUS / BUSONYATRA</td>
-          <td class="num">₹17,670.00 <span class="type">(YTBUS)</span></td>
-          <td class="type">estimated from measured per-booking discounts</td>
-        </tr>
-        <tr>
-          <td class="opname">AbhiBus</td>
-          <td>SBM Transport 22:00 LB Nagar → 08:40 Koyambedu</td>
-          <td class="num"><b>₹17,777.70</b></td>
-          <td>Split <b>1+1+1+1+1+1</b>: GSFGURU20 each booking</td>
-          <td class="num">₹18,777.70 <span class="type">(GSFGURU20)</span></td>
-          <td class="type">theoretical split; requires repeating same code across 6 bookings (reuse unverified)</td>
-        </tr>
-        <tr>
-          <td class="opname">ZingBus</td>
-          <td>zingbus Plus (van 19:30 LB Nagar → 07:30 Koyambedu; bus 21:10)</td>
-          <td class="num"><b>₹19,237.00</b></td>
-          <td>Split <b>2+2+2</b>: EARLYBIRD / JOIN / LOYAL</td>
-          <td class="num">₹21,359.00 <span class="type">(JOIN)</span></td>
-          <td class="type">composed from measured 2-seat totals; not a fully walked partition</td>
-        </tr>
-        <tr>
-          <td class="opname">IntrCity SmartBus</td>
-          <td>IntrCity svc 1444 20:20 LB Nagar → 08:20 Koyambedu</td>
-          <td class="num"><b>₹20,006.00</b></td>
-          <td>Split <b>1+1+1+1+1+1</b>: CZSMART50 each booking</td>
-          <td class="num">₹20,267.00 <span class="type">(CZSMART50)</span></td>
-          <td class="type">estimate from verified flat ₹50/booking; requires repeating code (reuse unverified)</td>
-        </tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="note">Dropped from Phase C/automation: Travelyaari, FlixBus, Fresh Bus, YoloBus. Paytm parked/blocked at listing API. Split totals marked estimate/derived/composed rely on coupon eligibility across separate bookings on the same single account; same-code reuse (AbhiBus, IntrCity) is unverified. Payment pages reached without paying; no seats held or booked.</div>
-  </section>
-
 
   <section class="card">
     <div class="card-head">
