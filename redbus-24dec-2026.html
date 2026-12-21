@@ -102,9 +102,9 @@
   <header class="top">
     <div class="eyebrow">Multi-site · read-only check</div>
     <h1>Hyderabad → Chennai · Thu 24 Dec 2026</h1>
-    <div class="sub">Sleeper buses with <b>LB Nagar departure ≥19:30</b> (that time is the departure time; arrivals are the Koyambedu/CMBT times), sorted by cost, lowest first. Fare = cheapest FINAL average across sites: average of the <b>8 cheapest remaining sleeper berths</b> (berth-only; last row in the seat list and half-sold doubles removed), <b>excl-tax</b>. Updated 19 Dec 2026 (nightly pass).</div>
+    <div class="sub">Sleeper buses with <b>LB Nagar departure ≥19:30</b> (that time is the departure time; arrivals are the Koyambedu/CMBT times), sorted by cost, lowest first. Fare = cheapest site average of the <b>6 cheapest remaining sleeper berths</b> (berth-only; rearmost row and verified half-sold doubles removed), <b>excl-tax</b> (avg6; this capture supersedes the earlier avg-of-8 method, older captures stay avg8 historical). Updated 21 Dec 2026.</div>
     <div class="chips">
-      <span class="chip"><b>39</b> buses (LB Nagar ≥19:30)</span>
+      <span class="chip"><b>37</b> priced · 39 tracked</span>
       <span class="chip">All <b>A/C sleeper</b></span>
       <a class="chip" href="trip-plan-24-28-dec-2026.html">Go to plan →</a>
       <a class="chip" href="promo-ranking-24dec-2026.html">Combined promo ranking →</a>
@@ -115,7 +115,7 @@
   <section class="card">
     <div class="card-head">
       <h2>All operators</h2>
-      <span class="hint">39 buses · sorted by cost, lowest first · IntrCity rows highlighted yellow · side values = change vs first capture (pre-14-Dec captures used the old avg-of-10 method; dep/arr = LB Nagar/Koyambedu times)</span>
+      <span class="hint">37 priced buses (39 tracked; 2 unpriced flagged in footer) · sorted by cost, lowest first · IntrCity rows highlighted yellow · side values = change vs first capture (pre-14-Dec captures used the old avg-of-10 method; dep/arr = LB Nagar/Koyambedu times; 21 Dec uses avg6)</span>
     </div>
     <div class="scroll">
       <table>
@@ -131,7 +131,7 @@
   </section>
 
   <footer>
-    Sources (19 Dec 2026 nightly pass): redBus (FULL API pagination OK 39 priced incl new Khaja Sardar 22:30), AbhiBus (OK; 3 hybrid-inflated rows excluded from aggregation: AVK 23:35, Sri Krishna 19:50, Bharathi Scania), MakeMyTrip (FAILED — bus.makemytrip.com unreachable, AbortError on listing/seatmap, 0 rows), EaseMyTrip, Yatra (incl Maharaja ×1.05-only), Travelyaari (30 priced; 8 tracked rows site-missing), ixigo (FAILED — 0 rows; listing only, replay "There are no services on this route…"), goibibo (38 priced, 47/47 layouts 200), Paytm (PARTIAL 8 priced), Cleartrip* (PARTIAL 3 priced, 6 POSTs/2 batches, no 403), ZingBus direct (2 priced; route-pass/coupon displayed basis), IntrCity direct (6 priced, all 200), FlixBus direct (6 rides, all 200); Fresh Bus & YoloBus OUT. *Fare = cheapest site's average of the 8 cheapest remaining sleeper berths (berth-only; last row in seat list and verified half-sold doubles removed), excl-tax — Cleartrip normalized ÷1.05 (FlixBus channel already excl). Website lists all sites tied at rounded lowest price. Seat counts = cross-site consensus kept (median of full sites; redBus max-X corrected; 39 buses total 696; tracked 38 721→686, net −35; 16 lost 52, 4 gained 17). +NEW Khaja Sardar Travels Hyd 22:30→Koyambedu 09:49 ₹3,299 kept 10; Madesh 23:30 LB Nagar verified; Maharaja 23:20 live redBus/goibibo ₹8,999 (Yatra ₹9,448.95 ×1.05). FlixBus 20:00 genuine lower bucket ₹1,991.25–1,992.25 across AbhiBus/EMT/FlixBus direct/goibibo/Cleartrip (redBus ₹2,591.90 diverges, flagged) → new floor ₹1,991 (from ₹2,449). VRL no LB (BP suggestion needed); TGSRTC excluded. 7Hills 21:30 arrival consensus 10:55 (was 07:25). <8 kept: Sri Krishna 19:50 (4), AVK 23:35 (7). Read-only — no seats held, nothing booked.
+    Sources (21 Dec 2026 pass; avg6 = average of the 6 cheapest remaining sleeper berths, excl-tax, superseding avg8 for this capture only): redBus (OK, 37 priced), AbhiBus (OK, 36), goibibo (OK, 37), MakeMyTrip (OK, 36), EaseMyTrip (PARTIAL, 47 listings → 35 distinct priced after duplicate collapse), Yatra (PARTIAL, 30 priced + Madesh 23:30 unpriced), Travelyaari (PARTIAL, 32 listings → 28 unique priced), ixigo (PARTIAL, 36 priced; 2 TGSRTC layouts 404), Cleartrip (PARTIAL, 9 priced of 37 qualifying, timebox), IntrCity direct (OK, 6), ZingBus direct (OK, 1 qualifying), FlixBus direct (BLOCKED, seat-map 502/409), Paytm (BLOCKED, trip API fetch), Fresh Bus (OUT, no buses), YoloBus (OUT, CORS citySearch). Website lists every site tied at the rounded lowest avg6 (rounding documented in the notes). Seats = lowest kept count across valid priced sites after rearmost + verified half-sold drops and field-semantics normalization (EMT's keptCount is the 6 used in avg, so its availableCount was normalized to kept; error/duplicate rows ignored; no median, whole numbers). 39 tracked buses, 37 priced: Madesh 23:30 UNPRICED (empty layout on EMT/Yatra; no fare invented) and zingbus Maxx 20:20 UNPRICED this pass (no LB Nagar BP on zingbus/redBus/goibibo/MMT/EMT/ixigo; Travelyaari LB listing errored) — old fares not carried. FlixBus kept &lt;6: 19:30 (4), 20:05 (2), 20:30 (5), 21:30 (4); FlixBus fares jumped vs 19 Dec (20:00 ₹1,991→₹3,389). No-LB, not substituted: VRL 18:00, zingbus Maxx 22:05. TGSRTC excluded (Madhavaram-only/no Koyambedu). MRM LB 00:20 is 25 Dec; Maharaja 23:20 (Yatra ₹9,448.95 = 1.05×₹8,999). 7Hills now arrives 08:25 (was 10:55). Read-only — no seats held, nothing booked.
   </footer>
 </div>
 
@@ -661,7 +661,7 @@ const BUSES_18DEC = [
 {d:"22:30",a:"12:10",o:"MRM Travels",t:"A/C Seater/Sleeper (2+1)",dur:"11h50",f:5999,s:12,w:"redBus, AbhiBus, MMT, EMT, Yatra, Travelyaari, ixigo, goibibo",dp:"Lb Nagar",ap:"Koyambedu",lb:"00:20",koy:"12:10"},
 {d:"23:20",a:"18:30",o:"Maharaja Tour and Travels LLP",t:"A/C Sleeper (2+1)",dur:"19h10",f:8999,s:24,w:"redBus, MMT, goibibo",dp:"LB Nagar Orange Trade Center",ap:"Koyambedu",lb:"23:20",koy:"18:30"}
 ];
-const BUSES = [
+const BUSES_19DEC = [
 {d:"21:15",a:"08:20",o:"FlixBus",t:"A/C Sleeper (2+1)",dur:"12h20",f:1991,s:25,w:"AbhiBus, EMT",dp:"Hyderabad - LB Nagar (S) (Van Pickups)",ap:"Chennai - Koyambedu (infront of election commission)",lb:"20:00",koy:"08:20"},
 {d:"22:00",a:"10:00",o:"Sri Tulasi Tours",t:"A/C Sleeper (2+1)",dur:"11h15",f:2449,s:20,w:"redBus, AbhiBus, EMT, Yatra, Travelyaari, goibibo, Paytm",dp:"LB Nagar",ap:"Koyambedu",lb:"23:15",koy:"10:30"},
 {d:"21:45",a:"10:00",o:"Vikram Travels",t:"A/C Sleeper (2+1)",dur:"11h35",f:2779,s:18,w:"redBus, AbhiBus, EMT, Travelyaari, goibibo, Cleartrip*",dp:"LB Nagar",ap:"Koyembedu",lb:"22:25",koy:"10:00"},
@@ -702,6 +702,45 @@ const BUSES = [
 {d:"22:30",a:"12:10",o:"MRM Travels",t:"A/C Seater/Sleeper (2+1)",dur:"11h50",f:5999,s:12,w:"redBus, AbhiBus, EMT, Yatra, Travelyaari, goibibo",dp:"Lb Nagar",ap:"Koyambedu",lb:"00:20",koy:"12:10"},
 {d:"23:20",a:"18:30",o:"Maharaja Tour and Travels LLP",t:"A/C Sleeper (2+1)",dur:"19h10",f:8999,s:24,w:"redBus, goibibo",dp:"LB Nagar Orange Trade Center",ap:"Koyambedu",lb:"23:20",koy:"18:30"}
 ];
+const BUSES_21DEC = [
+{d:"22:00",a:"10:00",o:"Sri Tulasi Tours",t:"A/C Sleeper (2+1)",dur:"11h15",f:2449,s:18,w:"redBus, AbhiBus, MMT, EMT, Yatra, Travelyaari, ixigo, goibibo",dp:"LB Nagar",ap:"Koyambedu",lb:"23:15",koy:"10:30"},
+{d:"21:45",a:"10:00",o:"Vikram Travels",t:"A/C Sleeper (2+1)",dur:"11h35",f:2605.67,s:18,w:"redBus, AbhiBus, MMT, EMT, Yatra, Travelyaari, ixigo, goibibo, Cleartrip",dp:"LB Nagar",ap:"Koyambedu",lb:"22:25",koy:"10:00"},
+{d:"19:30",a:"06:45",o:"Sri Sugam Bus Tours and Travels",t:"Bharat Benz A/C Seater/Sleeper (2+1)",dur:"11h00",f:2605.85,s:20,w:"MMT",dp:"LB Nagar",ap:"Koyambedu",lb:"19:30",koy:"06:30"},
+{d:"23:10",a:"10:45",o:"LION Travels",t:"Bharat Benz A/C Sleeper (2+1)",dur:"11h35",f:2609,s:22,w:"ixigo",dp:"LB Nagar",ap:"Koyambedu Royal Plaza Hotel",lb:"23:10",koy:"10:45"},
+{d:"21:30",a:"08:45",o:"Sri Sugam Bus Tours and Travels",t:"A/C Seater/Sleeper (2+1)",dur:"11h00",f:2640.37,s:16,w:"MMT",dp:"LB Nagar",ap:"Koyambedu",lb:"21:30",koy:"08:30"},
+{d:"21:10",a:"06:10",o:"zingbus plus",t:"A/C Sleeper (2+1)",dur:"12h00",f:2792,s:22,w:"ZingBus",dp:"LB Nagar (Pickup By Van)",ap:"Koyambedu Royal Plaza Opp flower Market",lb:"19:30",koy:"07:30"},
+{d:"22:00",a:"08:40",o:"SBM TRAANSPORT",t:"Bharat Benz A/C Sleeper (2+1)",dur:"10h40",f:2842.33,s:18,w:"ixigo",dp:"LB Nagar",ap:"Koyambedu SBM Office",lb:"22:00",koy:"08:40"},
+{d:"21:30",a:"07:25",o:"7Hills Roadways",t:"Volvo Multi-Axle A/C Sleeper (2+1)",dur:"10h55",f:2909.17,s:21,w:"ixigo",dp:"LB Nagar",ap:"Koyambedu",lb:"21:30",koy:"08:25"},
+{d:"22:00",a:"09:00",o:"Bharathi Travels",t:"Volvo 9600 SLX A/C Sleeper (2+1)",dur:"10h45",f:2952.33,s:11,w:"redBus, AbhiBus, MMT, EMT, Travelyaari, goibibo",dp:"LB Nagar",ap:"Koyambedu Office",lb:"23:00",koy:"09:45"},
+{d:"19:30",a:"06:50",o:"Sri Krishna Travels",t:"Volvo 9600 SLX Multi-Axle AC Sleeper (2+1)",dur:"11h05",f:2999,s:13,w:"redBus, AbhiBus, EMT, Yatra, Travelyaari, ixigo, goibibo, Cleartrip",dp:"LB Nagar",ap:"Koyambedu",lb:"19:50",koy:"06:55"},
+{d:"20:00",a:"07:30",o:"Mayuri Travels",t:"Volvo 9600 Multi-Axle A/C Sleeper (2+1)",dur:"11h20",f:2999,s:20,w:"redBus, AbhiBus, MMT, EMT, Yatra, Travelyaari, ixigo, goibibo, Cleartrip",dp:"LB Nagar",ap:"Koyambedu",lb:"20:30",koy:"07:50"},
+{d:"22:30",a:"08:30",o:"ZENZU BUS",t:"Bharat Benz A/C Sleeper (2+1)",dur:"11h45",f:2999,s:21,w:"redBus, AbhiBus, MMT, EMT, Yatra, ixigo, goibibo",dp:"LB Nagar (Pickup Van/Bus)",ap:"Koyambedu",lb:"22:05",koy:"09:50"},
+{d:"23:00",a:"09:30",o:"Sri Krishna Travels",t:"Volvo 9600 A/C Sleeper (2+1)",dur:"11h05",f:2999,s:13,w:"redBus, AbhiBus, MMT, EMT, Yatra, Travelyaari, ixigo, goibibo",dp:"LB Nagar",ap:"Koyambedu",lb:"22:55",koy:"10:00"},
+{d:"21:10",a:"08:15",o:"BSR Tours And Travels",t:"Volvo 9600 Multi-Axle A/C Sleeper (2+1)",dur:"11h40",f:3080,s:14,w:"redBus, AbhiBus, MMT, EMT, Yatra, Travelyaari, goibibo",dp:"LB Nagar",ap:"Koyambedu",lb:"21:10",koy:"08:50"},
+{d:"21:00",a:"07:30",o:"Pramukh Travels",t:"Volvo 9600 SLX Multi-Axle AC Sleeper (2+1)",dur:"10h50",f:3090.67,s:9,w:"redBus, AbhiBus, MMT, EMT, Yatra, Travelyaari, goibibo",dp:"LB Nagar",ap:"Koyambedu",lb:"21:00",koy:"07:50"},
+{d:"23:10",a:"09:30",o:"V Kaveri Travels",t:"Volvo 9600 A/C Sleeper (2+1)",dur:"10h50",f:3123.33,s:10,w:"redBus, AbhiBus, MMT, EMT, Yatra, Travelyaari, goibibo",dp:"LB Nagar",ap:"Koyambedu",lb:"23:10",koy:"10:00"},
+{d:"21:30",a:"08:00",o:"Madesh Travels",t:"Volvo 9600 SLX A/C Sleeper (2+1)",dur:"10h40",f:3127.33,s:16,w:"ixigo",dp:"LB Nagar",ap:"Koyambedu",lb:"21:30",koy:"08:10"},
+{d:"19:55",a:"06:20",o:"IntrCity SmartBus",t:"Bharat Benz A/C Sleeper (2+1)",dur:"11h45",f:3143.33,s:17,w:"ixigo",dp:"LB Nagar (Van Pickup)",ap:"Koyambedu",lb:"19:55",koy:"07:40"},
+{d:"20:20",a:"06:45",o:"IntrCity SmartBus",t:"A/C Seater/Sleeper (2+2)",dur:"12h00",f:3143.33,s:18,w:"ixigo",dp:"LB Nagar",ap:"Koyambedu",lb:"20:20",koy:"08:20"},
+{d:"20:55",a:"07:30",o:"IntrCity SmartBus",t:"A/C Seater/Sleeper (2+1)",dur:"11h55",f:3198,s:14,w:"ixigo",dp:"LB Nagar",ap:"Koyambedu",lb:"20:55",koy:"08:50"},
+{d:"22:00",a:"08:50",o:"IntrCity SmartBus",t:"A/C Seater/Sleeper (2+1)",dur:"12h00",f:3198,s:8,w:"MMT, ixigo",dp:"LB Nagar",ap:"Koyambedu",lb:"22:00",koy:"10:00"},
+{d:"23:45",a:"10:25",o:"IntrCity SmartBus",t:"A/C Seater/Sleeper (2+1)",dur:"12h15",f:3221.17,s:14,w:"MMT, ixigo",dp:"LB Nagar",ap:"Koyambedu",lb:"23:45",koy:"12:00"},
+{d:"21:00",a:"07:30",o:"V Kaveri Travels",t:"Volvo 9600 SLX Multi-Axle AC Sleeper (2+1)",dur:"11h20",f:3280.67,s:12,w:"ixigo",dp:"LB Nagar",ap:"Koyambedu",lb:"20:40",koy:"08:00"},
+{d:"21:40",a:"09:20",o:"AVK Travels",t:"Bharat Benz A/C Seater/Sleeper (2+1)",dur:"9h45",f:3289,s:12,w:"AbhiBus, MMT, EMT, Yatra, Travelyaari, ixigo, goibibo",dp:"LB Nagar (No Dinner Stop)",ap:"Koyambedu",lb:"23:35",koy:"09:20"},
+{d:"20:25",a:"09:49",o:"Khaja Sardar Travels Hyd",t:"A/C Sleeper (2+1)",dur:"11h19",f:3299,s:10,w:"redBus, AbhiBus, MMT, EMT, Yatra, ixigo, goibibo",dp:"LB Nagar",ap:"Koyambedu",lb:"22:30",koy:"09:49"},
+{d:"21:15",a:"08:20",o:"FlixBus",t:"A/C Sleeper (2+1)",dur:"12h20",f:3388.5,s:6,w:"ixigo",dp:"Hyderabad - LB Nagar (S) (Van Pickups)",ap:"Chennai - Koyambedu (infront of election commission)",lb:"20:00",koy:"08:20"},
+{d:"20:20",a:"07:55",o:"FlixBus",t:"VE A/C Sleeper (2+1)",dur:"12h10",f:3436,s:10,w:"AbhiBus, EMT, ixigo",dp:"Hyderabad - LB Nagar (S) (Van Pickups)",ap:"Chennai - Koyambedu Canara Bank",lb:"19:45",koy:"07:55"},
+{d:"21:40",a:"08:55",o:"FlixBus",t:"A/C Sleeper (2+1)",dur:"12h25",f:3519.6,s:5,w:"AbhiBus",dp:"Hyderabad - LB Nagar (S) (Van Pickups)",ap:"Chennai - Koyambedu (infront of election commission)",lb:"20:30",koy:"08:55"},
+{d:"22:40",a:"10:10",o:"FlixBus",t:"A/C Sleeper (2+1)",dur:"12h40",f:3521.5,s:4,w:"ixigo",dp:"Hyderabad - LB Nagar (S) (Van Pickups)",ap:"Chennai - Koyambedu (infront of election commission)",lb:"21:30",koy:"10:10"},
+{d:"19:50",a:"06:50",o:"Vikram Travels",t:"Volvo 9600 Multi-Axle A/C Sleeper (2+1)",dur:"11h00",f:3545.67,s:14,w:"redBus, AbhiBus, MMT, EMT, Travelyaari, ixigo, goibibo, Cleartrip",dp:"LB Nagar",ap:"Koyambedu",lb:"19:50",koy:"06:50"},
+{d:"22:50",a:"09:00",o:"Bharathi Travels",t:"Scania A/C Sleeper (2+1)",dur:"10h45",f:3613.33,s:22,w:"redBus, AbhiBus, MMT, EMT, Travelyaari, ixigo, goibibo",dp:"LB Nagar",ap:"Koyambedu Office",lb:"23:00",koy:"09:45"},
+{d:"21:30",a:"08:10",o:"Vikram Travels",t:"Volvo 9600 A/C Sleeper (2+1)",dur:"10h40",f:3745.67,s:16,w:"redBus, AbhiBus, MMT, EMT, Yatra, Travelyaari, ixigo, goibibo",dp:"LB Nagar",ap:"Koyambedu",lb:"21:30",koy:"08:10"},
+{d:"20:40",a:"07:40",o:"FlixBus",t:"A/C Sleeper (2+1)",dur:"12h10",f:4006.2,s:4,w:"ixigo",dp:"Hyderabad - LB Nagar (S) (Van Pickups)",ap:"Chennai - Koyambedu Canara Bank",lb:"19:30",koy:"07:40"},
+{d:"21:15",a:"08:25",o:"FlixBus",t:"A/C Seater/Sleeper (2+1)",dur:"12h20",f:4449.72,s:2,w:"MMT",dp:"Hyderabad - LB Nagar (S) (Van Pickups)",ap:"Chennai - Koyambedu Canara Bank",lb:"20:05",koy:"08:25"},
+{d:"23:30",a:"10:10",o:"IntrCity SmartBus",t:"A/C Seater/Sleeper (2+1)",dur:"12h00",f:5000,s:15,w:"redBus, AbhiBus, MMT, EMT, Yatra, Travelyaari, ixigo, goibibo, IntrCity",dp:"LB Nagar",ap:"Koyambedu",lb:"23:30",koy:"11:30"},
+{d:"22:30",a:"12:10",o:"MRM Travels",t:"A/C Seater/Sleeper (2+1)",dur:"11h50",f:5999,s:9,w:"redBus, AbhiBus, MMT, EMT, Yatra, Travelyaari, ixigo, goibibo",dp:"LB Nagar",ap:"Koyambedu",lb:"00:20",koy:"12:10"},
+{d:"23:20",a:"18:30",o:"Maharaja Tour and Travels LLP",t:"A/C Sleeper (2+1)",dur:"19h10",f:8999,s:24,w:"redBus, MMT, goibibo",dp:"LB Nagar",ap:"Koyambedu",lb:"23:20",koy:"18:30"}
+];
 const money = f => "₹" + f.toLocaleString("en-IN", {maximumFractionDigits: 0});
 
 /* ---------- captures & deltas (vs first capture) ---------- */
@@ -713,7 +752,8 @@ const CAPTURES = [{ date: "2026-11-25", buses: BUSES_25NOV }, { date: "2026-11-2
   { date: "2026-12-16", buses: BUSES_16DEC },
   { date: "2026-12-17", buses: BUSES_17DEC },
   { date: "2026-12-18", buses: BUSES_18DEC },
-  { date: "2026-12-19", buses: BUSES }];
+  { date: "2026-12-19", buses: BUSES_19DEC },
+  { date: "2026-12-21", buses: BUSES_21DEC }];
 function withKeys(buses){
   const seen = new Map();
   return buses.map(b => {
@@ -897,7 +937,7 @@ document.addEventListener("click", e => {
 });
 
 /* ---------- others table ---------- */
-const others = BUSES.map((b, i) => ({b, i}));
+const others = latest.buses.map((b, i) => ({b, i}));
 document.getElementById("others").innerHTML = others.map(({b, i}) => `
   <tr${b.o === "IntrCity SmartBus" ? ' class="intrcity-row"' : ""}>
     <td class="time">${b.lb || b.d}${b.dp ? `<small class="stop">${b.dp}</small>` : ""}</td>
