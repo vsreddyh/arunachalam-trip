@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combined promo ranking — Hyderabad → Chennai, Thu 24 Dec 2026</title>
+<style>
+  :root{
+    --night:#12122b; --ink:#23233d; --plum:#2c2653; --gold:#e8b34b; --gold-deep:#c98a2b;
+    --saffron:#e07b39; --cream:#faf5ea; --paper:#fffdf7; --leaf:#0f6a5c; --rose:#c14b6a;
+    --muted:#6b6580; --line:#e9dfc9; --shadow:0 10px 30px rgba(20,16,50,.12); --r:18px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--cream); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    line-height:1.45; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px; margin:0 auto; padding:34px 22px 56px}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif; margin:0; letter-spacing:-.01em}
+  h1{font-size:clamp(26px,3.4vw,38px); color:var(--night)}
+  h2{font-size:20px; color:var(--plum)}
+  h3{font-size:15px; color:var(--plum); margin-top:20px}
+  .eyebrow{font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--gold-deep); font-weight:700}
+  header.top{border-bottom:2px solid var(--line); padding-bottom:20px; margin-bottom:24px}
+  .sub{color:var(--muted); margin-top:6px; font-size:14px}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
+  .chip{
+    background:var(--paper); border:1px solid var(--line); border-radius:999px;
+    padding:5px 12px; font-size:12px; color:var(--plum); box-shadow:0 1px 2px rgba(20,16,50,.04)
+  }
+  .chip b{color:var(--night)}
+  a.chip{text-decoration:none; font-weight:700; background:var(--plum); color:#fff; border-color:var(--plum)}
+  a.chip:hover{background:var(--night)}
+  a.chip.ghost{background:var(--paper); color:var(--plum); border-color:var(--line)}
+  a.chip.ghost:hover{background:#fdf7e8}
+  .card{background:var(--paper); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:20px}
+  .card + .card{margin-top:22px}
+  .card-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:4px}
+  .hint{font-size:12.5px; color:var(--muted)}
+  .hint p{margin:8px 0 0}
+
+  .best{background:linear-gradient(135deg,#fffdf7 0%,#fdf3dd 100%); border-color:#e8d3a4}
+  .best-row{display:flex; align-items:center; gap:20px; flex-wrap:wrap; margin:14px 0 12px}
+  .best-price{font-family:Georgia,serif; font-size:clamp(32px,5.4vw,48px); color:var(--night); line-height:1; letter-spacing:-.02em}
+  .best-title{font-weight:700; font-size:17px; color:var(--night)}
+  .best-meta{font-size:13.5px; color:var(--muted); margin-top:3px}
+  .pill{display:inline-block; background:var(--leaf); color:#fff; border-radius:999px; padding:2px 9px; font-size:11px; font-weight:700; vertical-align:2px}
+  .pill.gold{background:var(--gold); color:var(--night)}
+
+  .scroll{overflow-x:auto; -webkit-overflow-scrolling:touch; margin-top:14px}
+  table{border-collapse:collapse; width:100%; font-size:13px; min-width:760px}
+  th,td{padding:9px 10px; text-align:left; border-bottom:1px solid var(--line); vertical-align:middle}
+  th{font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:700; background:#fdf9ef; white-space:nowrap}
+  tbody tr:hover{background:#fdf7e8}
+  td.num{font-variant-numeric:tabular-nums; white-space:nowrap}
+  td.total{font-weight:700; color:var(--night); white-space:nowrap; font-variant-numeric:tabular-nums}
+  td.site{font-weight:600; color:var(--night); white-space:nowrap}
+  .rank{
+    display:inline-flex; align-items:center; justify-content:center; min-width:26px; height:26px;
+    border-radius:8px; background:#f3ead3; color:var(--plum); font-weight:700; font-size:12px;
+  }
+  tr.top1 .rank{background:var(--gold); color:var(--night)}
+  tr.top2 .rank{background:#e5d9ba}
+  tr.top3 .rank{background:#f0dcc4}
+  .ok{color:var(--leaf); font-weight:700; white-space:nowrap}
+  .mut{color:var(--muted)}
+  .code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-weight:700;
+    color:var(--plum); background:#f7f0df; border:1px solid #eadfc4; border-radius:6px;
+    padding:1px 6px; font-size:12px; white-space:nowrap;
+  }
+  .disc{color:var(--leaf); font-weight:700; white-space:nowrap}
+  .berths{font-size:11.5px; color:var(--muted); white-space:nowrap}
+  .leaderboard table{min-width:980px}
+  .leaderboard td.notes{font-size:12px; color:var(--muted); min-width:230px}
+  .board table{min-width:1000px}
+  .board tr.top1 td.total, .board tr.top2 td.total, .board tr.top3 td.total{color:var(--plum)}
+  .divider td{border-bottom:2px solid var(--gold); padding:0; height:0}
+  .legend{display:flex; gap:16px; flex-wrap:wrap; font-size:12px; color:var(--muted); margin-top:12px}
+  .legend span{display:inline-flex; align-items:center; gap:5px}
+  .dot{width:9px; height:9px; border-radius:50%; display:inline-block}
+  ul.notes{margin:10px 0 0; padding-left:20px; font-size:12.5px; color:var(--muted)}
+  ul.notes li{margin:5px 0}
+  ul.notes b{color:var(--ink)}
+  footer{margin-top:26px; padding-top:16px; border-top:1px solid var(--line); font-size:12px; color:var(--muted)}
+  footer a{color:var(--plum)}
+
+  @media (max-width:640px){
+    .wrap{padding:22px 14px 40px}
+    .card{padding:16px}
+    h1{font-size:26px}
+    .best-price{font-size:34px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="eyebrow">Phase C · combined evidence</div>
+    <h1>Combined promo ranking</h1>
+    <div class="sub">Hyderabad → Chennai · <b>Thu 24 Dec 2026</b> · 6 passengers as one booking · LB Nagar → Koyambedu · payment-page evidence captured 21 Dec 2026</div>
+    <div class="chips">
+      <span class="chip"><b>38</b> verified totals below ₹18,000</span>
+      <span class="chip"><b>8</b> working promo codes under the floor</span>
+      <a class="chip ghost" href="redbus-24dec-2026.html">← Back to outbound dashboard</a>
+      <a class="chip" href="trip-plan-24-28-dec-2026.html">Go to plan →</a>
+    </div>
+  </header>
+
+  <section class="card best">
+    <div class="card-head">
+      <h2>Best verified total</h2>
+      <span class="hint">single 6-seat booking · payment page</span>
+    </div>
+    <div class="best-row">
+      <div class="best-price">₹13,084.90</div>
+      <div>
+        <div class="best-title">ixigo · FlixBus <span class="pill gold">#1</span></div>
+        <div class="best-meta">20:00 → Koyambedu 08:20 · 6 passengers, one booking · <b>FLIX15</b> (−₹2,309.10)</div>
+      </div>
+    </div>
+    <div class="hint">
+      Totals include GST, taxes and fees. Only verified non-bank promos are priced; wallet cashback is excluded.
+      No payment, booking or seat hold was made.
+    </div>
+  </section>
+
+  <section class="card leaderboard">
+    <div class="card-head">
+      <h2>Promo-code leaderboard</h2>
+      <span class="hint">working, verified, non-bank codes · ranked by best verified total</span>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Rank</th><th>Site(s)</th><th>Code</th><th>Best verified total</th>
+            <th>Best observed discount</th><th>Example bus</th><th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="top1">
+            <td><span class="rank">1</span></td>
+            <td class="site">ixigo, AbhiBus</td>
+            <td><span class="code">FLIX15</span></td>
+            <td class="total">₹13,084.90</td>
+            <td class="disc">₹3,341.10</td>
+            <td>FlixBus 20:00→08:20</td>
+            <td class="notes">Same code combined across 2 sites. Deepest discount ₹3,341.10 was on FlixBus 21:30 (₹18,932.90 total); at the best total the discount was ₹2,309.10. Also applied at ₹0 on EaseMyTrip.</td>
+          </tr>
+          <tr class="top2">
+            <td><span class="rank">2</span></td>
+            <td class="site">goibibo</td>
+            <td><span class="code">BUSBESTIE</span></td>
+            <td class="total">₹14,486.66</td>
+            <td class="disc">₹1,000</td>
+            <td>Sri Sugam Bus Tours and Travels 21:30→08:30</td>
+            <td class="notes">Flat ₹1,000 at 6 seats (cap-aware). Wallet cashback excluded.</td>
+          </tr>
+          <tr class="top3">
+            <td><span class="rank">3</span></td>
+            <td class="site">EaseMyTrip</td>
+            <td><span class="code">BUS500</span></td>
+            <td class="total">₹14,692</td>
+            <td class="disc">₹500</td>
+            <td>FlixBus 19:45→07:55</td>
+            <td class="notes">Flat ₹500. EMTBUS is the other ₹500 EaseMyTrip code (best ₹17,050).</td>
+          </tr>
+          <tr>
+            <td><span class="rank">4</span></td>
+            <td class="site">AbhiBus</td>
+            <td><span class="code">GSFGURU20</span></td>
+            <td class="total">₹15,228.70</td>
+            <td class="disc">₹200</td>
+            <td>Sri Tulasi Travels 23:15→10:30</td>
+            <td class="notes">₹200 instant; ₹150 wallet cashback excluded.</td>
+          </tr>
+          <tr>
+            <td><span class="rank">5</span></td>
+            <td class="site">ixigo</td>
+            <td><span class="code">IX15</span></td>
+            <td class="total">₹15,388.70</td>
+            <td class="disc">₹250</td>
+            <td>Sri Tulasi Travels 23:15→10:30</td>
+            <td class="notes">₹250 instant; ₹250 wallet cashback excluded.</td>
+          </tr>
+          <tr>
+            <td><span class="rank">6</span></td>
+            <td class="site">Cleartrip</td>
+            <td><span class="code">CTBUS</span></td>
+            <td class="total">₹15,505</td>
+            <td class="disc">₹100</td>
+            <td>Sri Tulasi Tours and Travels 23:15→10:30</td>
+            <td class="notes">Flat ₹100.</td>
+          </tr>
+          <tr>
+            <td><span class="rank">7</span></td>
+            <td class="site">Yatra</td>
+            <td><span class="code">YTBUS</span></td>
+            <td class="total">₹16,216</td>
+            <td class="disc">₹200</td>
+            <td>Vikram Travels 22:25→10:00</td>
+            <td class="notes">Flat ₹200. A ₹16,331 partial run (payment page not reached) is not counted.</td>
+          </tr>
+          <tr>
+            <td><span class="rank">8</span></td>
+            <td class="site">EaseMyTrip</td>
+            <td><span class="code">EMTBUS</span></td>
+            <td class="total">₹17,050</td>
+            <td class="disc">₹500</td>
+            <td>Lion Travels 23:10→10:45</td>
+            <td class="notes">Flat ₹500.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="hint">
+      <p><b>Working codes whose best verified total is above the ₹18,000 floor</b> (not ranked above):
+      MEGABUS · MakeMyTrip · ₹18,534.70 (−₹359) ·
+      BIGBUS · goibibo · ₹19,171.20 (−₹300) ·
+      CZSMART50 · IntrCity SmartBus · ₹20,267 (−₹50) ·
+      BUSONYATRA · Yatra · ₹20,464 (−₹200) ·
+      JOIN · ZingBus · ₹21,359 (−₹2,200) ·
+      LOYAL · ZingBus · ₹21,641 observed (−₹2,000, not payment-page verified).</p>
+      <p>Bank, card, EMI, payment-method, wallet and paid-pass offers are excluded. redBus rows carry an automatic group discount, not a promo code.</p>
+    </div>
+  </section>
+
+  <section class="card board">
+    <div class="card-head">
+      <h2>All verified single 6-seat totals below ₹18,000</h2>
+      <span class="hint">38 rule-compliant runs · ascending by total</span>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Rank</th><th>Total</th><th>Site</th><th>Bus</th><th>LB→Koy</th>
+            <th>6 berths</th><th>Base sum</th><th>Promo (discount)</th><th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="top1"><td><span class="rank">1</span></td><td class="total">₹13,084.90</td><td class="site">ixigo</td><td>FlixBus</td><td class="num">20:00→08:20</td><td class="berths">1E, 1F, 3E, 3F, 5B, 5C</td><td class="num">₹13,530</td><td><span class="code">FLIX15</span> <span class="disc">(−₹2,309.10)</span></td><td><span class="ok">verified</span></td></tr>
+          <tr class="top2"><td><span class="rank">2</span></td><td class="total">₹14,486.66</td><td class="site">goibibo</td><td>Sri Sugam Bus Tours and Travels</td><td class="num">21:30→08:30</td><td class="berths">U1, U2, U13, U14, U4, U5</td><td class="num">₹16,388</td><td><span class="code">BUSBESTIE</span> <span class="disc">(−₹1,000)</span></td><td><span class="ok">verified</span></td></tr>
+          <tr class="top3"><td><span class="rank">3</span></td><td class="total">₹14,638.70</td><td class="site">goibibo</td><td>Sri Tulasi Tours and Travels</td><td class="num">23:15→10:30</td><td class="berths">U13, U14, L2, L1, L7, L8</td><td class="num">₹14,894</td><td><span class="code">BUSBESTIE</span> <span class="disc">(−₹1,000)</span></td><td><span class="ok">verified</span></td></tr>
+          <tr><td><span class="rank">4</span></td><td class="total">₹14,692</td><td class="site">EaseMyTrip</td><td>FlixBus</td><td class="num">19:45→07:55</td><td class="berths">1E, 1F, 5B, 5C, 2E, 2F</td><td class="num">₹15,192</td><td><span class="code">BUS500</span> <span class="disc">(−₹500)</span></td><td><span class="ok">verified</span></td></tr>
+          <tr><td><span class="rank">5</span></td><td class="total">₹14,926</td><td class="site">EaseMyTrip</td><td>Sri Tulasi Travels</td><td class="num">23:15→10:30</td><td class="berths">U1, U2, U5, U6, U11, U12</td><td class="num">₹14,694</td><td><span class="code">BUS500</span> <span class="disc">(−₹500)</span></td><td><span class="ok">verified</span></td></tr>
+          <tr><td><span class="rank">6</span></td><td class="total">₹15,228.70</td><td class="site">AbhiBus</td><td>Sri Tulasi Travels</td><td class="num">23:15→10:30</td><td class="berths">U2, U1, U6, U5, U12, U11</td><td class="num">₹14,694</td><td><span class="code">GSFGURU20</span> <span class="disc">(−₹200)</span></td><td><span class="ok">verified</span></td></tr>
+          <tr><td><span class="rank">7</span></td><td class="total">₹15,388.70</td><td class="site">ixigo</td><td>Sri Tulasi Travels</td><td class="num">23:15→10:30</td><td class="berths">U13, U14, L1, L2, L8, L7</td><td class="num">₹14,894</td><td><span class="code">IX15</span> <span class="disc">(−₹250)</span></td><td><span class="ok">verified</span></td></tr>
+          <tr><td><span class="rank">8</span></td><td class="total">₹15,415.70</td><td class="site">goibibo</td><td>Vikram Travels</td><td class="num">22:25→10:00</td><td class="berths">U2, U3, U11, U12, U14, U15</td><td class="num">₹15,634</td><td><span class="code">BUSBESTIE</span> <span class="disc">(−₹1,000)</span></td><td><span class="ok">verified</span></td></tr>
+          <tr><td><span class="rank">9</span></td><td class="total">₹15,486.66</td><td class="site">redBus</td><td>Sri Sugam Bus Tours and Travels</td><td class="num">21:30→08:30</td><td class="berths">U1, U2, U13, U14, U4, U5</td><td class="num">₹15,570</td><td><span class="mut">none (auto group)</span></td><td><span class="ok">verified</span> <span class="mut">· no code</span></td></tr>
+          <tr><td><span class="rank">10</span></td><td class="total">₹15,498.90</td><td class="site">AbhiBus</td><td>FlixBus</td><td class="num">19:45→07:55</td><td class="berths">1E, 1F, 2E, 2F, 5B, 5C</td><td class="num">₹16,104</td><td><span class="code">FLIX15</span> <span class="disc">(−₹2,735.10)</span></td><td><span class="ok">verified</span></td></tr>
+          <tr><td><span class="rank">11</span></td><td class="total">₹15,505</td><td class="site">Cleartrip</td><td>Sri Tulasi Tours and Travels</td><td class="num">23:15→10:30</td><td class="berths">U1, U2, U5, U6, U11, U12</td><td class="num">₹14,694</td><td><span class="code">CTBUS</span> <span class="disc">(−₹100)</span></td><td><span class="ok">verified</span></td></tr>
+          <tr><td><span class="rank">12</span></td><td class="total">₹15,584</td><td class="site">Cleartrip</td><td>Sri Sugam Bus Tours and Travels</td><td class="num">21:30→08:30</td><td class="berths">U1, U2, U4, U5, U13, U14</td><td class="num">₹16,388</td><td><span class="code">CTBUS</span> <span class="disc">(−₹100)</span></td><td><span class="ok">verified</span></td></tr>
+          <tr><td><span class="rank">13</span></td><td class="total">₹15,876</td><td class="site">redBus</td><td>Sri Sugam Bus Tours and Travels</td><td class="num">19:30→06:30</td><td class="berths">U1, U2, U10, U11, U13, U14</td><td class="num">₹16,800</td><td><span class="mut">none (auto group)</span></td><td><span class="ok">verified</span> <span class="mut">· no code</span></td></tr>
+          <tr><td><span class="rank">14</span></td><td class="total">₹16,085</td><td class="site">Cleartrip</td><td>IntrCity SmartBus</td><td class="num">23:45→12:00</td><td class="berths">1D, 1E, 1F, 1G, 2D, 2E</td><td class="num">₹15,240</td><td><span class="code">CTBUS</span> <span class="disc">(−₹100)</span></td><td><span class="ok">verified</span></td></tr>
+          <tr><td><span class="rank">15</span></td><td class="total">₹16,171.70</td><td class="site">goibibo</td><td>LION Travels</td><td class="num">23:10→10:45</td><td class="berths">U15, U14, L3, L4, L10, L15</td><td class="num">₹16,354</td><td><span class="code">BUSBESTIE</span> <span class="disc">(−₹1,000)</span></td><td><span class="ok">verified</span></td></tr>
+          <tr><td><span class="rank">16</span></td><td class="total">₹16,215.70</td><td class="site">AbhiBus</td><td>Vikram Travels</td><td class="num">22:25→10:00</td><td class="berths">U3, U2, U12, U11, U15, U14</td><td class="num">₹15,634</td><td><span class="code">GSFGURU20</span> <span class="disc">(−₹200)</span></td><td><span class="ok">verified</span></td></tr>
+          <tr><td><span class="rank">17</span></td><td class="total">₹16,216</td><td class="site">Yatra</td><td>Vikram Travels</td><td class="num">22:25→10:00</td><td class="berths">L2, L3, U2, U3, U11, U12</td><td class="num">₹16,416</td><td><span class="code">YTBUS</span> <span class="disc">(−₹200)</span></td><td><span class="ok">verified</span></td></tr>
+          <tr><td><span class="rank">18</span></td><td class="total">₹16,382.90</td><td class="site">AbhiBus</td><td>FlixBus</td><td class="num">20:00→08:20</td><td class="berths">1E, 1F, 2E, 2F, 3E, 3F</td><td class="num">₹18,330</td><td><span class="code">FLIX15</span> <span class="disc">(−₹2,891.10)</span></td><td><span class="ok">verified</span></td></tr>
+          <tr><td><span class="rank">19</span></td><td class="total">₹16,501.70</td><td class="site">ixigo</td><td>Lion Travels</td><td class="num">23:10→10:45</td><td class="berths">U2, U3, U4, U5, U8, U9</td><td class="num">₹15,954</td><td><span class="code">IX15</span> <span class="disc">(−₹250)</span></td><td><span class="ok">verified</span></td></tr>
+          <tr><td><span class="rank">20</span></td><td class="total">₹16,558</td><td class="site">AbhiBus</td><td>SRI SUGAM TRAVELS</td><td class="num">19:30→06:30</td><td class="berths">U1, U2, U4, U5, U7, U8</td><td class="num">₹15,960</td><td><span class="code">GSFGURU20</span> <span class="disc">(−₹200)</span></td><td><span class="ok">verified</span></td></tr>
+          <tr><td><span class="rank">21</span></td><td class="total">₹16,706</td><td class="site">EaseMyTrip</td><td>SRI SUGAM TRAVELS</td><td class="num">21:30→08:30</td><td class="berths">U1, U2, U13, U14, U4, U5</td><td class="num">₹16,388</td><td><span class="code">BUS500</span> <span class="disc">(−₹500)</span></td><td><span class="ok">verified</span></td></tr>
+          <tr><td><span class="rank">22</span></td><td class="total">₹16,882</td><td class="site">EaseMyTrip</td><td>Vikram Travels</td><td class="num">22:25→10:00</td><td class="berths">L2, L3, L8, L9, L11, L12</td><td class="num">₹16,554</td><td><span class="code">BUS500</span> <span class="disc">(−₹500)</span></td><td><span class="ok">verified</span></td></tr>
+          <tr><td><span class="rank">23</span></td><td class="total">₹16,929.70</td><td class="site">AbhiBus</td><td>Lion Travels</td><td class="num">23:10→10:45</td><td class="berths">U3, U2, U4, U5, U9, U8</td><td class="num">₹16,314</td><td><span class="code">GSFGURU20</span> <span class="disc">(−₹200)</span></td><td><span class="ok">verified</span></td></tr>
+          <tr><td><span class="rank">24</span></td><td class="total">₹17,026.70</td><td class="site">ixigo</td><td>Vikram Travels</td><td class="num">22:25→10:00</td><td class="berths">L3, L2, L8, L9, L11, L12</td><td class="num">₹16,554</td><td><span class="code">IX15</span> <span class="disc">(−₹250)</span></td><td><span class="ok">verified</span></td></tr>
+          <tr><td><span class="rank">25</span></td><td class="total">₹17,050</td><td class="site">EaseMyTrip</td><td>Lion Travels</td><td class="num">23:10→10:45</td><td class="berths">U14, U15, L2, L3, L4, L5</td><td class="num">₹16,714</td><td><span class="code">EMTBUS</span> <span class="disc">(−₹500)</span></td><td><span class="ok">verified</span></td></tr>
+          <tr><td><span class="rank">26</span></td><td class="total">₹17,213.60</td><td class="site">ixigo</td><td>BSR TOURS &amp; TRAVELS</td><td class="num">21:10→08:50</td><td class="berths">U2, U3, U5, U6, U11, U12</td><td class="num">₹16,632</td><td><span class="code">IX15</span> <span class="disc">(−₹250)</span></td><td><span class="ok">verified</span></td></tr>
+          <tr><td><span class="rank">27</span></td><td class="total">₹17,226</td><td class="site">Cleartrip</td><td>LION Travels</td><td class="num">23:10→10:45</td><td class="berths">U2, U3, U5, U4, U8, U9</td><td class="num">₹16,314</td><td><span class="code">CTBUS</span> <span class="disc">(−₹100)</span></td><td><span class="ok">verified</span></td></tr>
+          <tr><td><span class="rank">28</span></td><td class="total">₹17,263.60</td><td class="site">AbhiBus</td><td>BSR TOURS &amp; TRAVELS</td><td class="num">21:10→08:50</td><td class="berths">U3, U2, U5, U6, U11, U12</td><td class="num">₹16,632</td><td><span class="code">GSFGURU20</span> <span class="disc">(−₹200)</span></td><td><span class="ok">verified</span></td></tr>
+          <tr><td><span class="rank">29</span></td><td class="total">₹17,344</td><td class="site">EaseMyTrip</td><td>SBM Transport</td><td class="num">22:00→08:40</td><td class="berths">L17, U17, U5, U11, L2, L5</td><td class="num">₹16,994</td><td><span class="code">BUS500</span> <span class="disc">(−₹500)</span></td><td><span class="ok">verified</span></td></tr>
+          <tr><td><span class="rank">30</span></td><td class="total">₹17,442.66</td><td class="site">ixigo</td><td>SRI SUGAM TRAVELS</td><td class="num">21:30→08:30</td><td class="berths">U3, U9, U10, U11, U12, U15</td><td class="num">₹16,855</td><td><span class="code">IX15</span> <span class="disc">(−₹250)</span></td><td><span class="ok">verified</span></td></tr>
+          <tr><td><span class="rank">31</span></td><td class="total">₹17,474</td><td class="site">goibibo</td><td>FlixBus</td><td class="num">20:00→08:20</td><td class="berths">1F, 1E, 2F, 2E, 3F, 3E</td><td class="num">₹17,592.17</td><td><span class="code">BUSBESTIE</span> <span class="disc">(−₹1,000)</span></td><td><span class="ok">verified</span></td></tr>
+          <tr><td><span class="rank">32</span></td><td class="total">₹17,567</td><td class="site">Cleartrip</td><td>FlixBus</td><td class="num">19:45→07:55</td><td class="berths">1E, 2E, 3E, 4E, 6E, 5B</td><td class="num">₹15,252</td><td><span class="code">CTBUS</span> <span class="disc">(−₹100)</span></td><td><span class="ok">verified</span></td></tr>
+          <tr><td><span class="rank">33</span></td><td class="total">₹17,893.70</td><td class="site">goibibo</td><td>Mayuri Travels</td><td class="num">20:30→07:50</td><td class="berths">U2, U3, U5, U6, U14, U15</td><td class="num">₹17,994</td><td><span class="code">BUSBESTIE</span> <span class="disc">(−₹1,000)</span></td><td><span class="ok">verified</span></td></tr>
+          <tr><td><span class="rank">34</span></td><td class="total">₹17,893.70</td><td class="site">goibibo</td><td>Sri Krishna Travels</td><td class="num">19:50→06:55</td><td class="berths">U3, U6, U9, U18, U2, U5</td><td class="num">₹17,994</td><td><span class="code">BUSBESTIE</span> <span class="disc">(−₹1,000)</span></td><td><span class="ok">verified</span></td></tr>
+          <tr><td><span class="rank">35</span></td><td class="total">₹17,893.70</td><td class="site">goibibo</td><td>Sri Krishna Travels</td><td class="num">22:55→10:00</td><td class="berths">U3, U6, U15, U18, U2, U5</td><td class="num">₹17,994</td><td><span class="code">BUSBESTIE</span> <span class="disc">(−₹1,000)</span></td><td><span class="ok">verified</span></td></tr>
+          <tr><td><span class="rank">36</span></td><td class="total">₹17,893.70</td><td class="site">goibibo</td><td>ZENZU BUS (ZENZUBUS)</td><td class="num">22:05→09:50</td><td class="berths">U1, U2, U7, U8, U10, U11</td><td class="num">₹17,994</td><td><span class="code">BUSBESTIE</span> <span class="disc">(−₹1,000)</span></td><td><span class="ok">verified</span></td></tr>
+          <tr><td><span class="rank">37</span></td><td class="total">₹17,930</td><td class="site">EaseMyTrip</td><td>Bharathi Travels</td><td class="num">23:00→09:45</td><td class="berths">DU1, DU2, DU7, DU8, DU9, DU10</td><td class="num">₹17,554</td><td><span class="code">BUS500</span> <span class="disc">(−₹500)</span></td><td><span class="ok">verified</span></td></tr>
+          <tr><td><span class="rank">38</span></td><td class="total">₹17,956.70</td><td class="site">goibibo</td><td>7Hills roadways</td><td class="num">21:30→10:55</td><td class="berths">U3, U9, U15, U2, U8, U14</td><td class="num">₹18,054</td><td><span class="code">BUSBESTIE</span> <span class="disc">(−₹1,000)</span></td><td><span class="ok">verified</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="legend">
+      <span><span class="dot" style="background:var(--gold)"></span> top 3 totals</span>
+      <span><span class="dot" style="background:var(--leaf)"></span> promo discount, GST/taxes/fees included in the total</span>
+      <span><span class="dot" style="background:var(--muted)"></span> no promo code applied</span>
+    </div>
+    <div class="hint">
+      <p>Every total above was matched against its payment-page evidence file. Two further payment-page runs are excluded for documented berth-rule deviations: AbhiBus Sri Sugam 21:30 ₹16,775.46 (rearmost-row berths selected) and ixigo FlixBus 19:45 ₹15,014.40 (a lateral column was dropped instead of the rear row). redBus base sums are seat-map display fares; the payment page used list fares with an automatic group discount and no code.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>How to read this</h2>
+      <span class="hint">method and limits</span>
+    </div>
+    <ul class="notes">
+      <li><b>Party:</b> 6 passengers priced as one 6-seat booking. Splits are separate bookings and are never mixed into these totals.</li>
+      <li><b>Berth-only:</b> seater chairs are excluded; the six cheapest eligible sleeper berths are used. LB Nagar boarding ≥ 19:30, Koyambedu drop. Booked/sold berths, the rearmost longitudinal row per deck, verified half-sold doubles and female-only berths are excluded.</li>
+      <li><b>Totals:</b> payable amounts include GST, taxes and fees exactly as shown at the payment page. Wallet cashback is post-journey and is excluded.</li>
+      <li><b>Promos:</b> only verified non-bank codes are priced. Bank, card, EMI, payment-method, wallet and paid-pass offers are excluded.</li>
+      <li><b>Cutoff:</b> optimized at ₹18,000; runs above the floor were pruned early, so an untested bus may still be cheaper than its estimate suggests.</li>
+      <li><b>Coverage:</b> 151 optimized runs (~53% of a 286-entry queue) plus 61 initial checkout evidence files. The long-tail queue on redBus, Cleartrip, ixigo and goibibo was intentionally skipped after the optimized runs.</li>
+      <li><b>Split estimates are excluded</b> from every table here: they were never walked as full partitions and are not verified.</li>
+      <li><b>Pricing moves:</b> dynamic fares changed within runs; a total is only comparable at the moment it was captured.</li>
+      <li><b>No seats were held, booked or paid for.</b> Unpaid holds were left to expire.</li>
+    </ul>
+  </section>
+
+  <footer>
+    Source: Phase C consolidated evidence, Hyderabad → Chennai, Thu 24 Dec 2026 · 6 passengers, one booking ·
+    read-only check, no payment or booking ·
+    <a href="redbus-24dec-2026.html">Back to the outbound dashboard</a>
+  </footer>
+</div>
+</body>
+</html>
