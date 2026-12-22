@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sleeper shortlist (multi-site) — Hyderabad → Chennai, 24 Dec 2026</title>
+<title>Sleeper shortlist (multi-site) — Hyderabad → Chennai / Chittoor / Tirupati / Katpadi, 24 Dec 2026</title>
 <style>
   :root{
     --night:#12122b; --ink:#23233d; --plum:#2c2653; --gold:#e8b34b; --gold-deep:#c98a2b;
@@ -101,10 +101,10 @@
 
   <header class="top">
     <div class="eyebrow">Multi-site · read-only check</div>
-    <h1>Hyderabad → Chennai · Thu 24 Dec 2026</h1>
-    <div class="sub">Sleeper buses with <b>LB Nagar departure ≥19:30</b> (that time is the departure time; arrivals are the Koyambedu/CMBT times), sorted by cost, lowest first. Fare = cheapest site average of the <b>6 cheapest remaining sleeper berths</b> (berth-only; rearmost row and verified half-sold doubles removed), <b>excl-tax</b> (avg6; this capture supersedes the earlier avg-of-8 method, older captures stay avg8 historical). Updated 22 Dec 2026, 21:49 IST (run 4).</div>
+    <h1>Hyderabad → Chennai / Chittoor / Tirupati / Katpadi · Thu 24 Dec 2026</h1>
+    <div class="sub">Sleeper buses with <b>LB Nagar departure ≥19:30</b> (that time is the departure time; arrivals are the drop times), sorted by cost, lowest first. Fare = cheapest site average of the <b>6 cheapest remaining sleeper berths</b> (berth-only; rearmost row and verified half-sold doubles removed), <b>excl-tax</b> (avg6; this capture supersedes the earlier avg-of-8 method, older captures stay avg8 historical). Updated 22 Dec 2026, 21:49 IST (run 4).</div>
     <div class="chips">
-      <span class="chip"><b>38</b> priced · 39 tracked</span>
+      <span class="chip"><b>85</b> priced · 87 tracked</span>
       <span class="chip">All <b>A/C sleeper</b></span>
       <a class="chip" href="trip-plan-24-28-dec-2026.html">Go to plan →</a>
       <a class="chip" href="promo-ranking-24dec-2026.html">Combined promo ranking →</a>
@@ -115,7 +115,7 @@
   <section class="card">
     <div class="card-head">
       <h2>All operators</h2>
-      <span class="hint">38 priced buses (39 tracked; 1 unpriced flagged in footer) · sorted by cost, lowest first · IntrCity rows highlighted yellow · side values = change vs first capture (pre-14-Dec captures used the old avg-of-10 method; dep/arr = LB Nagar/Koyambedu times; 22 Dec 21:49 IST run-4 capture uses avg6)</span>
+      <span class="hint">85 priced buses (87 tracked) · sorted by cost, lowest first · IntrCity rows highlighted yellow · side values = change vs first capture (pre-14-Dec captures used the old avg-of-10 method; dep/arr = LB Nagar/Koyambedu times; 22 Dec 21:49 IST run-4 capture uses avg6)</span>
     </div>
     <div class="scroll">
       <table>
@@ -1120,6 +1120,69 @@ document.getElementById("others").innerHTML = others.map(({b, i}) => `
     <td><button class="chartbtn" data-idx="${i}" aria-expanded="false" aria-controls="pan-${i}">Show price &amp; seats</button></td>
   </tr>
   <tr class="detail" id="pan-${i}" hidden><td colspan="9"><div class="panel-slot"></div></td></tr>`).join("");
+
+/* ---------- Chittoor + Tirupati priced rows (appended after the Chennai rows, sorted together by fare) ---------- */
+const OTHERS_EXTRA = [
+  {d:"20:40",a:"09:15",drop:"Chittoor Court",o:"Jagan Travels",t:"NON-AC Seater/Sleeper (2+1)",dur:"12h35",f:1390,s:15,w:"Paytm"},
+  {d:"22:35",a:"10:00",drop:"Tirupati RTC Bus Stand",o:"Yolo Bus",t:"Bharat Benz A/C Sleeper (2+1)",dur:"11h25",f:1549,s:9,w:"goibibo"},
+  {d:"20:40",a:"08:55",drop:"Chittoor MSR Circle",o:"CCC Bus",t:"Bharat Benz A/C Sleeper (2+1)",dur:"12h15",f:1649,s:20,w:"ixigo"},
+  {d:"20:15",a:"07:30",drop:"Tirupati RTC Bus Stand",o:"Mayuri Travels",t:"A/C Seater / Sleeper (2+1)",dur:"11h15",f:1715.67,s:6,w:"goibibo"},
+  {d:"21:30",a:"08:40",drop:"Tirupati RTC Bus Stand",o:"Ravindra Tours and Travels",t:"Volvo Multi Axle B9R A/C Sleeper (2+1)",dur:"11h10",f:1756.67,s:17,w:"redBus, AbhiBus, MMT, EMT, Travelyaari, goibibo"},
+  {d:"21:35",a:"09:10",drop:"Tirupati RTC Bus Stand",o:"Sree Venkata Krishna Travels",t:"A/C Sleeper (2+1)",dur:"11h35",f:1816.67,s:12,w:"redBus, AbhiBus, MMT, goibibo"},
+  {d:"19:35",a:"08:55",drop:"Chittoor Bus Stand",o:"CGR Travels",t:"A/C Sleeper (2+1)",dur:"13h20",f:1900,s:24,w:"redBus, AbhiBus, MMT, EMT, Travelyaari, ixigo, Goibibo, Paytm, Cleartrip, IntrCity"},
+  {d:"21:00",a:"09:30",drop:"Chittoor Bus Stand",o:"CGR Travels",t:"A/C Sleeper (2+1)",dur:"12h30",f:1900,s:17,w:"redBus, AbhiBus, MMT, EMT, Travelyaari, ixigo, Goibibo, Paytm, Cleartrip, IntrCity"},
+  {d:"21:00",a:"08:30",drop:"Tirupati RTC Bus Stand",o:"Sri Krishna Travels",t:"Volvo Multi-Axle A/C Sleeper (2+1)",dur:"11h30",f:1965.66,s:6,w:"redBus, AbhiBus, MMT, EMT, Travelyaari, goibibo, Cleartrip"},
+  {d:"22:55",a:"08:30",drop:"Tirupati RTC Bus Stand",o:"KVR Tours and Travels",t:"A/C Sleeper (2+1)",dur:"9h35",f:1988.99,s:22,w:"redBus, MMT, goibibo"},
+  {d:"22:25",a:"08:30",drop:"Tirupati RTC Bus Stand",o:"Sri Krishna Travels",t:"A/C Seater / Sleeper (2+1)",dur:"10h05",f:1990,s:1,w:"ixigo"},
+  {d:"21:20",a:"09:15",drop:"Tirupati RTC Bus Stand",o:"Veera Sri Kaleswari Travels",t:"AC Sleeper (2 + 1)",dur:"11h55",f:1999,s:20,w:"AbhiBus, MMT, Travelyaari, ixigo"},
+  {d:"21:30",a:"08:55",drop:"Tirupati RTC Bus Stand",o:"MSM Tours &amp; Travels",t:"Volvo Multi-Axle I-Shift A/C Sleeper (2+1)",dur:"11h25",f:2088,s:14,w:"redBus, AbhiBus, MMT, EMT, Travelyaari, ixigo, goibibo"},
+  {d:"20:30",a:"08:45",drop:"Tirupati RTC Bus Stand",o:"CGR Travels",t:"A/C Sleeper (2+1)",dur:"12h15",f:2100,s:14,w:"redBus, AbhiBus, MMT, EMT, Travelyaari, ixigo, goibibo, Cleartrip"},
+  {d:"21:00",a:"09:45",drop:"Tirupati RTC Bus Stand",o:"CGR Travels",t:"A/C Sleeper (2+1)",dur:"12h45",f:2100,s:20,w:"redBus, AbhiBus, MMT, EMT, Travelyaari, ixigo, goibibo"},
+  {d:"21:00",a:"09:40",drop:"Tirupati RTC Bus Stand",o:"CGR Travels",t:"VE A/C Sleeper (1+1+1)",dur:"12h40",f:2100,s:13,w:"redBus, AbhiBus, MMT, EMT, ixigo, goibibo"},
+  {d:"21:45",a:"09:30",drop:"Tirupati RTC Bus Stand",o:"Mozo Tours and Travels",t:"A/C Seater / Sleeper (2+1)",dur:"11h45",f:2140.83,s:11,w:"redBus, ixigo"},
+  {d:"21:35",a:"09:00",drop:"Tirupati RTC Bus Stand",o:"Yolo Bus",t:"Bharat Benz A/C Seater /Sleeper (2+1)",dur:"11h25",f:2145.67,s:12,w:"redBus, AbhiBus, MMT, EMT, Travelyaari, goibibo, Paytm, YoloBus"},
+  {d:"22:20",a:"08:30",drop:"Tirupati RTC Bus Stand",o:"Hash Bus",t:"Bharat Benz A/C Sleeper (2+1)",dur:"10h10",f:2199,s:21,w:"redBus, MMT, goibibo"},
+  {d:"19:40",a:"07:00",drop:"Tirupati RTC Bus Stand",o:"Sai Balaji Travels",t:"A/C Seater / Sleeper (2+1)",dur:"11h20",f:2249,s:17,w:"redBus, AbhiBus, MMT, EMT, ixigo, goibibo"},
+  {d:"21:55",a:"09:30",drop:"Chittoor Court",o:"VRCR Travels",t:"VE A/C Sleeper (2+1)",dur:"11h35",f:2249,s:29,w:"redBus, MMT"},
+  {d:"23:25",a:"10:45",drop:"Tirupati RTC Bus Stand",o:"Mozo Tours and Travels",t:"A/C Seater / Sleeper (2+1)",dur:"11h20",f:2268,s:12,w:"ixigo"},
+  {d:"22:25",a:"09:10",drop:"Tirupati RTC Bus Stand",o:"Vikram Travels",t:"A/C Sleeper (2+1)",dur:"10h45",f:2292.33,s:14,w:"redBus, AbhiBus, MMT, Travelyaari, goibibo"},
+  {d:"23:15",a:"09:30",drop:"Tirupati RTC Bus Stand",o:"Go Tour Travels and Holidays",t:"A/C Sleeper (2+1)",dur:"10h15",f:2297.33,s:19,w:"goibibo"},
+  {d:"22:00",a:"09:50",drop:"Tirupati RTC Bus Stand",o:"SAT (Sri Anjaneya Travels)",t:"A/C Sleeper (2+1)",dur:"11h50",f:2299,s:21,w:"redBus, goibibo"},
+  {d:"19:45",a:"08:15",drop:"Tirupati RTC Bus Stand",o:"Jagan Travels",t:"Volvo 9600 Multi-Axle A/C Sleeper (2+1)",dur:"12h30",f:2300,s:22,w:"redBus, AbhiBus, MMT, EMT, Travelyaari, goibibo, Cleartrip"},
+  {d:"22:00",a:"09:30",drop:"Tirupati RTC Bus Stand",o:"Jagan Travels",t:"Volvo 9600 Multi-Axle A/C Sleeper (2+1)",dur:"11h30",f:2500,s:30,w:"redBus, AbhiBus, MMT, EMT, Travelyaari, ixigo, goibibo"},
+  {d:"21:30",a:"08:30",drop:"Tirupati RTC Bus Stand",o:"Sri Tulasi Tours and Travels",t:"A/C Sleeper (2+1)",dur:"11h00",f:2549,s:18,w:"redBus, MMT, goibibo"},
+  {d:"21:40",a:"09:00",drop:"Tirupati RTC Bus Stand",o:"Sri Skanda Travels",t:"A/C Sleeper (2+1)",dur:"11h20",f:2550,s:24,w:"redBus, AbhiBus, MMT, EMT, Travelyaari, ixigo, goibibo"},
+  {d:"21:45",a:"07:45",drop:"Tirupati RTC Bus Stand",o:"Jagan Travels",t:"Volvo 9600 Multi-Axle A/C Sleeper (2+1)",dur:"10h00",f:2569,s:22,w:"redBus, MMT, ixigo, goibibo"},
+  {d:"23:55",a:"10:30",drop:"Tirupati IntrCity Lounge",o:"IntrCity SmartBus",t:"A/C Seater / Sleeper (2+1)",dur:"10h35",f:2590.67,s:20,w:"redBus"},
+  {d:"21:05",a:"10:00",drop:"Tirupati IntrCity Lounge",o:"IntrCity SmartBus",t:"AC Sleeper (2+1)",dur:"12h55",f:2592.33,s:26,w:"redBus"},
+  {d:"21:20",a:"09:25",drop:"Tirupati RTC Bus Stand",o:"Vandana Travels",t:"A/C Sleeper (2+1)",dur:"12h05",f:2599,s:18,w:"redBus, AbhiBus, MMT, EMT, Travelyaari, ixigo, goibibo"},
+  {d:"23:05",a:"09:25",drop:"Tirupati IntrCity Lounge",o:"IntrCity SmartBus",t:"Bharat Benz A/C Seater /Sleeper (2+1)",dur:"10h20",f:2610.67,s:17,w:"redBus"},
+  {d:"23:50",a:"10:05",drop:"Tirupati IntrCity Lounge",o:"IntrCity SmartBus",t:"A/C Seater / Sleeper (2+2)",dur:"10h15",f:2679,s:15,w:"MMT, goibibo, IntrCity"},
+  {d:"21:30",a:"07:30",drop:"Tirupati RTC Bus Stand",o:"Vikram Travels",t:"Volvo 9600 Multi-Axle A/C Sleeper (2+1)",dur:"10h00",f:2689,s:13,w:"redBus, AbhiBus, MMT, EMT, Travelyaari, goibibo"},
+  {d:"20:40",a:"07:45",drop:"Tirupati RTC Bus Stand / Srinivasam",o:"V Kaveri Travels",t:"VE A/C Sleeper (2+1)",dur:"11h05",f:2690,s:20,w:"MMT, Travelyaari, ixigo, goibibo, Cleartrip"},
+  {d:"20:20",a:"08:10",drop:"Tirupati RTC Bus Stand",o:"Vikram Travels",t:"Volvo 9600 SLX Multi-Axle AC Sleeper (2+1)",dur:"11h50",f:2789,s:8,w:"goibibo"},
+  {d:"22:20",a:"08:30",drop:"Tirupati RTC Bus Stand",o:"Pramukh Travels",t:"Volvo 9600 Multi-Axle A/C Sleeper (2+1)",dur:"10h10",f:2899,s:24,w:"redBus, MMT, goibibo"},
+  {d:"23:35",a:"10:00",drop:"Tirupati RTC Bus Stand",o:"Chandu Travels",t:"A/C Sleeper (2+1)",dur:"10h25",f:2990,s:30,w:"redBus, AbhiBus, MMT, EMT, Travelyaari, ixigo, goibibo"},
+  {d:"21:30",a:"08:40",drop:"Tirupati RTC Bus Stand",o:"MSM Tours &amp; Travels",t:"Volvo Multi-Axle I-Shift A/C Sleeper (2+1)",dur:"11h10",f:3000,s:20,w:"redBus, AbhiBus, MMT, EMT, Travelyaari, ixigo, goibibo"},
+  {d:"23:30",a:"09:30",drop:"Tirupati RTC Bus Stand",o:"VTR Tours &amp; Travels",t:"Non A/C Seater / Sleeper (2+1)",dur:"10h00",f:3000,s:16,w:"redBus, goibibo"},
+  {d:"23:59",a:"11:45",drop:"Tirupati RTC Bus Stand",o:"Hari Krishna Travels",t:"A/C Sleeper (2+1)",dur:"11h46",f:3199,s:22,w:"redBus, goibibo"},
+  {d:"19:50",a:"09:00",drop:"Katpadi Bus Stop/Katpadi",o:"SREE KVR Travels",t:"A/C Sleeper (2+1)",dur:"13h10",f:3395,s:17,w:"goibibo"},
+  {d:"20:50",a:"11:00",drop:"Tirupati RTC Bus Stand",o:"HUDHUD Tours and Travels",t:"Volvo Multi-Axle A/C Sleeper (2+1)",dur:"14h10",f:4000,s:30,w:"redBus, AbhiBus, MMT, EMT, Travelyaari, ixigo, goibibo, Cleartrip"},
+  {d:"20:00",a:"09:30",drop:"Tirupati Ambedkar Statue",o:"Morning Star Travels",t:"A/C Sleeper (2+1)",dur:"13h30",f:5000,s:24,w:"MMT, goibibo"},
+  {d:"23:20",a:"15:00",drop:"Tirupati Ambedkar Statue",o:"Maharaja Tour and Travels LLP",t:"A/C Sleeper (2+1)",dur:"15h40",f:8999,s:24,w:"MMT"},
+];
+document.getElementById("others").insertAdjacentHTML("beforeend", OTHERS_EXTRA.map(b => `
+  <tr>
+    <td class="time">${b.d}<small class="stop">LB Nagar</small></td>
+    <td class="num">${b.a}<small class="stop">${b.drop}</small></td>
+    <td class="opname">${b.o}</td>
+    <td class="type">${b.t}</td>
+    <td class="num">${b.dur}</td>
+    <td class="num">₹${b.f.toLocaleString("en-IN", {maximumFractionDigits: 2})}</td>
+    <td class="num">${b.s}</td>
+    <td>${b.w}</td>
+    <td></td>
+  </tr>`).join(""));
 
 </script>
 </body>
