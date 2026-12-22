@@ -1105,9 +1105,12 @@ document.addEventListener("click", e => {
   btn.textContent = open ? "Show price & seats" : "Hide chart";
 });
 
-/* ---------- others table ---------- */
+/* ---------- others table (single combined table, globally sorted by fare) ---------- */
 const others = latest.buses.map((b, i) => ({b, i}));
-document.getElementById("others").innerHTML = others.map(({b, i}) => `
+const existingRows = others.map(({b, i}) => ({
+  f: b.f,
+  tie: `${b.o}|${b.d}|${b.a}|${b.t}|c${String(i).padStart(3, "0")}`,
+  html: `
   <tr${b.o === "IntrCity SmartBus" ? ' class="intrcity-row"' : ""}>
     <td class="time">${b.lb || b.d}${b.dp ? `<small class="stop">${b.dp}</small>` : ""}</td>
     <td class="num">${b.koy || b.a}${b.ap ? `<small class="stop">${b.ap}</small>` : ""}</td>
@@ -1119,7 +1122,8 @@ document.getElementById("others").innerHTML = others.map(({b, i}) => `
     <td>${b.w || ""}</td>
     <td><button class="chartbtn" data-idx="${i}" aria-expanded="false" aria-controls="pan-${i}">Show price &amp; seats</button></td>
   </tr>
-  <tr class="detail" id="pan-${i}" hidden><td colspan="9"><div class="panel-slot"></div></td></tr>`).join("");
+  <tr class="detail" id="pan-${i}" hidden><td colspan="9"><div class="panel-slot"></div></td></tr>`
+}));
 
 /* ---------- Chittoor + Tirupati priced rows (appended after the Chennai rows, sorted together by fare) ---------- */
 const OTHERS_EXTRA = [
@@ -1171,7 +1175,10 @@ const OTHERS_EXTRA = [
   {d:"20:00",a:"09:30",drop:"Tirupati Ambedkar Statue",o:"Morning Star Travels",t:"A/C Sleeper (2+1)",dur:"13h30",f:5000,s:24,w:"MMT, goibibo"},
   {d:"23:20",a:"15:00",drop:"Tirupati Ambedkar Statue",o:"Maharaja Tour and Travels LLP",t:"A/C Sleeper (2+1)",dur:"15h40",f:8999,s:24,w:"MMT"},
 ];
-document.getElementById("others").insertAdjacentHTML("beforeend", OTHERS_EXTRA.map(b => `
+const extraRows = OTHERS_EXTRA.map((b, j) => ({
+  f: b.f,
+  tie: `${b.o}|${b.d}|${b.a}|${b.t}|e${String(j).padStart(3, "0")}`,
+  html: `
   <tr>
     <td class="time">${b.d}<small class="stop">LB Nagar</small></td>
     <td class="num">${b.a}<small class="stop">${b.drop}</small></td>
@@ -1182,7 +1189,10 @@ document.getElementById("others").insertAdjacentHTML("beforeend", OTHERS_EXTRA.m
     <td class="num">${b.s}</td>
     <td>${b.w}</td>
     <td></td>
-  </tr>`).join(""));
+  </tr>`
+}));
+const combinedRows = existingRows.concat(extraRows).sort((x, y) => x.f - y.f || (x.tie < y.tie ? -1 : x.tie > y.tie ? 1 : 0));
+document.getElementById("others").innerHTML = combinedRows.map(r => r.html).join("");
 
 </script>
 </body>

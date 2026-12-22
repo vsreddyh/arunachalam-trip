@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>redBus sleeper shortlist — Tiruvannamalai → Hyderabad, 27 Dec 2026</title>
+<title>redBus sleeper shortlist — Tiruvannamalai / Tirupati / Chittoor / Arakkonam → Hyderabad, 27 Dec 2026</title>
 <style>
   :root{
     --night:#12122b; --ink:#23233d; --plum:#2c2653; --gold:#e8b34b; --gold-deep:#c98a2b;
@@ -99,10 +99,10 @@
 
   <header class="top">
     <div class="eyebrow">Multi-site · read-only check</div>
-    <h1>Return leg: Arunachalam / Katpadi / Chennai → Hyderabad · Sun 27 Dec 2026</h1>
+    <h1>Return leg: Arunachalam / Katpadi / Chennai / Tirupati / Chittoor / Arakkonam → Hyderabad · Sun 27 Dec 2026</h1>
     <div class="sub">Return-leg sleeper buses from <b>Arunachalam / Tiruvannamalai, Katpadi and Chennai</b> departing 15:20–22:40, sorted by cost, lowest first. Goal: reach Hyderabad by ~07:00 on Mon 28 Dec. Avalurpet-bypass pickups are ignored. Fare = cheapest site average across sites: average of the <b>6 cheapest remaining sleeper berths</b> (berth-only; last row in seat list and half-sold doubles removed), <b>excl-tax</b>. Updated 21 Dec 2026 (multi-site return pass; avg6 from this capture, earlier captures avg-of-8).</div>
     <div class="chips">
-      <span class="chip"><b>75</b> return buses (3 origins)</span>
+      <span class="chip"><b>180</b> return buses (6 origins)</span>
       <span class="chip">Window <b>15:20 – 22:40</b></span>
       <span class="chip">All <b>A/C sleeper</b></span>
       <a class="chip" href="trip-plan-24-28-dec-2026.html">Go to plan →</a>
@@ -113,7 +113,7 @@
   <section class="card">
     <div class="card-head">
       <h2>All operators</h2>
-      <span class="hint">75 buses · Arunachalam / Katpadi / Chennai · 15:20–22:40 · sorted by cost, lowest first · side values = change vs first capture (8 Dec; captures before 21 Dec used the avg-of-8 method)</span>
+      <span class="hint">180 buses · Arunachalam / Katpadi / Chennai / Tirupati / Chittoor / Arakkonam · sorted by cost, lowest first · side values = change vs first capture (8 Dec; captures before 21 Dec used the avg-of-8 method)</span>
     </div>
     <div class="scroll">
       <table>
@@ -887,9 +887,11 @@ document.addEventListener("click", e => {
   btn.textContent = open ? "Show price & seats" : "Hide chart";
 });
 
-/* ---------- others table ---------- */
-const others = BUSES.map((b, i) => ({b, i}));
-document.getElementById("others").innerHTML = others.map(({b, i}) => `
+/* ---------- others table: every origin in one list, rendered after a global fare sort ---------- */
+const OTHER_ROWS = [];
+BUSES.forEach((b, i) => {
+  if ((b.org || "Arunachalam") !== "Katpadi" || b.a > "07:00") return;
+  OTHER_ROWS.push({f: b.f, o: b.o, d: b.d, seq: OTHER_ROWS.length, html: `
   <tr>
     <td class="num">${b.org || "Arunachalam"}</td>
     <td class="time">${b.d}${b.dp ? `<small class="stop">${b.dp}</small>` : ""}</td>
@@ -902,8 +904,266 @@ document.getElementById("others").innerHTML = others.map(({b, i}) => `
     <td>${b.w || ""}${b.flag ? `<small class="stop">⚑ ${b.flag}</small>` : ""}</td>
     <td><button class="chartbtn" data-idx="${i}" aria-expanded="false" aria-controls="pan-${i}">Show price &amp; seats</button></td>
   </tr>
-  <tr class="detail" id="pan-${i}" hidden><td colspan="10"><div class="panel-slot"></div></td></tr>`).join("");
+  <tr class="detail" id="pan-${i}" hidden><td colspan="10"><div class="panel-slot"></div></td></tr>`});
+});
 
+/* ---------- Arunachalam early-arrival rows (fresh 27 Dec consensus, no per-row chart) ---------- */
+const ARUNACHALAM_EARLY = [
+  {d:"18:45",a:"07:00",o:"Sri Krishna Travels",t:"AC Sleeper (2+1)",dur:"12h15",f:3216.67,s:2,w:"Yatra",dp:"Arunachalam",ap:"Shamshabad",seN:"Shamshabad",seT:"07:00",nwLabel:"Miyapur",nwT:"08:50",org:"Arunachalam"},
+  {d:"17:20",a:"06:30",o:"Mythri Tours And Travels",t:"Bharat Benz AC Sleeper (2+1)",dur:"13h10",f:3422.54,s:19,w:"Cleartrip",dp:"Government Medical college",ap:"Gachibowli",seN:"Shamshabad O R R",seT:"06:15",nwLabel:"Miyapur",nwT:"07:45",org:"Arunachalam"},
+  {d:"17:20",a:"06:30",o:"LG Bus",t:"Bharat Benz AC Sleeper (2+1)",dur:"13h10",f:3604.29,s:18,w:"Cleartrip",dp:"Arunachalam",ap:"Gachibowli",seN:"Gachibowli",seT:"06:30",nwLabel:"Miyapur",nwT:"08:00",org:"Arunachalam"},
+  {d:"16:02",a:"06:30",o:"V Kaveri Travels",t:"Volvo 9600 Multi-Axle AC Sleeper (2+1)",dur:"14h28",f:3756.33,s:22,w:"AbhiBus",dp:"Tiruvannamalai",ap:"Hayath Nagar",seN:"Hayath Nagar",seT:"06:30",nwLabel:"Patancheruvu",nwT:"09:05",org:"Arunachalam"},
+  {d:"15:20",a:"05:45",o:"Jagan Travels",t:"AC Seater / Sleeper (2+1)",dur:"14h25",f:3790.48,s:25,w:"Cleartrip",dp:"Tiruvannamalai Toll Plaza · Arunachalam",ap:"Gachibowli",seN:"Shamshabad",seT:"05:30",nwLabel:"Miyapur",nwT:"07:00",org:"Arunachalam"},
+  {d:"18:45",a:"06:15",o:"SBM Transport",t:"Bharat Benz AC Sleeper (2+1)",dur:"11h30",f:3799.05,s:12,w:"Cleartrip",dp:"Tiruvannamalai",ap:"Shamshabad",seN:"Thimmapur",seT:"06:00",nwLabel:"Miyapur",nwT:"08:20",org:"Arunachalam"},
+  {d:"17:30",a:"06:30",o:"Rainbow Ryders",t:"Bharat Benz AC Seater /Sleeper (2+1)",dur:"13h00",f:3920.48,s:15,w:"Cleartrip",dp:"Inamkariyandal Toll Plaza",ap:"Gachibowli",seN:"Shamshabad O R R",seT:"05:55",nwLabel:"Jntu Metro Station(miyapur)(free Metro Rail Dropping)",nwT:"08:25",org:"Arunachalam"}
+];
+ARUNACHALAM_EARLY.forEach(b => OTHER_ROWS.push({f: b.f, o: b.o, d: b.d, seq: OTHER_ROWS.length, html: `
+  <tr>
+    <td class="num">${b.org}</td>
+    <td class="time">${b.d}${b.dp ? `<small class="stop">${b.dp}</small>` : ""}</td>
+    <td class="num">${b.a}${b.ap ? `<small class="stop">${b.ap}</small>` : ""}${b.seT ? `<small class="stop">SE ${b.seN} ${b.seT}</small>` : ""}${b.nwT ? `<small class="stop">NW ${b.nwLabel || "Miyapur"} ${b.nwT}</small>` : ""}</td>
+    <td class="opname">${b.o}</td>
+    <td class="type">${b.t}</td>
+    <td class="num">${b.dur}</td>
+    <td class="num">₹${b.f.toLocaleString("en-IN", {maximumFractionDigits: 2})}</td>
+    <td class="num">${b.s}</td>
+    <td>${b.w || ""}</td>
+    <td></td>
+  </tr>`}));
+
+/* ---------- Chennai early-arrival rows (fresh 27 Dec consensus, no per-row chart) ---------- */
+const CHENNAI_EARLY = [
+  {d:"17:00",a:"06:10",o:"FlixBus",t:"Tata Sleeper (1+2)",dur:"13h10",f:2107.67,s:22,w:"redBus, Cleartrip",dp:"Chennai - Kilambakkam Bus Terminal (S)",ap:"Hyderabad - Ramoji Film City (N)",seN:"Hyderabad - Ramoji Film City (N)",seT:"06:10",nwLabel:"Hyderabad - Gachibowli (S) (Van Pickup)",nwT:"09:05",org:"Chennai"},
+  {d:"18:00",a:"06:30",o:"Sri Krishna Travels",t:"Volvo 9600 Multi-Axle AC Sleeper (2+1)",dur:"12h30",f:2267,s:3,w:"Paytm",dp:"Koyambedu Omni Bus Stand (indian oil petrol bunk)",ap:"Erragadda",seN:"CHITYAL",seT:"05:00",nwLabel:"IDA Bollaram X Road",nwT:"07:30",org:"Chennai"},
+  {d:"17:30",a:"06:30",o:"Sri Krishna Travels",t:"Volvo 9600 SLX Multi-Axle AC Sleeper (2+1)",dur:"13h00",f:2450,s:11,w:"Travelyaari",dp:"Siruseri",ap:"Vanasthalipuram",seN:"CHITYAL",seT:"05:50",nwLabel:"Bowrampet Sri Krishna Travels",nwT:"08:40",org:"Chennai"},
+  {d:"19:00",a:"05:40",o:"TGSRTC",t:"Lahari AC Seater/Sleeper (2+1)",dur:"10h40",f:2520,s:11,w:"AbhiBus",dp:"Madhavaram Intercity Bus Terminus",ap:"HAYATHNAGAR BS",seN:"HAYATHNAGAR BS",seT:"05:40",nwLabel:"BHEL RC PURAM",nwT:"07:50",org:"Chennai"},
+  {d:"18:30",a:"05:35",o:"Lion Travels",t:"Bharat Benz AC Sleeper (2+1)",dur:"11h05",f:2619,s:18,w:"ixigo",dp:"Koyambedu Royal Plaza Hotel",ap:"Lb Nagar",seN:"Chityala",seT:"04:35",nwLabel:"Miyapur",nwT:"07:05",org:"Chennai"},
+  {d:"19:15",a:"06:50",o:"IntrCity SmartBus",t:"A/C Seater / Sleeper (2+2)",dur:"11h35",f:2668.17,s:12,w:"Travelyaari",dp:"Koyambedu - Infront of Indian Oil Petrol Bunk, Omni Bus Terminus Entrance",ap:"Ramoji Rao Film City - Opp RFC Gate",seN:"Nalgonda - Buddha Garden Junction",seT:"05:40",nwLabel:"Gachibowli - Infront of KGN Xerox (Van Dropping)",nwT:"09:15",org:"Chennai"},
+  {d:"19:00",a:"07:00",o:"V Kaveri Travels",t:"Volvo 9600 SLX Multi-Axle AC Sleeper (2+1)",dur:"12h00",f:2698.33,s:18,w:"Travelyaari",dp:"Siruseri",ap:"RAMOJI FILM CITY",seN:"Chityal",seT:"06:05",nwLabel:"Patancheru",nwT:"09:20",org:"Chennai"},
+  {d:"17:30",a:"05:55",o:"IntrCity SmartBus",t:"A/C Seater / Sleeper (2+1) with Washroom",dur:"12h25",f:2790,s:12,w:"Travelyaari",dp:"Velachery - IntrCity Lounge - IntrCity Lounge, No.29, Taramani Link Road, Vasanth Apartments, Infront of HDFC Bank, Near Auro Pet Hospital",ap:"Ramoji Rao Film City - Infront of RFC Gate",seN:"Ramoji Rao Film City - Infront of RFC Gate",seT:"05:55",nwLabel:"Gachibowli - Infront of KGN Xerox",nwT:"08:05",org:"Chennai"},
+  {d:"16:15",a:"06:15",o:"zingbus Plus",t:"Ashok Leyland AC Sleeper 2X1(36)",dur:"14h00",f:2828,s:12,w:"redBus",dp:"Siruseri",ap:"Rainbow Children Hospital LB Nagar",seN:"Hayathnagar Bus Stand",seT:"05:55",nwLabel:"Miyapur",nwT:"08:05",org:"Chennai"},
+  {d:"17:45",a:"06:10",o:"IntrCity SmartBus",t:"A/C Seater / Sleeper (2+2)",dur:"12h25",f:2833.83,s:13,w:"IntrCity",dp:"Koyambedu - Infront of Indian Oil Petrol Bunk, Omni Bus Terminus Entrance",ap:"Ramoji Rao Film City - Opp RFC Gate",seN:"Chityala - Near Shiva Sai TVS, Beside Ramesh Shopping Mall",seT:"05:10",nwLabel:"Gachibowli - Infront of KGN Xerox (Van Dropping)",nwT:"08:25",org:"Chennai"},
+  {d:"18:15",a:"06:00",o:"AVK Travels",t:"Bharat Benz A/C Seater / Sleeper (2+1)",dur:"11h45",f:2872,s:4,w:"AbhiBus, Travelyaari",dp:"Koyambedu",ap:"Miyapur",seN:"Nalgonda",seT:"02:10",nwLabel:"Miyapur",nwT:"06:00",org:"Chennai"},
+  {d:"20:00",a:"06:30",o:"V Kaveri Travels",t:"Volvo 9600 Multi-Axle AC Sleeper (2+1)",dur:"10h30",f:2873.33,s:12,w:"Travelyaari",dp:"Koyembedu",ap:"RAMOJI FILM CITY",seN:"Chityal",seT:"05:30",nwLabel:"Patancheru",nwT:"08:50",org:"Chennai"},
+  {d:"16:30",a:"06:50",o:"zingbus Plus",t:"Ashok Leyland AC Sleeper 2X1(36)",dur:"14h20",f:2933,s:8,w:"redBus",dp:"Siruseri",ap:"Hayathnagar Bus Stand",seN:"Hayathnagar Bus Stand",seT:"06:50",nwLabel:"Miyapur",nwT:"08:30",org:"Chennai"},
+  {d:"17:15",a:"06:50",o:"Vikram Travels",t:"Volvo 9600 Multi-Axle A/C Sleeper (2+1)",dur:"13h35",f:2959,s:16,w:"Travelyaari",dp:"SIRUSERI",ap:"Lb Nagar",seN:"Chityala",seT:"05:50",nwLabel:"Miyapur",nwT:"08:15",org:"Chennai"},
+  {d:"18:20",a:"06:20",o:"IntrCity SmartBus",t:"A/C Seater / Sleeper (2+1)",dur:"12h00",f:3017.5,s:10,w:"IntrCity",dp:"Koyambedu - Infront of Indian Oil Petrol Bunk, Omni Bus Terminus Entrance",ap:"Ramoji Rao Film City - Infront of RFC Gate",seN:"Chityala - Near Shiva Sai TVS, Beside Ramesh Shopping Mall",seT:"05:25",nwLabel:"Gachibowli - Infront of KGN Xerox",nwT:"08:20",org:"Chennai"},
+  {d:"19:15",a:"06:55",o:"BSR Tours And Travels",t:"Volvo 9600 Multi-Axle A/C Sleeper (2+1)",dur:"11h40",f:3080,s:14,w:"redBus, AbhiBus, MMT, EMT, Yatra, Travelyaari, ixigo, Paytm",dp:"Koyambedu",ap:"LB Nagar",seN:"Choutuppal",seT:"06:20",nwLabel:"Miyapur Main Road",nwT:"08:20",org:"Chennai"},
+  {d:"17:00",a:"05:25",o:"IntrCity SmartBus",t:"AC Sleeper with Washroom (2+1), BharatBenz",dur:"12h25",f:3088.67,s:8,w:"Travelyaari, IntrCity",dp:"Velachery - IntrCity Lounge - IntrCity Lounge, No.29, Taramani Link Road, Vasanth Apartments, Infront of HDFC Bank, Near Auro Pet Hospital",ap:"Ramoji Rao Film City - Infront of RFC Gate",seN:"Chityala - Near Shiva Sai TVS, Beside Ramesh Shopping Mall",seT:"04:15",nwLabel:"Gachibowli - Infront of KGN Xerox",nwT:"07:35",org:"Chennai"},
+  {d:"17:00",a:"06:20",o:"IntrCity SmartBus",t:"Bharat Benz A/C Sleeper (2+1) with Washroom",dur:"13h20",f:3143.33,s:11,w:"IntrCity",dp:"Siruseri - Infront of HDFC ATM, Opp A2B Adyar Ananda Bhavan",ap:"Ramoji Rao Film City - Infront of RFC Gate",seN:"Chityala - Near Shiva Sai TVS, Beside Ramesh Shopping Mall",seT:"05:30",nwLabel:"Gachibowli - Infront of KGN Xerox",nwT:"08:42",org:"Chennai"},
+  {d:"17:15",a:"07:00",o:"Pramukh Travels",t:"Volvo 9600 SLX Multi-Axle AC Sleeper (2+1)",dur:"13h45",f:3232,s:18,w:"Travelyaari, Paytm",dp:"SIRUSERI",ap:"Punjagutta",seN:"Chityala",seT:"05:30",nwLabel:"Miyapur",nwT:"08:00",org:"Chennai"},
+  {d:"16:25",a:"06:40",o:"FlixBus",t:"Ashok Leyland Sleeper (1+2)",dur:"14h15",f:3340.67,s:17,w:"AbhiBus, EMT, ixigo",dp:"Chennai - Siruseri SIPCOT (N)",ap:"Hyderabad - Ramoji Film City (N)",seN:"Hyderabad - Ramoji Film City (N)",seT:"06:40",nwLabel:"Hyderabad - BHEL (N) (Van Pickup)",nwT:"09:15",org:"Chennai"},
+  {d:"17:00",a:"06:55",o:"FlixBus",t:"Tata Sleeper/Seater (1+2) hybrid",dur:"13h55",f:3825.33,s:8,w:"ixigo",dp:"Chennai - Siruseri SIPCOT (N)",ap:"Hyderabad - Ramoji Film City (N)",seN:"Hyderabad - Ramoji Film City (N)",seT:"06:55",nwLabel:"Hyderabad - BHEL (N) (Van Pickup)",nwT:"09:30",org:"Chennai"},
+  {d:"17:15",a:"06:30",o:"zingbus Maxx",t:"Volvo 9600 SLX Multi-Axle AC Sleeper (2+1)",dur:"13h15",f:3949,s:16,w:"redBus, EMT",dp:"Siruseri",ap:"Hayathnagar Bus Stand",seN:"Hayathnagar Bus Stand",seT:"06:30",nwLabel:"Gachibowli Infront of KGN Xerox (Drop by Cab)",nwT:"08:40",org:"Chennai"},
+  {d:"18:30",a:"07:00",o:"Mayuri Travels",t:"Volvo 9600 Multi-Axle A/C Sleeper (2+1)",dur:"12h30",f:4999,s:20,w:"redBus, AbhiBus, MMT, EMT, Yatra, Travelyaari, ixigo",dp:"Siruseri",ap:"Ramoji Film City",seN:"Choutuppal",seT:"06:45",nwLabel:"Miyapur metro station",nwT:"08:50",org:"Chennai"}
+];
+CHENNAI_EARLY.forEach(b => OTHER_ROWS.push({f: b.f, o: b.o, d: b.d, seq: OTHER_ROWS.length, html: `
+  <tr>
+    <td class="num">${b.org}</td>
+    <td class="time">${b.d}${b.dp ? `<small class="stop">${b.dp}</small>` : ""}</td>
+    <td class="num">${b.a}${b.ap ? `<small class="stop">${b.ap}</small>` : ""}${b.seT ? `<small class="stop">SE ${b.seN} ${b.seT}</small>` : ""}${b.nwT ? `<small class="stop">NW ${b.nwLabel || "Miyapur"} ${b.nwT}</small>` : ""}</td>
+    <td class="opname">${b.o}</td>
+    <td class="type">${b.t}</td>
+    <td class="num">${b.dur}</td>
+    <td class="num">₹${b.f.toLocaleString("en-IN", {maximumFractionDigits: 2})}</td>
+    <td class="num">${b.s}</td>
+    <td>${b.w || ""}</td>
+    <td></td>
+  </tr>`}));
+
+/* ---------- Tirupati early-arrival rows (collected into the combined fare-sorted table) ---------- */
+const TIRUPATI_EARLY = [
+  {d:"19:30",a:"06:00",o:"IntrCity SmartBus",t:"2+1(46)AC, Seater, Sleeper with Washroom, Luxury",dur:"10h30",f:1323.33,s:9,w:"Paytm",dp:"Tirupati - IntrCity Lounge - IntrCity Fresh n Up Lounge, Opp RTC Bus Stand Road, Near Garuda Cafe And Tiffin · Tirupati - IntrCity Lounge IntrCity Fresh n Up Lounge, Opp RTC Bus Stand Road, Near Garuda Cafe And Tiffin (Tirupati)",ap:"Aramghar - Infront of Metro Classic Garden",seN:"Jadcherla - Jadcherla Highway, Over Bridge",seT:"05:00",nwLabel:"Gachibowli - Infront of KGN Xerox",nwT:"08:10",org:"Tirupati"},
+  {d:"20:40",a:"07:00",o:"FlixBus",t:"Bharat Benz AC Semi Sleeper/Sleeper (2 + 1)",dur:"10h20",f:1334.33,s:8,w:"ixigo",dp:"20:50 Tirupati - Bonthalamma Temple (N)",ap:"Hyderabad - Gachibowli (N)",seN:"Jadcherla - Bypass (N)",seT:"05:50",nwLabel:"Hyderabad - Kukatpally (S)",nwT:"07:50",org:"Tirupati"},
+  {d:"19:00",a:"05:45",o:"FlixBus",t:"Bharat Benz AC Semi Sleeper/Sleeper (2 + 1)",dur:"10h45",f:1350,s:8,w:"ixigo",dp:"Tirupati - Bonthalamma Temple (N)",ap:"Hyderabad - Gachibowli (N)",seN:"Jadcherla - Bypass (N)",seT:"04:20",nwLabel:"Hyderabad - Kukatpally (S)",nwT:"06:35",org:"Tirupati"},
+  {d:"18:30",a:"05:30",o:"Jagan Travels",t:"A/C Seater / Sleeper (2+1)",dur:"11h00",f:1419.17,s:14,w:"AbhiBus",dp:"RTC Bus Stand · RTC Bus Stand Jagantravels Cargo Office.Shop No 1 Kothapalli Road.Indian Flag Down Near Ramathulasi Kalyanamandapam Ph. JAGANTRAVELS CARGO OFFICE.SHOP NO 1 KOTHAPALLI ROAD.INDIAN FLAG DOWN NEAR RAMATHULASI KALYANAMANDAPAM PH. ,JAGANTRAVELS CARGO OFFICE.SHOP NO 1 KOTHAPALLI ROAD.INDIAN FLAG DOWN NEAR RAMATHULASI KALYANAMANDAPAM PH.",ap:"Lakdikapool",seN:"Jadcharla",seT:"04:30",nwLabel:"Lakdikapool",nwT:"07:00",org:"Tirupati"},
+  {d:"18:30",a:"05:20",o:"IntrCity SmartBus",t:"2+1(46)AC, Seater, Sleeper with Washroom, Luxury",dur:"10h50",f:1459,s:11,w:"Paytm",dp:"Tirupati - IntrCity Lounge - IntrCity Fresh n Up Lounge, Opp RTC Bus Stand Road, Near Garuda Cafe And Tiffin · Tirupati - IntrCity Lounge IntrCity Fresh n Up Lounge, Opp RTC Bus Stand Road, Near Garuda Cafe And Tiffin (Tirupati)",ap:"Ramoji Rao Film City - Infront of RFC Gate",seN:"Ramoji Rao Film City - Infront of RFC Gate",seT:"05:20",nwLabel:"Chandanagar - Infront of Ram Raj Cottons, Opp Dry Fruit House",nwT:"08:00",org:"Tirupati"},
+  {d:"19:00",a:"06:00",o:"IntrCity SmartBus",t:"2+1(48)AC, Seater, Sleeper with Washroom,",dur:"11h00",f:1469,s:7,w:"Paytm",dp:"Tirupati - IntrCity Lounge - IntrCity Fresh n Up Lounge, Opp RTC Bus Stand Road, Near Garuda Cafe And Tiffin · Tirupati - IntrCity Lounge IntrCity Fresh n Up Lounge, Opp RTC Bus Stand Road, Near Garuda Cafe And Tiffin (Tirupati)",ap:"Ramoji Rao Film City - Infront of RFC Gate",seN:"Ramoji Rao Film City - Infront of RFC Gate",seT:"06:00",nwLabel:"Gachibowli - Infront of KGN Xerox",nwT:"08:10",org:"Tirupati"},
+  {d:"18:00",a:"05:00",o:"IntrCity SmartBus",t:"2+1(46)AC, BharatBenz Seater,Sleeper with Washroom, BharatBenz Full Air Suspension",dur:"11h00",f:1495.67,s:10,w:"Paytm",dp:"Tirupati - IntrCity Lounge - IntrCity Fresh n Up Lounge, Opp RTC Bus Stand Road, Near Garuda Cafe And Tiffin · Tirupati - IntrCity Lounge IntrCity Fresh n Up Lounge, Opp RTC Bus Stand Road, Near Garuda Cafe And Tiffin (Tirupati)",ap:"Ramoji Rao Film City - Infront of RFC Gate",seN:"Ramoji Rao Film City - Infront of RFC Gate",seT:"05:00",nwLabel:"Gachibowli - Infront of KGN Xerox",nwT:"07:10",org:"Tirupati"},
+  {d:"19:30",a:"06:30",o:"Reddy Travels",t:"Non A/C Seater / Sleeper (2+1)",dur:"11h00",f:1562.5,s:4,w:"ixigo",dp:"RTC Bus Stand",ap:"Jntu",seN:"Shamshabad",seT:"05:15",nwLabel:"Miyapur",nwT:"06:35",org:"Tirupati"},
+  {d:"19:45",a:"06:45",o:"CMR Express",t:"Non A/C Seater / Sleeper (2+1)",dur:"11h00",f:1565,s:3,w:"Paytm",dp:"RTC Bus Stand · APSRTC BusStand",ap:"Lakdikapul Metro Station",seN:"Jadcharla",seT:"04:40",nwLabel:"Necklace Road",nwT:"06:55",org:"Tirupati"},
+  {d:"20:00",a:"06:00",o:"Morning Star Travels",t:"AC Sleeper (2 + 1)",dur:"10h00",f:1619,s:21,w:"EMT",dp:"Srinivasam · 20:05 Srinivasam",ap:"AramGhar",seN:"Shamshabad",seT:"05:45",nwLabel:"R C PURAM",nwT:"08:20",org:"Tirupati"},
+  {d:"18:00",a:"05:30",o:"Kaveri Tours and Travels",t:"A/C Seater / Sleeper (2+1)",dur:"11h30",f:1690,s:12,w:"redBus, MMT, EMT, Travelyaari, goibibo, Paytm",dp:"Rtc bus stand · 18:00 Rtc bus stand",ap:"Nampally",seN:"Choutuppal",seT:"04:40",nwLabel:"Bachupalli",nwT:"07:00",org:"Tirupati"},
+  {d:"20:30",a:"06:00",o:"Sri Krishna Travels",t:"AC Sleeper (2 + 1)",dur:"9h30",f:1740,s:7,w:"EMT",dp:"Opp. RTC Bus Stand Near Ambdekar Staue (No Dinner Break) NEAR AMBDEKAR STAUE (NO DINNER BREAK) · Opp. RTC Bus Stand",ap:"Shamshabad",seN:"Shamshabad",seT:"06:00",nwLabel:"BHEL",nwT:"07:46",org:"Tirupati"},
+  {d:"22:00",a:"07:00",o:"Sri Krishna Travels",t:"VOLVO AC Multiaxle Sleeper (2 + 1)",dur:"9h00",f:1740,s:11,w:"AbhiBus, EMT",dp:"Opp. RTC Bus Stand · RTC Bus Stand",ap:"Shamshabad",seN:"Shamshabad",seT:"07:00",nwLabel:"Bowrampet Sri Krishna Travels",nwT:"09:00",org:"Tirupati"},
+  {d:"20:00",a:"06:00",o:"Sri Tulasi Travels",t:"AC Sleeper (2 + 1)",dur:"10h00",f:1749,s:14,w:"redBus, MMT, Travelyaari, ixigo, goibibo, Paytm",dp:"RTC Bus Stand",ap:"L B Nagar",seN:"Choutuppal",seT:"05:20",nwLabel:"Miyapur",nwT:"07:30",org:"Tirupati"},
+  {d:"19:45",a:"06:20",o:"Reddy Travels",t:"A/C Seater / Sleeper (2+1)",dur:"10h35",f:1750,s:2,w:"EMT",dp:"RTC Bus Stand",ap:"Miyapur",seN:"Shamshabad",seT:"05:45",nwLabel:"Miyapur",nwT:"06:55",org:"Tirupati"},
+  {d:"22:00",a:"07:00",o:"SriKrishnaTravels",t:"Volvo Multi-Axle A/C Sleeper (2+1)",dur:"9h00",f:1756.67,s:19,w:"goibibo",dp:"Opp. RTC Bus Stand · 22:00 Opp. RTC Bus Stand",ap:"Shamshabad",seN:"Shamshabad",seT:"07:00",nwLabel:"Bowrampet Sri Krishna Travels",nwT:"09:00",org:"Tirupati"},
+  {d:"19:10",a:"05:50",o:"FlixBus",t:"VE A/C Sleeper (2+1)",dur:"10h40",f:1784,s:21,w:"EMT",dp:"19:20 Tirupati - Bonthalamma Temple (N)",ap:"Hyderabad - Gachibowli (N)",seN:"Jadcherla - Bypass (N)",seT:"04:00",nwLabel:"Hyderabad - Kukatpally (S)",nwT:"06:50",org:"Tirupati"},
+  {d:"18:45",a:"05:00",o:"Jagan Travels",t:"VOLVO 9600 AC Multiaxle Sleeper (2 + 1)",dur:"10h15",f:1800,s:7,w:"redBus, AbhiBus, MMT, EMT, Travelyaari, ixigo, goibibo, Paytm",dp:"RTC Bus Stand · 18:45 RTC Bus Stand",ap:"Shamshabad",seN:"Shamshabad",seT:"05:00",nwLabel:"Bachupally Volvo Camp",nwT:"06:30",org:"Tirupati"},
+  {d:"18:30",a:"06:30",o:"Mozo Tours and Travels",t:"AC Sleeper (2 + 1)",dur:"12h00",f:1812,s:22,w:"EMT",dp:"Rtc bus stand opp · RTC Bus Stand",ap:"LB Nagar",seN:"Narketpally",seT:"05:00",nwLabel:"Rc puram",nwT:"08:25",org:"Tirupati"},
+  {d:"18:30",a:"05:15",o:"Sree Venkata Krishna Travels",t:"AC Sleeper (2 + 1)",dur:"10h45",f:1850,s:17,w:"AbhiBus",dp:"RTC Bus Stand · RTC BUSTAND",ap:"Miyapur Alwyn X Roads",seN:"Shamshabad",seT:"04:45",nwLabel:"Vanastalipuram",nwT:"07:00",org:"Tirupati"},
+  {d:"20:00",a:"06:05",o:"Sree Venkata Krishna Travels",t:"AC Sleeper (2 + 1)",dur:"10h05",f:1858.33,s:24,w:"AbhiBus",dp:"RTC Bus Stand · RTC BUSTAND",ap:"Kondapur",seN:"Shamshabad",seT:"05:30",nwLabel:"Lakdikapool",nwT:"07:20",org:"Tirupati"},
+  {d:"19:10",a:"05:50",o:"FlixBus",t:"VE A/C Sleeper (2+1)",dur:"10h40",f:1865.71,s:24,w:"redBus, FlixBus",dp:"RTC Bus Stand",ap:"Hyderabad - Gachibowli (N)",seN:"Hyderabad - Shamshabad (N)",seT:"05:10",nwLabel:"Hyderabad - Kukatpally (S)",nwT:"06:50",org:"Tirupati"},
+  {d:"19:45",a:"06:00",o:"Medhansh Travels",t:"A/C Seater / Sleeper (2+1)",dur:"10h15",f:1866,s:10,w:"ixigo",dp:"RTC Bus Stand · 19:45 RTC Bus Stand",ap:"Gachibowli",seN:"Jadcharla",seT:"05:00",nwLabel:"GANDIMAISAMA",nwT:"07:30",org:"Tirupati"},
+  {d:"18:30",a:"05:15",o:"SREEVENKATAKRISHNATRAVELS",t:"A/C Sleeper (2+1)",dur:"10h45",f:1866.67,s:19,w:"goibibo",dp:"RTC BUSTAND · 18:30 RTC BUSTAND",ap:"Miyapur Alwyn X Roads",seN:"Shamshabad",seT:"04:45",nwLabel:"Vanastalipuram",nwT:"07:00",org:"Tirupati"},
+  {d:"19:45",a:"07:00",o:"Mayuri Travels",t:"A/C Seater / Sleeper (2+1)",dur:"11h15",f:1882.33,s:12,w:"AbhiBus",dp:"RTC Bus Stand · Srinivasam",ap:"Kukatpally",seN:"Choutuppal",seT:"05:10",nwLabel:"Miyapur",nwT:"07:20",org:"Tirupati"},
+  {d:"18:30",a:"06:30",o:"Sree Venkata Krishna Travels",t:"A/C Sleeper (2+1)",dur:"12h00",f:1893.33,s:24,w:"goibibo",dp:"18:35 Rtc bus stand opp",ap:"LB Nagar",seN:"Narketpally",seT:"05:00",nwLabel:"Rc puram",nwT:"08:25",org:"Tirupati"},
+  {d:"20:15",a:"05:45",o:"Sri Skanda Travels",t:"AC Sleeper (2 + 1)",dur:"9h30",f:1899,s:22,w:"AbhiBus, MMT, EMT, Travelyaari, ixigo, goibibo",dp:"RTC Bus Stand",ap:"Shamshabad",seN:"Shadnagar",seT:"05:15",nwLabel:"vanasthalipuram",nwT:"07:25",org:"Tirupati"},
+  {d:"20:15",a:"05:45",o:"Sri Skanda Travels",t:"A/C Sleeper (2+1)",dur:"9h30",f:1899,s:26,w:"redBus",dp:"RTC Bus Stand",ap:"Shamshabad",seN:"Shamshabad",seT:"05:45",nwLabel:"Vanasthalipuram",nwT:"07:25",org:"Tirupati"},
+  {d:"20:20",a:"07:00",o:"Hash Bus",t:"Bharat Benz AC Sleeper (2 + 1)",dur:"10h40",f:1899,s:16,w:"EMT",dp:"RTC Bus Stand · RTC Busstand",ap:"Panjagutta",seN:"chityala",seT:"05:30",nwLabel:"Beeramduda",nwT:"08:30",org:"Tirupati"},
+  {d:"19:30",a:"06:05",o:"CGR Travels",t:"VE AC Sleeper (1 + 1 + 1)",dur:"10h35",f:1900,s:6,w:"redBus, AbhiBus, MMT, EMT, Travelyaari, Paytm",dp:"Rtc Bus Stand",ap:"GACHIBOWLI",seN:"Shamshabad",seT:"05:30",nwLabel:"Kachiguda",nwT:"07:20",org:"Tirupati"},
+  {d:"19:30",a:"05:30",o:"Veera Sri Kaleswari Travels",t:"A/C Sleeper (2+1)",dur:"10h00",f:1900,s:22,w:"goibibo",dp:"Rtc Bus Stand · 19:30 Rtc Bus Stand",ap:"Shamshabad",seN:"Shamshabad",seT:"05:30",nwLabel:"Ameerpet",nwT:"07:10",org:"Tirupati"},
+  {d:"20:00",a:"06:00",o:"Veera Sri Kaleswari Travels",t:"AC Sleeper (2 + 1)",dur:"10h00",f:1900,s:19,w:"redBus, AbhiBus, MMT, Travelyaari, goibibo, Paytm",dp:"RTC BUS STAND · 20:00 RTC BUS STAND",ap:"Kachiguda",seN:"Shamshabad",seT:"05:00",nwLabel:"Kachiguda",nwT:"05:55",org:"Tirupati"},
+  {d:"18:45",a:"05:45",o:"Go Tour Travels And Holidays",t:"2+1 A/C Sleeper",dur:"11h00",f:1932,s:16,w:"EMT",dp:"Tirupati Bus Stand",ap:"L B Nagar",seN:"Miyapur (Bommarillu)",seT:"07:25",nwLabel:"Pedda Amberpet",nwT:"05:33",org:"Tirupati"},
+  {d:"18:45",a:"05:45",o:"Go Tour Travels and Holidays",t:"A/C Sleeper (2+1)",dur:"11h00",f:1965.67,s:22,w:"Travelyaari",dp:"RTC Bus Stand · Srinivasam",ap:"L B Nagar",seN:"Choutuppal",seT:"05:00",nwLabel:"Bachupally - Go Tour Parking",nwT:"07:35",org:"Tirupati"},
+  {d:"18:45",a:"06:20",o:"Sravani Travels",t:"A/C Seater / Sleeper (2+1)",dur:"11h35",f:1980,s:9,w:"redBus, AbhiBus, MMT, EMT, Travelyaari, goibibo, Paytm",dp:"RTC Bus Stand",ap:"LB Nagar",seN:"Ramoji Film City",seT:"06:00",nwLabel:"Bachupally X Road",nwT:"08:30",org:"Tirupati"},
+  {d:"21:30",a:"06:00",o:"Sri Skanda Travels",t:"SCANIA AC Multiaxle Sleeper (2 + 1)",dur:"8h30",f:1998.99,s:21,w:"redBus, AbhiBus, MMT, EMT, Travelyaari, ixigo, goibibo",dp:"RTC Bus Stand",ap:"Miyapur",seN:"Jedcherla",seT:"04:30",nwLabel:"Miyapur",nwT:"07:20",org:"Tirupati"},
+  {d:"19:00",a:"06:15",o:"YoloBus",t:"Bharat Benz AC Sleeper (2 + 1)",dur:"11h15",f:1999,s:23,w:"redBus, AbhiBus, MMT, EMT, Travelyaari, ixigo, goibibo, Paytm",dp:"RTC Bus Stand",ap:"LB Nagar",seN:"Shamshabad",seT:"04:15",nwLabel:"LB Nagar",nwT:"06:15",org:"Tirupati"},
+  {d:"19:30",a:"06:00",o:"Sri Krishna Travels",t:"A/C Seater / Sleeper (2+1)",dur:"10h30",f:2000,s:8,w:"redBus, AbhiBus, MMT, EMT, Travelyaari, ixigo, goibibo, Paytm",dp:"Opp. RTC Bus Stand · Opp. RTC Bus Stand Ambedkar Statue nodinner Halt ambedkar statue",ap:"Malakpet",seN:"CHITYAL",seT:"04:40",nwLabel:"Miyapur",nwT:"07:00",org:"Tirupati"},
+  {d:"20:30",a:"07:00",o:"VRL Travels",t:"A/C Sleeper",dur:"10h30",f:2000,s:21,w:"AbhiBus, MMT, EMT, Travelyaari, ixigo, goibibo, Paytm",dp:"Tirupati - Bmr Parking Near Hotel Garuda",ap:"Lakdikapul Down Town Mall Beside Srikara Hospital",seN:"Shadnagar Toll",seT:"05:55",nwLabel:"Patancheru Near Ambedkar Statue",nwT:"08:55",org:"Tirupati"},
+  {d:"20:30",a:"07:00",o:"VRL Travels",t:"A/C Sleeper",dur:"10h30",f:2000,s:25,w:"redBus",dp:"RTC Bus Stand",ap:"Lakdikapul",seN:"Shamshabad",seT:"06:25",nwLabel:"Patancheru",nwT:"08:55",org:"Tirupati"},
+  {d:"20:30",a:"06:55",o:"IntrCity SmartBus",t:"2+1(34)AC, Sleeper with Washroom, Ashok Leyland Air Suspension",dur:"10h25",f:2026.67,s:15,w:"AbhiBus",dp:"Tirupati - IntrCity Lounge - IntrCity Fresh n Up Lounge, Opp RTC Bus Stand Road, Near Garuda Cafe And Tiffin · Tirupati - IntrCity Lounge IntrCity Fresh n Up Lounge, Opp RTC Bus Stand Road, Near Garuda Cafe And Tiffin (Tirupati)",ap:"Gachibowli - Infront of Gachibowli Central Mall, Towards Miyapur Road",seN:"Jadcherla - Jadcherla Highway, Over Bridge",seT:"05:30",nwLabel:"Mehdipatnam - Medhipatnam Bus Stop, Pillar No. 13",nwT:"08:00",org:"Tirupati"},
+  {d:"21:00",a:"06:50",o:"IntrCity SmartBus",t:"2+1(34)AC, Sleeper with Washroom, Ashok Leyland Air Suspension",dur:"9h50",f:2044.17,s:19,w:"AbhiBus",dp:"Tirupati - IntrCity Lounge - IntrCity Fresh n Up Lounge, Opp RTC Bus Stand Road, Near Garuda Cafe And Tiffin · Tirupati - IntrCity Lounge IntrCity Fresh n Up Lounge, Opp RTC Bus Stand Road, Near Garuda Cafe And Tiffin (Tirupati)",ap:"Gachibowli - Infront of Gachibowli Central Mall, Towards Miyapur Road",seN:"Jadcherla - Jadcherla Highway, Over Bridge",seT:"05:25",nwLabel:"Mehdipatnam - Medhipatnam Bus Stop, Pillar No. 13",nwT:"08:05",org:"Tirupati"},
+  {d:"19:30",a:"06:45",o:"YoloBus",t:"Bharat Benz A/C Seater /Sleeper (2+1)",dur:"11h15",f:2049,s:11,w:"AbhiBus",dp:"RTC Bus Stand",ap:"LB Nagar",seN:"Shamshabad",seT:"04:45",nwLabel:"LB Nagar",nwT:"06:45",org:"Tirupati"},
+  {d:"18:45",a:"05:45",o:"Go Tours and Travels",t:"AC Sleeper 2+1",dur:"11h00",f:2059,s:24,w:"Paytm",dp:"Tirupati Bus Stand",ap:"L B Nagar",seN:"Choutuppal",seT:"05:00",nwLabel:"Bachupally - Go Tour Parking",nwT:"07:35",org:"Tirupati"},
+  {d:"21:00",a:"06:50",o:"IntrCity SmartBus",t:"AC Sleeper (2+1)",dur:"9h50",f:2080.17,s:28,w:"redBus",dp:"RTC Bus Stand",ap:"Others",seN:"Shamshabad",seT:"06:20",nwLabel:"Mehdipatnam",nwT:"08:05",org:"Tirupati"},
+  {d:"20:00",a:"06:30",o:"IntrCity SmartBus",t:"2+1(34)AC, Sleeper with Washroom, Luxury",dur:"10h30",f:2089.83,s:14,w:"AbhiBus",dp:"Tirupati - IntrCity Lounge - IntrCity Fresh n Up Lounge, Opp RTC Bus Stand Road, Near Garuda Cafe And Tiffin · Tirupati - IntrCity Lounge IntrCity Fresh n Up Lounge, Opp RTC Bus Stand Road, Near Garuda Cafe And Tiffin (Tirupati)",ap:"Aramghar - Infront of Metro Classic Garden",seN:"Jadcherla - Jadcherla Highway, Over Bridge",seT:"05:30",nwLabel:"Gachibowli - Infront of KGN Xerox",nwT:"08:30",org:"Tirupati"},
+  {d:"19:30",a:"05:00",o:"VEERASRIKALESWARITRAVELS",t:"A/C Sleeper (2+1)",dur:"9h30",f:2100,s:22,w:"goibibo",dp:"19:20 RTC BUS STAND",ap:"Shamshabad Orr Entrance",seN:"Shamshabad Orr Entrance",seT:"05:00",nwLabel:"Bachupally",nwT:"06:55",org:"Tirupati"},
+  {d:"19:30",a:"05:00",o:"Veera Sri Kaleswari Travels",t:"AC Sleeper (2 + 1)",dur:"9h30",f:2100,s:20,w:"AbhiBus, MMT, Travelyaari, Paytm",dp:"RTC BUS STAND",ap:"Shamshabad Orr Entrance",seN:"Shamshabad Orr Entrance",seT:"05:00",nwLabel:"Bachupally",nwT:"06:55",org:"Tirupati"},
+  {d:"18:40",a:"05:15",o:"FlixBus",t:"Bharat Benz A/C Seater /Sleeper (2+1)",dur:"10h35",f:2115.44,s:4,w:"MMT",dp:"RTC Bus Stand",ap:"Hyderabad - Gachibowli (N)",seN:"Hyderabad - Shamshabad (N)",seT:"04:45",nwLabel:"Hyderabad - Kukatpally (S)",nwT:"06:15",org:"Tirupati"},
+  {d:"21:30",a:"07:00",o:"Jagan Travels",t:"VOLVO 9600 AC Multiaxle Sleeper (2 + 1)",dur:"9h30",f:2119,s:20,w:"EMT",dp:"RTC Bus Stand Jagantravels Cargo Office.Shop No 1 Kothapalli Road.Indian Flag Down Near Ramathulasi Kalyanamandapam Ph. Jagantravels Cargo Office.Shop No 1 Kothapalli Road.Indian Flag Down Near Ramathulasi Kalyanamandapam Ph. , Jagantravels Cargo Office.Shop No 1 Kothapalli Road.Indian Flag Down Near Ramathulasi Kalyanamandapam Ph. · RTC Bus Stand",ap:"gachibowli",seN:"Shamshabad",seT:"06:50",nwLabel:"Bachupally Volvo Camp",nwT:"08:35",org:"Tirupati"},
+  {d:"20:45",a:"06:15",o:"Sri Sai Anjana Tours and Travels",t:"AC Seater/Sleeper (2 + 1)",dur:"9h30",f:2132,s:14,w:"EMT",dp:"RTC BUSTAND · Srinivasam",ap:"Kotturu",seN:"Jadcherla",seT:"05:05",nwLabel:"Lakdikapool",nwT:"08:05",org:"Tirupati"},
+  {d:"21:50",a:"07:00",o:"Vikram Travels",t:"VOLVO 9600 SLX AC Multiaxle Sleeper (2 + 1)",dur:"9h10",f:2150.67,s:8,w:"AbhiBus",dp:"RTC Bus Stand · 21:50 RTC Bus Stand",ap:"Gachibowli",seN:"Shamshabad Toll Gate",seT:"06:40",nwLabel:"Miyapur",nwT:"08:10",org:"Tirupati"},
+  {d:"20:30",a:"06:55",o:"IntrCity SmartBus",t:"AC Sleeper (2+1)",dur:"10h25",f:2151.17,s:25,w:"redBus",dp:"RTC Bus Stand",ap:"Others",seN:"Shamshabad",seT:"06:25",nwLabel:"Mehdipatnam",nwT:"08:00",org:"Tirupati"},
+  {d:"18:30",a:"06:35",o:"Bling Bus",t:"AC Sleeper (2 + 1)",dur:"12h05",f:2160,s:20,w:"MMT",dp:"Opp RTC Bus Stand · 18:30 Opp RTC Bus Stand",ap:"JNTU",seN:"Jedcherla",seT:"03:45",nwLabel:"Bachupally",nwT:"07:05",org:"Tirupati"},
+  {d:"20:30",a:"06:10",o:"BSR Tours And Travels",t:"VOLVO 9600 AC Multiaxle Sleeper (2 + 1)",dur:"9h40",f:2172,s:21,w:"EMT",dp:"RTC Bus Stand Near Rs Bothers And Sri Maruti Hospital, Piller No : 18, Towards Uday International Hotel, Near Rs Bothers And Sri Maruti Hospital, Piller No :-18, Towards Uday International Hotel, · RTC Bus Stand",ap:"shadnagar",seN:"Jadcherla",seT:"06:00",nwLabel:"Miyapur Main Road",nwT:"08:10",org:"Tirupati"},
+  {d:"20:20",a:"06:00",o:"Pramukh Travels",t:"Volvo 9600 Multi-Axle A/C Sleeper (2+1)",dur:"9h40",f:2199,s:14,w:"EMT",dp:"RTC Bus Stand",ap:"Dilsukhnagar",seN:"chityala",seT:"04:40",nwLabel:"Lingampally",nwT:"07:40",org:"Tirupati"},
+  {d:"21:10",a:"06:15",o:"Sri Sai Anjana Tours and Travels",t:"A/C Seater/Sleeper (2+1)",dur:"9h05",f:2199,s:20,w:"MMT, goibibo",dp:"RTC Bus Stand · RTC BUSTAND",ap:"Kotturu",seN:"Jadcherla",seT:"05:05",nwLabel:"Lakdikapool (Pickup Van/Bus)",nwT:"08:05",org:"Tirupati"},
+  {d:"21:10",a:"06:15",o:"Sri Sai Anjana Tours and Travels",t:"A/C Seater/Sleeper (2+1)",dur:"9h05",f:2199,s:22,w:"redBus",dp:"RTC Bus Stand · Srinivasam",ap:"Kotturu",seN:"Kotturu",seT:"06:15",nwLabel:"Lakdikapul",nwT:"08:05",org:"Tirupati"},
+  {d:"19:51",a:"05:55",o:"CMR Express",t:"A/C Seater / Sleeper (2+1)",dur:"10h04",f:2216.67,s:10,w:"Travelyaari",dp:"RTC Bus Stand · Apsrtc Busstand",ap:"Gachibowli Circle",seN:"Jadcharla",seT:"05:05",nwLabel:"Necklace Road",nwT:"07:05",org:"Tirupati"},
+  {d:"20:00",a:"06:30",o:"IntrCity SmartBus",t:"AC Sleeper (2+1)",dur:"10h30",f:2220.17,s:26,w:"redBus",dp:"RTC Bus Stand",ap:"Shivarampalli",seN:"Shamshabad",seT:"06:20",nwLabel:"Gachibowli",nwT:"08:30",org:"Tirupati"},
+  {d:"19:00",a:"05:45",o:"FlixBus",t:"Sleeper+Seater hybrid (1+2)",dur:"10h45",f:2229.84,s:8,w:"redBus",dp:"RTC Bus Stand",ap:"Gachibowli",seN:"Shamshabad",seT:"05:15",nwLabel:"Kukatpally",nwT:"06:35",org:"Tirupati"},
+  {d:"20:45",a:"06:30",o:"Madesh Travels",t:"VOLVO 9600 SLX AC Multiaxle Sleeper (2 + 1)",dur:"9h45",f:2232,s:11,w:"EMT",dp:"RTC Bus Stand · 20:30 RTC Bus Stand",ap:"Gachibowli",seN:"Jadcherla",seT:"05:00",nwLabel:"Miyapur",nwT:"07:30",org:"Tirupati"},
+  {d:"20:20",a:"06:40",o:"CMR Express",t:"AC Sleeper (2 + 1)",dur:"10h20",f:2233.33,s:20,w:"AbhiBus, Travelyaari",dp:"RTC Bus Stand · Apsrtc Busstand",ap:"Bharatnagar",seN:"Jadcharla",seT:"05:15",nwLabel:"Necklace Road",nwT:"07:10",org:"Tirupati"},
+  {d:"19:30",a:"06:15",o:"V Kaveri Travels",t:"VE AC Sleeper (2 + 1)",dur:"10h45",f:2240,s:20,w:"EMT",dp:"Tirupathi Opp Rtc Bus Stand Near New Dot Travels Ambedkar Statue · Rtc Bus Stand",ap:"LB Nagar",seN:"Chityal",seT:"05:15",nwLabel:"Patancheru",nwT:"07:55",org:"Tirupati"},
+  {d:"20:40",a:"07:00",o:"FlixBus",t:"Sleeper+Seater hybrid (1+2)",dur:"10h20",f:2245.71,s:8,w:"redBus",dp:"RTC Bus Stand",ap:"Gachibowli",seN:"Shamshabad",seT:"06:30",nwLabel:"Kukatpally",nwT:"07:50",org:"Tirupati"},
+  {d:"19:30",a:"06:00",o:"IntrCity SmartBus",t:"A/C Seater / Sleeper (2+2)",dur:"10h30",f:2285.33,s:16,w:"redBus",dp:"RTC Bus Stand",ap:"Shivarampalli",seN:"Shamshabad",seT:"05:50",nwLabel:"Gachibowli",nwT:"08:10",org:"Tirupati"},
+  {d:"20:00",a:"06:00",o:"zingbus plus",t:"Ashok Leyland AC Sleeper 2X1(36)",dur:"10h00",f:2294.25,s:6,w:"MMT",dp:"RTC Bus Stand · RTC Bus Stand, Tirupati (first pickup; SRP card shows Karakambadi",ap:"Shamshabad Near LIC Premium",seN:"Shamshabad Near LIC Premium",seT:"06:00",nwLabel:"Miyapur",nwT:"07:40",org:"Tirupati"},
+  {d:"19:00",a:"06:00",o:"ZIPP Bus",t:"A/C Seater / Sleeper (2+1)",dur:"11h00",f:2299,s:13,w:"ixigo",dp:"RTC Bus Stand · Srinivasam Complex",ap:"BHEL",seN:"GACHIBOULI",seT:"05:40",nwLabel:"Gandimaisamma",nwT:"06:50",org:"Tirupati"},
+  {d:"19:25",a:"05:55",o:"Vikram Travels",t:"AC Sleeper (2 + 1)",dur:"10h30",f:2299,s:13,w:"AbhiBus, EMT, Travelyaari",dp:"RTC Bus Stand · 19:25 RTC Bus Stand",ap:"Lb Nagar",seN:"Choutuppal",seT:"04:25",nwLabel:"Bhel",nwT:"07:05",org:"Tirupati"},
+  {d:"19:30",a:"05:45",o:"Jagan Travels",t:"Volvo 9600 Multi-Axle A/C Sleeper (2+1)",dur:"10h15",f:2303.1,s:26,w:"MMT",dp:"RTC Bus Stand · RTC Bus Stand Jagantravels Cargo Office.Shop No 1 Kothapalli Road.Indian Flag Down Near Ramathulasi Kalyanamandapam Ph. Jagantravels Cargo Office.Shop No 1 Kothapalli Road.Indian Flag Down Near Ramathulasi Kalyanamandapam Ph. , Jagantravels Cargo Office.Shop No 1 Kothapalli Road.Indian Flag Down Near Ramathulasi Kalyanamandapam Ph.",ap:"HAYATNAGAR",seN:"RAMOJI FILM CITY",seT:"05:30",nwLabel:"Miyapur",nwT:"07:30",org:"Tirupati"},
+  {d:"20:30",a:"06:20",o:"zingbus plus",t:"Ashok Leyland AC Sleeper 2X1(36)",dur:"9h50",f:2305.63,s:6,w:"MMT",dp:"RTC Bus Stand · RTC Bus Stand, Tirupati (first pickup; SRP card shows Karakambadi",ap:"Shamshabad Toll Plaza",seN:"Shamshabad Toll Plaza",seT:"06:20",nwLabel:"Miyapur",nwT:"07:10",org:"Tirupati"},
+  {d:"19:30",a:"06:00",o:"zingbus plus",t:"Ashok Leyland AC Sleeper (2 + 1)",dur:"10h30",f:2307.36,s:16,w:"Paytm",dp:"RTC Bus Stand",ap:"Shamshabad Near LIC Premium",seN:"Shamshabad Near LIC Premium",seT:"06:00",nwLabel:"Miyapur",nwT:"07:40",org:"Tirupati"},
+  {d:"18:15",a:"04:30",o:"zingbus plus",t:"Ashok Leyland AC Sleeper 2X1(36)",dur:"10h15",f:2307.67,s:6,w:"MMT",dp:"RTC Bus Stand · RTC Bus Stand, Tirupati (first pickup; SRP card shows Karakambadi",ap:"Shamshabad Toll Plaza",seN:"Shamshabad Toll Plaza",seT:"04:30",nwLabel:"Miyapur",nwT:"06:15",org:"Tirupati"},
+  {d:"19:00",a:"05:00",o:"zingbus plus",t:"Ashok Leyland AC Sleeper 2X1(36)",dur:"10h00",f:2307.67,s:6,w:"MMT",dp:"RTC Bus Stand · RTC Bus Stand, Tirupati (first pickup; SRP card shows Karakambadi",ap:"Shamshabad Toll Plaza",seN:"Shamshabad Toll Plaza",seT:"05:00",nwLabel:"Miyapur",nwT:"06:45",org:"Tirupati"},
+  {d:"17:45",a:"04:00",o:"zingbus plus",t:"Ashok Leyland AC Sleeper 2X1(36)",dur:"10h15",f:2323.56,s:6,w:"MMT",dp:"RTC Bus Stand · RTC Bus Stand, Tirupati (first pickup; SRP card shows Karakambadi",ap:"Shamshabad Toll Plaza",seN:"Shamshabad Toll Plaza",seT:"04:00",nwLabel:"Miyapur",nwT:"05:45",org:"Tirupati"},
+  {d:"20:00",a:"06:20",o:"zingbus plus",t:"Ashok Leyland AC Sleeper (2 + 1)",dur:"10h20",f:2330.24,s:18,w:"Paytm",dp:"RTC Bus Stand",ap:"Shamshabad Toll Plaza",seN:"Shamshabad Toll Plaza",seT:"06:20",nwLabel:"Miyapur",nwT:"07:10",org:"Tirupati"},
+  {d:"17:45",a:"04:30",o:"zingbus plus",t:"Ashok Leyland AC Sleeper (2 + 1)",dur:"10h45",f:2334.35,s:15,w:"Paytm",dp:"RTC Bus Stand",ap:"Shamshabad Toll Plaza",seN:"Shamshabad Toll Plaza",seT:"04:30",nwLabel:"Miyapur",nwT:"06:15",org:"Tirupati"},
+  {d:"18:30",a:"05:00",o:"zingbus plus",t:"Ashok Leyland AC Sleeper (2 + 1)",dur:"10h30",f:2334.35,s:14,w:"Paytm",dp:"RTC Bus Stand · Srinivasam",ap:"Shamshabad Toll Plaza",seN:"Shamshabad Toll Plaza",seT:"05:00",nwLabel:"Miyapur",nwT:"06:45",org:"Tirupati"},
+  {d:"20:45",a:"07:00",o:"Mythri Tours and Travels",t:"A/C Sleeper (2+1)",dur:"10h15",f:2357.33,s:24,w:"AbhiBus, Travelyaari",dp:"RTC Bus Stand · Rtc Busstand",ap:"Mehdipatnam",seN:"Shadnagar",seT:"05:15",nwLabel:"Miyapur",nwT:"08:00",org:"Tirupati"},
+  {d:"17:15",a:"04:00",o:"zingbus plus",t:"Ashok Leyland AC Sleeper (2 + 1)",dur:"10h45",f:2366.32,s:15,w:"Paytm",dp:"RTC Bus Stand",ap:"Shamshabad Toll Plaza",seN:"Shamshabad Toll Plaza",seT:"04:00",nwLabel:"Miyapur",nwT:"05:45",org:"Tirupati"},
+  {d:"20:30",a:"06:10",o:"BSR Tours And Travels",t:"Volvo 9600 Multi-Axle A/C Sleeper (2+1)",dur:"9h40",f:2369,s:30,w:"redBus",dp:"RTC Bus Stand · Srinivasam",ap:"Miyapur",seN:"Shamshabad",seT:"06:50",nwLabel:"Miyapur",nwT:"08:10",org:"Tirupati"},
+  {d:"20:45",a:"07:00",o:"Mythri Tours and Travels",t:"A/C Sleeper (2+1)",dur:"10h15",f:2375.67,s:26,w:"redBus",dp:"RTC Bus Stand · Srinivasam",ap:"Mehdipatnam",seN:"Others",seT:"06:00",nwLabel:"Miyapur",nwT:"08:00",org:"Tirupati"},
+  {d:"19:00",a:"05:15",o:"ZIPP Bus",t:"A/C Seater / Sleeper (2+1)",dur:"10h15",f:2399,s:16,w:"MMT",dp:"RTC Bus Stand · Srinivasam Complex",ap:"Shamshabad Bypass",seN:"Shamshabad Bypass",seT:"05:15",nwLabel:"Shamshabad Bypass",nwT:"05:15",org:"Tirupati"},
+  {d:"19:50",a:"06:35",o:"SAT (Sri Anjaneya Travels)",t:"Non A/C Seater / Sleeper (2+1)",dur:"10h45",f:2399,s:12,w:"redBus, AbhiBus, MMT, EMT, Travelyaari, ixigo, goibibo",dp:"RTC Bus Stand",ap:"Gachibowli",seN:"Jadcharla",seT:"05:10",nwLabel:"Miyapur",nwT:"07:35",org:"Tirupati"},
+  {d:"19:25",a:"06:05",o:"FlixBus",t:"Ashok Leyland AC Seater/Sleeper",dur:"10h40",f:2435,s:9,w:"EMT",dp:"19:35 Tirupati - Bonthalamma Temple (N)",ap:"Hyderabad - Gachibowli (N)",seN:"Jadcherla - Bypass (N)",seT:"04:15",nwLabel:"Hyderabad - Kukatpally (S)",nwT:"07:05",org:"Tirupati"},
+  {d:"19:40",a:"06:00",o:"FlixBus",t:"A/C Seater / Sleeper (2+1)",dur:"10h20",f:2448,s:11,w:"EMT",dp:"19:50 Tirupati - Bonthalamma Temple (N)",ap:"Hyderabad - Gachibowli (N)",seN:"Jadcherla - Bypass (N)",seT:"04:50",nwLabel:"Hyderabad - Miyapur (S)",nwT:"07:45",org:"Tirupati"},
+  {d:"19:40",a:"06:00",o:"FlixBus",t:"Sleeper+Seater hybrid (1+2)",dur:"10h20",f:2448.89,s:13,w:"redBus",dp:"RTC Bus Stand",ap:"Gachibowli",seN:"Shamshabad",seT:"05:30",nwLabel:"Miyapur",nwT:"07:45",org:"Tirupati"},
+  {d:"19:50",a:"06:05",o:"Vikram Travels",t:"Volvo 9600 Multi-Axle A/C Sleeper (2+1)",dur:"10h15",f:2449,s:14,w:"AbhiBus, Travelyaari",dp:"RTC Bus Stand · 19:50 RTC Bus Stand",ap:"Lb Nagar",seN:"Choutuppal",seT:"04:35",nwLabel:"Bhel",nwT:"07:15",org:"Tirupati"},
+  {d:"19:25",a:"06:05",o:"FlixBus",t:"Sleeper+Seater hybrid (1+2)",dur:"10h40",f:2452.06,s:13,w:"redBus",dp:"RTC Bus Stand",ap:"Gachibowli",seN:"Shamshabad",seT:"05:10",nwLabel:"Kukatpally",nwT:"07:05",org:"Tirupati"},
+  {d:"20:30",a:"06:00",o:"Jagan Travels",t:"Volvo 9600 Multi-Axle A/C Sleeper (2+1)",dur:"9h30",f:2483.1,s:23,w:"MMT",dp:"RTC Bus Stand · RTC Bus Stand Jagantravels Cargo Office.Shop No 1 Kothapalli Road.Indian Flag Down Near Ramathulasi Kalyanamandapam Ph. Jagantravels Cargo Office.Shop No 1 Kothapalli Road.Indian Flag Down Near Ramathulasi Kalyanamandapam Ph. , Jagantravels Cargo Office.Shop No 1 Kothapalli Road.Indian Flag Down Near Ramathulasi Kalyanamandapam Ph.",ap:"Shamshabad",seN:"Shamshabad",seT:"06:00",nwLabel:"Bachupally Volvo Camp",nwT:"07:45",org:"Tirupati"},
+  {d:"18:10",a:"04:45",o:"FlixBus",t:"Bharat Benz A/C Seater /Sleeper (2+1)",dur:"10h35",f:2492.57,s:9,w:"MMT",dp:"RTC Bus Stand",ap:"Hyderabad - Gachibowli (N)",seN:"Hyderabad - Shamshabad (N)",seT:"04:15",nwLabel:"Hyderabad - Kukatpally (S)",nwT:"05:45",org:"Tirupati"},
+  {d:"18:05",a:"05:35",o:"Mozo Tours and Travels",t:"AC Sleeper (2 + 1)",dur:"11h30",f:2499,s:22,w:"redBus, AbhiBus, MMT, EMT, Travelyaari, ixigo, Paytm",dp:"Rtc bus stand opp · RTC BUS STAND",ap:"Aramghar.",seN:"Jedcherla",seT:"04:00",nwLabel:"Rc puram",nwT:"07:15",org:"Tirupati"},
+  {d:"18:05",a:"05:35",o:"Mozotravels",t:"A/C Sleeper (2+1)",dur:"11h30",f:2499,s:24,w:"goibibo",dp:"Rtc bus stand opp · 17:45 Rtc bus stand opp",ap:"Aramghar",seN:"Jedcherla",seT:"04:00",nwLabel:"Rc puram",nwT:"07:15",org:"Tirupati"},
+  {d:"19:30",a:"06:00",o:"Vandana Travels",t:"AC Sleeper (2 + 1)",dur:"10h30",f:2499,s:11,w:"EMT",dp:"RTC Bus Stand Near Vandana Travels Opp Sri Rama Tulsi Kalyan Mandam ,,, Near VANDANA TRAVELS opp Sri Rama Tulsi Kalyan Mandam ,,Note: No Dinner Break · Rtc Bus Stand",ap:"Bharath nagar",seN:"Jedcharla",seT:"04:15",nwLabel:"Vanasthalipuram",nwT:"07:00",org:"Tirupati"},
+  {d:"20:45",a:"06:30",o:"KVR Tours and Travels",t:"A/C Sleeper (2+1)",dur:"9h45",f:2499,s:24,w:"goibibo",dp:"Rtc bus stand opp · 20:15 Rtc bus stand opp",ap:"Lakdikapool",seN:"Jedcherla",seT:"04:55",nwLabel:"Rc puram",nwT:"07:50",org:"Tirupati"},
+  {d:"20:45",a:"06:30",o:"Mozo Tours and Travels",t:"AC Sleeper (2 + 1)",dur:"9h45",f:2499,s:22,w:"redBus, AbhiBus, MMT, EMT, Travelyaari, ixigo, Paytm",dp:"Rtc bus stand opp · RTC BUS STAND",ap:"Lakdikapool",seN:"Jedcherla",seT:"04:55",nwLabel:"Rc puram",nwT:"07:50",org:"Tirupati"},
+  {d:"21:00",a:"06:45",o:"Mozo Tours and Travels",t:"AC Sleeper (2 + 1)",dur:"9h45",f:2499,s:22,w:"redBus, AbhiBus, MMT, EMT, Travelyaari, ixigo, Paytm",dp:"Rtc bus stand opp · RTC BUS STAND",ap:"Lakdikapool",seN:"Jedcherla",seT:"05:10",nwLabel:"Rc puram",nwT:"08:05",org:"Tirupati"},
+  {d:"21:00",a:"06:45",o:"SPY Travels",t:"A/C Sleeper (2+1)",dur:"9h45",f:2499,s:24,w:"goibibo",dp:"Rtc bus stand opp · 20:30 Rtc bus stand opp",ap:"Lakdikapool",seN:"Jedcherla",seT:"05:10",nwLabel:"Rc puram",nwT:"08:05",org:"Tirupati"},
+  {d:"21:20",a:"07:00",o:"Vandana Travels",t:"AC Sleeper (2 + 1)",dur:"9h40",f:2499,s:15,w:"EMT",dp:"RTC Bus Stand Near Vandana Travels Opp Sri Rama Tulsi Kalyan Mandam ,,, Near VANDANA TRAVELS opp Sri Rama Tulsi Kalyan Mandam ,,Note: No Dinner Break · RTC Bus Stand",ap:"Gachibowli",seN:"Jedcharla",seT:"05:00",nwLabel:"Miyapur X Road",nwT:"08:00",org:"Tirupati"},
+  {d:"21:30",a:"07:00",o:"7 Hills Roadways",t:"SCANIA AC Multiaxle Sleeper (2 + 1)",dur:"9h30",f:2540.67,s:19,w:"AbhiBus, EMT",dp:"Bharathi Bus Stand",ap:"Mehdipatnam",seN:"Jadcherla Bypass",seT:"05:40",nwLabel:"VNR Vignana Jyothi Institute",nwT:"08:30",org:"Tirupati"},
+  {d:"21:30",a:"07:00",o:"7 Hills Roadways",t:"Scania AC Multi Axle Sleeper (2+1)",dur:"9h30",f:2549,s:24,w:"redBus",dp:"RTC Bus Stand",ap:"Mehdipatnam",seN:"Shamshabad",seT:"06:30",nwLabel:"Bachupally",nwT:"08:30",org:"Tirupati"},
+  {d:"19:00",a:"06:00",o:"Sri Harsha Durgaa Tours and Travels",t:"AC Sleeper (2 + 1)",dur:"11h00",f:2700,s:28,w:"MMT",dp:"LEELA MAHAL",ap:"Shamshabad ORR",seN:"Shamshabad ORR",seT:"06:00",nwLabel:"LB Nagar",nwT:"07:59",org:"Tirupati"},
+  {d:"21:00",a:"06:30",o:"Sree Gummalla Travels",t:"A/C Seater / Sleeper (2+1)",dur:"9h30",f:2799,s:9,w:"redBus, AbhiBus, MMT, goibibo, Paytm",dp:"RTC BUSTAND · 21:00 RTC BUSTAND",ap:"Shamshabad ORR Exit Toll Gate",seN:"Shamshabad ORR Exit Toll Gate",seT:"06:30",nwLabel:"Balanagar",nwT:"07:40",org:"Tirupati"},
+  {d:"17:30",a:"03:30",o:"VTR Tours & Travels",t:"Non A/C Seater / Sleeper (2+1)",dur:"10h00",f:2850,s:12,w:"MMT",dp:"RTC Bus Stand",ap:"Ramoji Film City",seN:"Ramoji Film City",seT:"03:30",nwLabel:"Miyapur",nwT:"04:00",org:"Tirupati"},
+  {d:"20:45",a:"07:00",o:"KVR Tours and Travels",t:"AC Sleeper (2 + 1)",dur:"10h15",f:2850,s:20,w:"Paytm",dp:"Rtc Bus Stand · Srinivasam opp",ap:"Mehadipatnam",seN:"Shadnagar",seT:"05:15",nwLabel:"Miyapur",nwT:"08:00",org:"Tirupati"},
+  {d:"19:55",a:"05:45",o:"Mahi Trans Solutions",t:"Non A/C Seater / Sleeper (2+1)",dur:"9h50",f:2899,s:9,w:"AbhiBus, MMT, EMT, Travelyaari, goibibo",dp:"Tirupathi RTC Bus Stand · 19:55 Tirupathi RTC Bus Stand",ap:"Shamshabad",seN:"Jadcherla X Road",seT:"04:45",nwLabel:"Miyapur",nwT:"07:30",org:"Tirupati"},
+  {d:"19:55",a:"05:45",o:"Mahi Trans Solutions",t:"Non A/C Seater / Sleeper (2+1)",dur:"9h50",f:2899,s:14,w:"redBus",dp:"RTC Bus Stand · Srinivasam",ap:"Shamshabad",seN:"Shamshabad",seT:"05:45",nwLabel:"Miyapur",nwT:"07:30",org:"Tirupati"},
+  {d:"19:00",a:"06:55",o:"Navish Tours and Travels",t:"A/C Seater / Sleeper (2+1)",dur:"11h55",f:3000,s:12,w:"redBus, AbhiBus, MMT, ixigo, goibibo, Paytm",dp:"19:10 Leela Mahal",ap:"Miyapur",seN:"Shamshabad",seT:"05:45",nwLabel:"Miyapur",nwT:"06:55",org:"Tirupati"},
+  {d:"19:15",a:"06:00",o:"Sri Vaari Travels",t:"A/C Seater / Sleeper (2+1)",dur:"10h45",f:3000,s:14,w:"redBus, MMT, EMT, ixigo, goibibo, Paytm",dp:"RTC Bus Stand · SRINIVASAM",ap:"Kothapeta",seN:"Narketpalli",seT:"04:30",nwLabel:"Miyapur Alwin X Roads",nwT:"07:35",org:"Tirupati"},
+  {d:"20:00",a:"06:00",o:"Sri Navaneetha Travels",t:"AC Sleeper (2 + 1)",dur:"10h00",f:3000,s:28,w:"AbhiBus, ixigo, Paytm",dp:"Tirupati",ap:"Lakdikapool",seN:"Lakdikapool",seT:"06:00",nwLabel:"Lakdikapool",nwT:"06:00",org:"Tirupati"},
+  {d:"20:10",a:"06:30",o:"Meghana Travels",t:"AC Sleeper 2+1",dur:"10h20",f:3000,s:30,w:"Paytm",dp:"Leela Mahal Circle",ap:"Metro/Bus stop",seN:"Jedcherla",seT:"05:00",nwLabel:"Gandimaisamma",nwT:"07:45",org:"Tirupati"},
+  {d:"20:45",a:"07:00",o:"KVR Tours and Travels",t:"A/C Sleeper (2+1)",dur:"10h15",f:3000,s:23,w:"redBus",dp:"Srinivasam opp",ap:"Mehdipatnam",seN:"Shamshabad",seT:"06:30",nwLabel:"Miyapur",nwT:"08:00",org:"Tirupati"},
+  {d:"20:45",a:"07:00",o:"KVRToursandTravels",t:"A/C Sleeper (2+1)",dur:"10h15",f:3000,s:22,w:"goibibo",dp:"20:50 Srinivasam opp",ap:"Mehadipatnam",seN:"Shadnagar",seT:"05:15",nwLabel:"Miyapur",nwT:"08:00",org:"Tirupati"},
+  {d:"21:50",a:"06:40",o:"Aadhya Road Lines",t:"AC Sleeper",dur:"8h50",f:3000,s:15,w:"Paytm",dp:"Tirupathi Rtc Bus Stand",ap:"Erraggadda",seN:"Narketpalli",seT:"04:30",nwLabel:"Popular",nwT:"07:35",org:"Tirupati"},
+  {d:"21:00",a:"06:30",o:"V Kaveri Travels",t:"Volvo 9600 Multi-Axle A/C Sleeper (2+1)",dur:"9h30",f:3727.67,s:17,w:"AbhiBus",dp:"Rtc Bus Stand · 21:00 Rtc Bus Stand",ap:"Hayath Nagar",seN:"Chityala",seT:"05:50",nwLabel:"Patancheruvu",nwT:"09:05",org:"Tirupati"},
+  {d:"21:00",a:"06:30",o:"Sree Gummalla Travels",t:"Non A/C Seater / Sleeper (2+1)",dur:"9h30",f:3999,s:12,w:"redBus, AbhiBus, MMT, ixigo, goibibo, Paytm",dp:"RTC BUSTAND · 21:00 RTC BUSTAND",ap:"Shamshabad ORR Exit Toll Gate",seN:"Shamshabad ORR Exit Toll Gate",seT:"06:30",nwLabel:"Balanagar",nwT:"07:40",org:"Tirupati"},
+  {d:"19:30",a:"06:15",o:"HUDHUDTOURSTRAVELS",t:"Volvo Multi-Axle A/C Sleeper (2+1)",dur:"10h45",f:4000,s:6,w:"goibibo",dp:"19:45 RTC BusStand",ap:"Lakdikapool",seN:"Bhuthpur",seT:"03:45",nwLabel:"Lakdikapool",nwT:"06:15",org:"Tirupati"},
+  {d:"19:30",a:"06:15",o:"Hudhud Travels",t:"Volvo Multi-Axle A/C Sleeper (2+1)",dur:"10h45",f:4000,s:6,w:"redBus, MMT, Travelyaari, Paytm",dp:"RTC Bus Stand · RTC BusStand",ap:"Lakdikapool",seN:"Bhuthpur",seT:"03:45",nwLabel:"Lakdikapool",nwT:"06:15",org:"Tirupati"}
+];
+TIRUPATI_EARLY.forEach(b => OTHER_ROWS.push({f: b.f, o: b.o, d: b.d, seq: OTHER_ROWS.length, html: `
+  <tr>
+    <td class="num">${b.org}</td>
+    <td class="time">${b.d}${b.dp ? `<small class="stop">${b.dp}</small>` : ""}</td>
+    <td class="num">${b.a}${b.ap ? `<small class="stop">${b.ap}</small>` : ""}${b.seT ? `<small class="stop">SE ${b.seN} ${b.seT}</small>` : ""}${b.nwT ? `<small class="stop">NW ${b.nwLabel || "Miyapur"} ${b.nwT}</small>` : ""}</td>
+    <td class="opname">${b.o}</td>
+    <td class="type">${b.t}</td>
+    <td class="num">${b.dur}</td>
+    <td class="num">₹${b.f.toLocaleString("en-IN", {maximumFractionDigits: 2})}</td>
+    <td class="num">${b.s}</td>
+    <td>${b.w || ""}</td>
+    <td></td>
+  </tr>`}));
+
+/* ---------- Chittoor early-arrival rows (collected into the combined fare-sorted table) ---------- */
+const CHITTOOR_EARLY = [
+  {d:"20:00",a:"07:00",o:"FlixBus",t:"AC Seater / Sleeper (2+1)",dur:"11h00",f:1410.17,s:15,w:"IntrCity",dp:"Chittoor - Thotapalyam (N)",ap:"Hyderabad - Gachibowli (N)",seN:"Hyderabad - Shamshabad (N)",seT:"06:10",nwLabel:"Hyderabad- Afzalgunj (S) (Van Pickup)",nwT:"09:10",org:"Chittoor"},
+  {d:"18:00",a:"06:45",o:"Jagan Travels",t:"Non AC Seater / Sleeper (2+1)",dur:"12h45",f:1538.1,s:13,w:"MMT",dp:"Chittoor",ap:"Kachiguda",seN:"Shamshabad",seT:"04:45",nwLabel:"Kachiguda",nwT:"06:45",org:"Chittoor"},
+  {d:"18:30",a:"05:30",o:"JBT Travels",t:"NON-AC Sleeper (2+1)",dur:"11h00",f:1565.67,s:6,w:"goibibo, Travelyaari",dp:"Chittoor",ap:"Aramghar",seN:"Shamshabad",seT:"05:15",nwLabel:"Kphb",nwT:"06:30",org:"Chittoor"},
+  {d:"18:45",a:"05:55",o:"CMR Express",t:"Non AC Seater / Sleeper (2+1)",dur:"11h10",f:1650.83,s:11,w:"Paytm",dp:"MSR Circle · Chittoor",ap:"Kphb Main Road",seN:"Shamshabad Orr Exit Toll Gate",seT:"04:55",nwLabel:"Necklace Road",nwT:"06:40",org:"Chittoor"},
+  {d:"20:30",a:"07:00",o:"JBT Travels",t:"Non AC Seater / Sleeper (2+1)",dur:"10h30",f:1665.67,s:6,w:"goibibo",dp:"Chittoor",ap:"Erragadda",seN:"Shamshabad",seT:"06:00",nwLabel:"Gachibowli",nwT:"07:40",org:"Chittoor"},
+  {d:"19:00",a:"04:30",o:"Jathin Travels",t:"AC Seater / Sleeper (2+1)",dur:"9h30",f:1699,s:11,w:"AbhiBus, goibibo, IntrCity, ixigo, MMT, redBus, Yatra, Cleartrip",dp:"Gandhi Statue",ap:"Shamshabad ORR Exit Toll Gate",seN:"Shamshabad ORR Exit Toll Gate",seT:"04:30",nwLabel:"Lakdikapool",nwT:"05:35",org:"Chittoor"},
+  {d:"19:15",a:"06:30",o:"CGR Travels",t:"AC Sleeper (2+1)",dur:"11h15",f:1900,s:18,w:"AbhiBus, EMT, goibibo, IntrCity, ixigo, MMT, Paytm, redBus, Travelyaari, Yatra",dp:"Chittoor",ap:"Chandanagar",seN:"Shamshabad",seT:"05:30",nwLabel:"Lakdikapool",nwT:"07:45",org:"Chittoor"},
+  {d:"19:45",a:"07:00",o:"CGR Travels",t:"AC Sleeper (2+1)",dur:"11h15",f:1900,s:20,w:"AbhiBus, Cleartrip, EMT, Fresh Bus, goibibo, IntrCity, ixigo, MMT, Paytm, redBus, Travelyaari, Yatra",dp:"Chittoor",ap:"S R Nagar",seN:"Shamshabad",seT:"05:30",nwLabel:"Kachiguda",nwT:"07:25",org:"Chittoor"},
+  {d:"20:00",a:"06:25",o:"Jagan Travels",t:"Volvo 9600 Multi-Axle AC Sleeper (2+1)",dur:"10h25",f:1919,s:24,w:"goibibo",dp:"Chittoor",ap:"Gachibowli",seN:"Shamshabad",seT:"06:10",nwLabel:"Miyapur",nwT:"07:25",org:"Chittoor"},
+  {d:"19:35",a:"06:20",o:"VRCR Travels",t:"VE AC Sleeper (2+1)",dur:"10h45",f:1988.99,s:24,w:"redBus, AbhiBus, EMT, goibibo, IntrCity, ixigo, MMT, Paytm, Travelyaari, Yatra",dp:"MURAKAM BET",ap:"Lakidi-ka-pool",seN:"Shamshabad",seT:"05:05",nwLabel:"Kachiguda",nwT:"06:25",org:"Chittoor"},
+  {d:"19:15",a:"06:00",o:"JBT Travels",t:"AC Sleeper (2+1)",dur:"10h45",f:2082.33,s:14,w:"goibibo",dp:"Chittoor",ap:"Gachibowli",seN:"Shamshabad",seT:"05:30",nwLabel:"Miyapur",nwT:"07:10",org:"Chittoor"},
+  {d:"21:00",a:"06:00",o:"Telangana State Tourism Development Corporation",t:"Volvo 9600 AC Sleeper 2+1 Multi Axle",dur:"9h00",f:2200,s:1,w:"Paytm",dp:"Chittor",ap:"Tgtdc Cro Office Basheerabagh",seN:"Shamshabad",seT:"06:25",nwLabel:"Tgtdc Cro Office Basheerabagh",nwT:"08:00",org:"Chittoor"},
+  {d:"21:20",a:"07:00",o:"Sri Krishna Travels",t:"AC Sleeper (2+1)",dur:"9h40",f:3200,s:2,w:"goibibo",dp:"Chittoor By Pass",ap:"Shamshabad",seN:"Shamshabad",seT:"07:00",nwLabel:"Miyapur",nwT:"08:50",org:"Chittoor"},
+  {d:"20:30",a:"06:30",o:"Mythri Tours and Travels",t:"Bharat Benz AC Sleeper (2+1)",dur:"10h00",f:3422.33,s:22,w:"goibibo",dp:"Rangampattai Cross (Chittoor)",ap:"Gachibowli",seN:"Shamshabad O R R",seT:"06:15",nwLabel:"Miyapur",nwT:"07:45",org:"Chittoor"},
+  {d:"20:30",a:"06:30",o:"LG Bus",t:"Bharat Benz AC Sleeper (2+1)",dur:"10h00",f:3604,s:18,w:"goibibo",dp:"Chittoor · Rangampattai Cross",ap:"Gachibowli",seN:"Gachibowli",seT:"06:30",nwLabel:"Miyapur",nwT:"08:00",org:"Chittoor"},
+  {d:"19:00",a:"06:30",o:"V Kaveri Travels",t:"VOLVO 9600 AC Multiaxle Sleeper (2+1)",dur:"11h30",f:3641,s:19,w:"goibibo",dp:"Chittor",ap:"Hayath Nagar",seN:"Choutuppal Divis",seT:"05:55",nwLabel:"Patancheruvu",nwT:"09:05",org:"Chittoor"},
+  {d:"21:15",a:"06:50",o:"JBT Travels",t:"AC Sleeper (2+1)",dur:"9h35",f:3649,s:7,w:"AbhiBus, goibibo, Yatra",dp:"Chittoor",ap:"Kphb",seN:"Shamshabad",seT:"05:35",nwLabel:"Gachibowli",nwT:"07:00",org:"Chittoor"},
+  {d:"21:20",a:"06:15",o:"SBM Transport",t:"Bharat Benz AC Sleeper (2+1)",dur:"8h55",f:3799,s:12,w:"goibibo, Yatra",dp:"VIT Chittoor bus stand",ap:"Shamshabad",seN:"Thimmapur",seT:"06:00",nwLabel:"Miyapur",nwT:"08:20",org:"Chittoor"},
+  {d:"18:30",a:"05:45",o:"Jagan Travels",t:"AC Seater / Sleeper (2+1)",dur:"11h15",f:3810.6,s:19,w:"MMT",dp:"Chittoor",ap:"Gachibowli",seN:"Shamshabad",seT:"05:30",nwLabel:"Miyapur",nwT:"07:00",org:"Chittoor"},
+  {d:"21:10",a:"07:00",o:"Mythri Tours and Travels",t:"AC Sleeper (2+1)",dur:"9h50",f:4244,s:15,w:"MMT, redBus",dp:"Collecter Office",ap:"Gachibowli",seN:"Shamshabad O R R",seT:"06:45",nwLabel:"Nagole Metro Station (Free Metro Rail Dropping)",nwT:"08:30",org:"Chittoor"}
+];
+CHITTOOR_EARLY.forEach(b => OTHER_ROWS.push({f: b.f, o: b.o, d: b.d, seq: OTHER_ROWS.length, html: `
+  <tr>
+    <td class="num">${b.org}</td>
+    <td class="time">${b.d}${b.dp ? `<small class="stop">${b.dp}</small>` : ""}</td>
+    <td class="num">${b.a}${b.ap ? `<small class="stop">${b.ap}</small>` : ""}${b.seT ? `<small class="stop">SE ${b.seN} ${b.seT}</small>` : ""}${b.nwT ? `<small class="stop">NW ${b.nwLabel || "Miyapur"} ${b.nwT}</small>` : ""}</td>
+    <td class="opname">${b.o}</td>
+    <td class="type">${b.t}</td>
+    <td class="num">${b.dur}</td>
+    <td class="num">₹${b.f.toLocaleString("en-IN", {maximumFractionDigits: 2})}</td>
+    <td class="num">${b.s}</td>
+    <td>${b.w || ""}</td>
+    <td></td>
+  </tr>`}));
+
+/* ---------- Arakkonam early-arrival rows (fresh 27 Dec consensus, no per-row chart) ---------- */
+const ARAKKONAM_EARLY = [
+  {d:"20:30",a:"06:30",o:"Sri Vaari Travels",t:"Bharat Benz AC Sleeper (2+1)",dur:"10h00",f:3749,s:9,w:"redBus, MMT",dp:"Arakkonam Bus Stop",ap:"Shamshabad",seN:"Shamshabad",seT:"06:30",nwLabel:"Mehdipatnam",nwT:"08:30",org:"Arakkonam"}
+];
+ARAKKONAM_EARLY.forEach(b => OTHER_ROWS.push({f: b.f, o: b.o, d: b.d, seq: OTHER_ROWS.length, html: `
+  <tr>
+    <td class="num">${b.org}</td>
+    <td class="time">${b.d}${b.dp ? `<small class="stop">${b.dp}</small>` : ""}</td>
+    <td class="num">${b.a}${b.ap ? `<small class="stop">${b.ap}</small>` : ""}${b.seT ? `<small class="stop">SE ${b.seN} ${b.seT}</small>` : ""}${b.nwT ? `<small class="stop">NW ${b.nwLabel || "Miyapur"} ${b.nwT}</small>` : ""}</td>
+    <td class="opname">${b.o}</td>
+    <td class="type">${b.t}</td>
+    <td class="num">${b.dur}</td>
+    <td class="num">₹${b.f.toLocaleString("en-IN", {maximumFractionDigits: 2})}</td>
+    <td class="num">${b.s}</td>
+    <td>${b.w || ""}</td>
+    <td></td>
+  </tr>`}));
+
+/* ---------- single combined table: cheapest first across every origin (ties: operator, departure, row) ---------- */
+OTHER_ROWS.sort((a, b) => a.f - b.f || String(a.o).localeCompare(String(b.o)) || String(a.d).localeCompare(String(b.d)) || a.seq - b.seq);
+document.getElementById("others").innerHTML = OTHER_ROWS.map(r => r.html).join("");
 </script>
 </body>
 </html>
