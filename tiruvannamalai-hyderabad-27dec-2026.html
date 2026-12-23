@@ -767,7 +767,7 @@ const tick = d => {
 };
 
 function chartSvg(b, compact){
-  const series = seriesFor(b.key);
+  const series = b.series || seriesFor(b.key);
   const cfg = compact
     ? {W:520, H:220, m:{t:30, r:42, b:34, l:52}, tick:12, val:12.5, base:11, axis:11}
     : {W:760, H:232, m:{t:28, r:48, b:34, l:58}, tick:11, val:11.5, base:10.5, axis:10.5};
@@ -879,7 +879,7 @@ document.addEventListener("click", e => {
   if (!host) return;
   const open = btn.getAttribute("aria-expanded") === "true";
   if (!open && !host.dataset.filled) {
-    host.querySelector(".panel-slot").innerHTML = chartPanel(latest.buses[Number(btn.dataset.idx)], !btn.closest("tr"));
+    host.querySelector(".panel-slot").innerHTML = chartPanel(CHART_BUSES[Number(btn.dataset.idx)], !btn.closest("tr"));
     host.dataset.filled = "1";
   }
   host.hidden = open;
@@ -889,6 +889,7 @@ document.addEventListener("click", e => {
 
 /* ---------- others table: every origin in one list, rendered after a global fare sort ---------- */
 const OTHER_ROWS = [];
+const EXTRA_CHART = [];
 BUSES.forEach((b, i) => {
   if ((b.org || "Arunachalam") !== "Katpadi" || b.a > "07:00") return;
   OTHER_ROWS.push({f: b.f, o: b.o, d: b.d, seq: OTHER_ROWS.length, html: `
@@ -907,7 +908,7 @@ BUSES.forEach((b, i) => {
   <tr class="detail" id="pan-${i}" hidden><td colspan="10"><div class="panel-slot"></div></td></tr>`});
 });
 
-/* ---------- Arunachalam early-arrival rows (fresh 27 Dec consensus, no per-row chart) ---------- */
+/* ---------- Arunachalam early-arrival rows (fresh 27 Dec consensus, with per-row chart) ---------- */
 const ARUNACHALAM_EARLY = [
   {d:"18:45",a:"07:00",o:"Sri Krishna Travels",t:"AC Sleeper (2+1)",dur:"12h15",f:3216.67,s:2,w:"Yatra",dp:"Arunachalam",ap:"Shamshabad",seN:"Shamshabad",seT:"07:00",nwLabel:"Miyapur",nwT:"08:50",org:"Arunachalam"},
   {d:"17:20",a:"06:30",o:"Mythri Tours And Travels",t:"Bharat Benz AC Sleeper (2+1)",dur:"13h10",f:3422.54,s:19,w:"Cleartrip",dp:"Government Medical college",ap:"Gachibowli",seN:"Shamshabad O R R",seT:"06:15",nwLabel:"Miyapur",nwT:"07:45",org:"Arunachalam"},
@@ -917,7 +918,10 @@ const ARUNACHALAM_EARLY = [
   {d:"18:45",a:"06:15",o:"SBM Transport",t:"Bharat Benz AC Sleeper (2+1)",dur:"11h30",f:3799.05,s:12,w:"Cleartrip",dp:"Tiruvannamalai",ap:"Shamshabad",seN:"Thimmapur",seT:"06:00",nwLabel:"Miyapur",nwT:"08:20",org:"Arunachalam"},
   {d:"17:30",a:"06:30",o:"Rainbow Ryders",t:"Bharat Benz AC Seater /Sleeper (2+1)",dur:"13h00",f:3920.48,s:15,w:"Cleartrip",dp:"Inamkariyandal Toll Plaza",ap:"Gachibowli",seN:"Shamshabad O R R",seT:"05:55",nwLabel:"Jntu Metro Station(miyapur)(free Metro Rail Dropping)",nwT:"08:25",org:"Arunachalam"}
 ];
-ARUNACHALAM_EARLY.forEach(b => OTHER_ROWS.push({f: b.f, o: b.o, d: b.d, seq: OTHER_ROWS.length, html: `
+ARUNACHALAM_EARLY.forEach(b => {
+  const idx = latest.buses.length + EXTRA_CHART.length;
+  EXTRA_CHART.push({...b, series: [{date: latest.date, f: b.f, s: b.s}]});
+  OTHER_ROWS.push({f: b.f, o: b.o, d: b.d, seq: OTHER_ROWS.length, html: `
   <tr>
     <td class="num">${b.org}</td>
     <td class="time">${b.d}${b.dp ? `<small class="stop">${b.dp}</small>` : ""}</td>
@@ -928,10 +932,12 @@ ARUNACHALAM_EARLY.forEach(b => OTHER_ROWS.push({f: b.f, o: b.o, d: b.d, seq: OTH
     <td class="num">₹${b.f.toLocaleString("en-IN", {maximumFractionDigits: 2})}</td>
     <td class="num">${b.s}</td>
     <td>${b.w || ""}</td>
-    <td></td>
-  </tr>`}));
+    <td><button class="chartbtn" data-idx="${idx}" aria-expanded="false" aria-controls="pan-${idx}">Show price &amp; seats</button></td>
+  </tr>
+  <tr class="detail" id="pan-${idx}" hidden><td colspan="10"><div class="panel-slot"></div></td></tr>`});
+});
 
-/* ---------- Chennai early-arrival rows (fresh 27 Dec consensus, no per-row chart) ---------- */
+/* ---------- Chennai early-arrival rows (fresh 27 Dec consensus, with per-row chart) ---------- */
 const CHENNAI_EARLY = [
   {d:"17:00",a:"06:10",o:"FlixBus",t:"Tata Sleeper (1+2)",dur:"13h10",f:2107.67,s:22,w:"redBus, Cleartrip",dp:"Chennai - Kilambakkam Bus Terminal (S)",ap:"Hyderabad - Ramoji Film City (N)",seN:"Hyderabad - Ramoji Film City (N)",seT:"06:10",nwLabel:"Hyderabad - Gachibowli (S) (Van Pickup)",nwT:"09:05",org:"Chennai"},
   {d:"18:00",a:"06:30",o:"Sri Krishna Travels",t:"Volvo 9600 Multi-Axle AC Sleeper (2+1)",dur:"12h30",f:2267,s:3,w:"Paytm",dp:"Koyambedu Omni Bus Stand (indian oil petrol bunk)",ap:"Erragadda",seN:"CHITYAL",seT:"05:00",nwLabel:"IDA Bollaram X Road",nwT:"07:30",org:"Chennai"},
@@ -957,7 +963,10 @@ const CHENNAI_EARLY = [
   {d:"17:15",a:"06:30",o:"zingbus Maxx",t:"Volvo 9600 SLX Multi-Axle AC Sleeper (2+1)",dur:"13h15",f:3949,s:16,w:"redBus, EMT",dp:"Siruseri",ap:"Hayathnagar Bus Stand",seN:"Hayathnagar Bus Stand",seT:"06:30",nwLabel:"Gachibowli Infront of KGN Xerox (Drop by Cab)",nwT:"08:40",org:"Chennai"},
   {d:"18:30",a:"07:00",o:"Mayuri Travels",t:"Volvo 9600 Multi-Axle A/C Sleeper (2+1)",dur:"12h30",f:4999,s:20,w:"redBus, AbhiBus, MMT, EMT, Yatra, Travelyaari, ixigo",dp:"Siruseri",ap:"Ramoji Film City",seN:"Choutuppal",seT:"06:45",nwLabel:"Miyapur metro station",nwT:"08:50",org:"Chennai"}
 ];
-CHENNAI_EARLY.forEach(b => OTHER_ROWS.push({f: b.f, o: b.o, d: b.d, seq: OTHER_ROWS.length, html: `
+CHENNAI_EARLY.forEach(b => {
+  const idx = latest.buses.length + EXTRA_CHART.length;
+  EXTRA_CHART.push({...b, series: [{date: latest.date, f: b.f, s: b.s}]});
+  OTHER_ROWS.push({f: b.f, o: b.o, d: b.d, seq: OTHER_ROWS.length, html: `
   <tr>
     <td class="num">${b.org}</td>
     <td class="time">${b.d}${b.dp ? `<small class="stop">${b.dp}</small>` : ""}</td>
@@ -968,8 +977,10 @@ CHENNAI_EARLY.forEach(b => OTHER_ROWS.push({f: b.f, o: b.o, d: b.d, seq: OTHER_R
     <td class="num">₹${b.f.toLocaleString("en-IN", {maximumFractionDigits: 2})}</td>
     <td class="num">${b.s}</td>
     <td>${b.w || ""}</td>
-    <td></td>
-  </tr>`}));
+    <td><button class="chartbtn" data-idx="${idx}" aria-expanded="false" aria-controls="pan-${idx}">Show price &amp; seats</button></td>
+  </tr>
+  <tr class="detail" id="pan-${idx}" hidden><td colspan="10"><div class="panel-slot"></div></td></tr>`});
+});
 
 /* ---------- Tirupati early-arrival rows (collected into the combined fare-sorted table) ---------- */
 const TIRUPATI_EARLY = [
@@ -1092,7 +1103,10 @@ const TIRUPATI_EARLY = [
   {d:"19:30",a:"06:15",o:"HUDHUDTOURSTRAVELS",t:"Volvo Multi-Axle A/C Sleeper (2+1)",dur:"10h45",f:4000,s:6,w:"goibibo",dp:"19:45 RTC BusStand",ap:"Lakdikapool",seN:"Bhuthpur",seT:"03:45",nwLabel:"Lakdikapool",nwT:"06:15",org:"Tirupati"},
   {d:"19:30",a:"06:15",o:"Hudhud Travels",t:"Volvo Multi-Axle A/C Sleeper (2+1)",dur:"10h45",f:4000,s:6,w:"redBus, MMT, Travelyaari, Paytm",dp:"RTC Bus Stand · RTC BusStand",ap:"Lakdikapool",seN:"Bhuthpur",seT:"03:45",nwLabel:"Lakdikapool",nwT:"06:15",org:"Tirupati"}
 ];
-TIRUPATI_EARLY.forEach(b => OTHER_ROWS.push({f: b.f, o: b.o, d: b.d, seq: OTHER_ROWS.length, html: `
+TIRUPATI_EARLY.forEach(b => {
+  const idx = latest.buses.length + EXTRA_CHART.length;
+  EXTRA_CHART.push({...b, series: [{date: latest.date, f: b.f, s: b.s}]});
+  OTHER_ROWS.push({f: b.f, o: b.o, d: b.d, seq: OTHER_ROWS.length, html: `
   <tr>
     <td class="num">${b.org}</td>
     <td class="time">${b.d}${b.dp ? `<small class="stop">${b.dp}</small>` : ""}</td>
@@ -1103,8 +1117,10 @@ TIRUPATI_EARLY.forEach(b => OTHER_ROWS.push({f: b.f, o: b.o, d: b.d, seq: OTHER_
     <td class="num">₹${b.f.toLocaleString("en-IN", {maximumFractionDigits: 2})}</td>
     <td class="num">${b.s}</td>
     <td>${b.w || ""}</td>
-    <td></td>
-  </tr>`}));
+    <td><button class="chartbtn" data-idx="${idx}" aria-expanded="false" aria-controls="pan-${idx}">Show price &amp; seats</button></td>
+  </tr>
+  <tr class="detail" id="pan-${idx}" hidden><td colspan="10"><div class="panel-slot"></div></td></tr>`});
+});
 
 /* ---------- Chittoor early-arrival rows (collected into the combined fare-sorted table) ---------- */
 const CHITTOOR_EARLY = [
@@ -1129,7 +1145,10 @@ const CHITTOOR_EARLY = [
   {d:"18:30",a:"05:45",o:"Jagan Travels",t:"AC Seater / Sleeper (2+1)",dur:"11h15",f:3810.6,s:19,w:"MMT",dp:"Chittoor",ap:"Gachibowli",seN:"Shamshabad",seT:"05:30",nwLabel:"Miyapur",nwT:"07:00",org:"Chittoor"},
   {d:"21:10",a:"07:00",o:"Mythri Tours and Travels",t:"AC Sleeper (2+1)",dur:"9h50",f:4244,s:15,w:"MMT, redBus",dp:"Collecter Office",ap:"Gachibowli",seN:"Shamshabad O R R",seT:"06:45",nwLabel:"Nagole Metro Station (Free Metro Rail Dropping)",nwT:"08:30",org:"Chittoor"}
 ];
-CHITTOOR_EARLY.forEach(b => OTHER_ROWS.push({f: b.f, o: b.o, d: b.d, seq: OTHER_ROWS.length, html: `
+CHITTOOR_EARLY.forEach(b => {
+  const idx = latest.buses.length + EXTRA_CHART.length;
+  EXTRA_CHART.push({...b, series: [{date: latest.date, f: b.f, s: b.s}]});
+  OTHER_ROWS.push({f: b.f, o: b.o, d: b.d, seq: OTHER_ROWS.length, html: `
   <tr>
     <td class="num">${b.org}</td>
     <td class="time">${b.d}${b.dp ? `<small class="stop">${b.dp}</small>` : ""}</td>
@@ -1140,14 +1159,19 @@ CHITTOOR_EARLY.forEach(b => OTHER_ROWS.push({f: b.f, o: b.o, d: b.d, seq: OTHER_
     <td class="num">₹${b.f.toLocaleString("en-IN", {maximumFractionDigits: 2})}</td>
     <td class="num">${b.s}</td>
     <td>${b.w || ""}</td>
-    <td></td>
-  </tr>`}));
+    <td><button class="chartbtn" data-idx="${idx}" aria-expanded="false" aria-controls="pan-${idx}">Show price &amp; seats</button></td>
+  </tr>
+  <tr class="detail" id="pan-${idx}" hidden><td colspan="10"><div class="panel-slot"></div></td></tr>`});
+});
 
-/* ---------- Arakkonam early-arrival rows (fresh 27 Dec consensus, no per-row chart) ---------- */
+/* ---------- Arakkonam early-arrival rows (fresh 27 Dec consensus, with per-row chart) ---------- */
 const ARAKKONAM_EARLY = [
   {d:"20:30",a:"06:30",o:"Sri Vaari Travels",t:"Bharat Benz AC Sleeper (2+1)",dur:"10h00",f:3749,s:9,w:"redBus, MMT",dp:"Arakkonam Bus Stop",ap:"Shamshabad",seN:"Shamshabad",seT:"06:30",nwLabel:"Mehdipatnam",nwT:"08:30",org:"Arakkonam"}
 ];
-ARAKKONAM_EARLY.forEach(b => OTHER_ROWS.push({f: b.f, o: b.o, d: b.d, seq: OTHER_ROWS.length, html: `
+ARAKKONAM_EARLY.forEach(b => {
+  const idx = latest.buses.length + EXTRA_CHART.length;
+  EXTRA_CHART.push({...b, series: [{date: latest.date, f: b.f, s: b.s}]});
+  OTHER_ROWS.push({f: b.f, o: b.o, d: b.d, seq: OTHER_ROWS.length, html: `
   <tr>
     <td class="num">${b.org}</td>
     <td class="time">${b.d}${b.dp ? `<small class="stop">${b.dp}</small>` : ""}</td>
@@ -1158,10 +1182,13 @@ ARAKKONAM_EARLY.forEach(b => OTHER_ROWS.push({f: b.f, o: b.o, d: b.d, seq: OTHER
     <td class="num">₹${b.f.toLocaleString("en-IN", {maximumFractionDigits: 2})}</td>
     <td class="num">${b.s}</td>
     <td>${b.w || ""}</td>
-    <td></td>
-  </tr>`}));
+    <td><button class="chartbtn" data-idx="${idx}" aria-expanded="false" aria-controls="pan-${idx}">Show price &amp; seats</button></td>
+  </tr>
+  <tr class="detail" id="pan-${idx}" hidden><td colspan="10"><div class="panel-slot"></div></td></tr>`});
+});
 
 /* ---------- single combined table: cheapest first across every origin (ties: operator, departure, row) ---------- */
+const CHART_BUSES = latest.buses.concat(EXTRA_CHART);
 OTHER_ROWS.sort((a, b) => a.f - b.f || String(a.o).localeCompare(String(b.o)) || String(a.d).localeCompare(String(b.d)) || a.seq - b.seq);
 document.getElementById("others").innerHTML = OTHER_ROWS.map(r => r.html).join("");
 </script>

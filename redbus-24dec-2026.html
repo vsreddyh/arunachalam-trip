@@ -985,7 +985,7 @@ const tick = d => {
 };
 
 function chartSvg(b, compact){
-  const series = seriesFor(b.key);
+  const series = b.series || seriesFor(b.key);
   const cfg = compact
     ? {W:520, H:220, m:{t:30, r:42, b:34, l:52}, tick:12, val:12.5, base:11, axis:11}
     : {W:760, H:232, m:{t:28, r:48, b:34, l:58}, tick:11, val:11.5, base:10.5, axis:10.5};
@@ -1097,7 +1097,7 @@ document.addEventListener("click", e => {
   if (!host) return;
   const open = btn.getAttribute("aria-expanded") === "true";
   if (!open && !host.dataset.filled) {
-    host.querySelector(".panel-slot").innerHTML = chartPanel(latest.buses[Number(btn.dataset.idx)], !btn.closest("tr"));
+    host.querySelector(".panel-slot").innerHTML = chartPanel(CHART_BUSES[Number(btn.dataset.idx)], !btn.closest("tr"));
     host.dataset.filled = "1";
   }
   host.hidden = open;
@@ -1188,9 +1188,11 @@ const extraRows = OTHERS_EXTRA.map((b, j) => ({
     <td class="num">₹${b.f.toLocaleString("en-IN", {maximumFractionDigits: 2})}</td>
     <td class="num">${b.s}</td>
     <td>${b.w}</td>
-    <td></td>
-  </tr>`
+    <td><button class="chartbtn" data-idx="${latest.buses.length + j}" aria-expanded="false" aria-controls="pan-${latest.buses.length + j}">Show price &amp; seats</button></td>
+  </tr>
+  <tr class="detail" id="pan-${latest.buses.length + j}" hidden><td colspan="9"><div class="panel-slot"></div></td></tr>`
 }));
+const CHART_BUSES = latest.buses.concat(OTHERS_EXTRA.map(b => ({...b, series: [{date: latest.date, f: b.f, s: b.s}]})));
 const combinedRows = existingRows.concat(extraRows).sort((x, y) => x.f - y.f || (x.tie < y.tie ? -1 : x.tie > y.tie ? 1 : 0));
 document.getElementById("others").innerHTML = combinedRows.map(r => r.html).join("");
 
